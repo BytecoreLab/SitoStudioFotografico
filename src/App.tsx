@@ -9,6 +9,7 @@ import PartyCorner from './pages/PartyCorner';
 import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboard from './pages/AdminDashboard';
+import SingleProject from './pages/SingleProject';
 
 function App() {
     return (
@@ -27,6 +28,7 @@ function App() {
                         path="/admin"
                         element={<ProtectedRoute requireAdmin={true}><AdminDashboard /></ProtectedRoute>}
                     />
+                    <Route path="/progetti/:id" element={<SingleProject />} />
                 </Routes>
             </main>
         </>
