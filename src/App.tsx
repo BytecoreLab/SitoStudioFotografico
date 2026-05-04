@@ -10,6 +10,7 @@ import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboard from './pages/AdminDashboard';
 import SingleProject from './pages/SingleProject';
+import Footer from './components/Footer';
 
 function App() {
     return (
@@ -31,6 +32,7 @@ function App() {
                     <Route path="/progetti/:id" element={<SingleProject />} />
                 </Routes>
             </main>
+            <Footer/>
         </>
     );
 }
