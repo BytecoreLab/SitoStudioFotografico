@@ -175,7 +175,7 @@ export default function AdminDashboard() {
     // INTERFACCIA GRAFICA
     // ============================================
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '3rem 2rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '3rem 2rem', maxWidth: '1000px', margin: '0 auto' ,paddingTop: '100px'}}>
             <h1 style={{ fontSize: '2.5rem', fontWeight: 300, marginBottom: '2rem' }}>Centro di Comando (CMS)</h1>
 
             {/* TABS SUPERIORI */}

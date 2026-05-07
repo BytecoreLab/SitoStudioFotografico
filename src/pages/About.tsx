@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
+import imgMichele from '../utils/Michele.png';
 
 const stats = [
-    { numero: '10+', label: 'Anni di esperienza' },
     { numero: '300+', label: 'Matrimoni fotografati' },
     { numero: '500+', label: 'Eventi realizzati' },
     { numero: '15+', label: 'Premi ricevuti' },
@@ -60,23 +60,66 @@ export default function About() {
             <section style={{ backgroundColor: '#fff', padding: '8rem 3rem' }}>
                 <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' }}>
                     <motion.div
-                        initial={{ x: -40, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-                        style={{ position: 'relative', height: '600px' }}
+                        initial={{ x: -40, opacity: 0 }}
+                        whileInView={{ x: 0, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        style={{
+                            position: 'relative',
+                            height: '600px',
+                        }}
                     >
+                        {/* Immagine principale */}
+                        <img
+                            src={imgMichele}
+                            alt="Michele De Marco"
+                            style={{
+                                position: 'absolute',
+                                top: '1%',
+                                left: '20%',
+                                width: '65%',
+                                height: '80%',
+                                objectFit: 'cover',
+                                borderRadius: '20px',
+                                boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
+                            }}
+                        />
+
+                        {/* Seconda immagine sovrapposta */}
                         <img
                             src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&q=80"
-                            alt="Michele De Marco"
-                            style={{ position: 'absolute', top: 0, left: 0, width: '75%', height: '80%', objectFit: 'cover' }}
+                            alt="Michele De Marco 2"
+                            style={{
+                                position: 'absolute',
+                                bottom: '20px',
+                                left: '0',
+                                width: '50%',
+                                height: '45%',
+                                objectFit: 'cover',
+                                borderRadius: '20px',
+                                zIndex: 0,
+                                opacity: 0.9,
+                                boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
+                            }}
                         />
+
+                        {/* Immagine piccola */}
                         <img
                             src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=400&q=80"
                             alt="al lavoro"
-                            style={{ position: 'absolute', bottom: 0, right: 0, width: '55%', height: '45%', objectFit: 'cover', border: '6px solid white' }}
+                            style={{
+                                position: 'absolute',
+                                bottom: 0,
+                                right: 0,
+                                width: '55%',
+                                height: '45%',
+                                objectFit: 'cover',
+                                border: '6px solid white',
+                                borderRadius: '20px',
+                                zIndex: 2,
+                                boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+                            }}
                         />
-                        <div style={{ position: 'absolute', bottom: '12%', left: '-1rem', backgroundColor: '#0a0a0a', padding: '1.2rem 1.8rem' }}>
-                            <p style={{ color: gold, fontSize: '1.8rem', fontFamily: 'Georgia, serif', fontWeight: 300 }}>10+</p>
-                            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.7rem', letterSpacing: '2px', textTransform: 'uppercase' }}>Anni di esperienza</p>
-                        </div>
                     </motion.div>
 
                     <motion.div
@@ -88,7 +131,7 @@ export default function About() {
                         </h2>
                         <div style={{ width: '40px', height: '1px', backgroundColor: gold, marginBottom: '2rem' }} />
                         <p style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '1.5rem' }}>
-                            Sono Michele De Marco, fotografo e videomaker campano con oltre 10 anni di esperienza
+                            Sono Michele De Marco, fotografo e videomaker campano con esperienza
                             nel racconto visivo di matrimoni ed eventi esclusivi. Nasco con una macchina fotografica
                             in mano e una passione viscerale per la luce e le persone.
                         </p>
@@ -106,7 +149,7 @@ export default function About() {
 
             {/* STATS */}
             <section style={{ backgroundColor: '#0a0a0a', padding: '5rem 3rem' }}>
-                <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', textAlign: 'center' }}>
+                <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', textAlign: 'center' }}>
                     {stats.map((s, index) => (
                         <motion.div
                             key={s.label}

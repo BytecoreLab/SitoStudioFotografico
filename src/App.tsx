@@ -1,3 +1,4 @@
+import ScrollToTop from './components/ScrollToTop';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -11,10 +12,13 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboard from './pages/AdminDashboard';
 import SingleProject from './pages/SingleProject';
 import Footer from './components/Footer';
+import CategoryView from './pages/CategoryView';
+
 
 function App() {
     return (
         <>
+            <ScrollToTop />
             <Navbar />
             <main>
                 <Routes>
@@ -30,6 +34,7 @@ function App() {
                         element={<ProtectedRoute requireAdmin={true}><AdminDashboard /></ProtectedRoute>}
                     />
                     <Route path="/progetti/:id" element={<SingleProject />} />
+                    <Route path="/categoria/:slug" element={<CategoryView />} />
                 </Routes>
             </main>
             <Footer/>

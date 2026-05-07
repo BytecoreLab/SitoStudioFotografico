@@ -108,27 +108,23 @@ export default function Navbar() {
                     Party Corner
                 </Link>
 
-                <div style={{ paddingLeft: '1rem', borderLeft: '1px solid rgba(255,255,255,0.2)', display: 'flex', gap: '1rem' }}>
-                    {!session ? (
-                        <Link to="/login" style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
-                            Login / Ospiti
-                        </Link>
-                    ) : (
-                        <>
-                            {isAdmin && (
-                                <Link to="/admin" style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: gold }}>
-                                    Dashboard
-                                </Link>
-                            )}
-                            <button onClick={handleLogout} style={{
-                                fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase',
-                                color: 'rgba(255,255,255,0.5)', background: 'transparent', border: 'none', cursor: 'pointer'
-                            }}>
-                                Logout
-                            </button>
-                        </>
-                    )}
-                </div>
+                {/* Se l'utente è loggato come Admin, mostro Dashboard e Logout. Altrimenti NON MOSTRO NULLA */}
+                {session && (
+                    <div style={{ paddingLeft: '1rem', borderLeft: '1px solid rgba(255,255,255,0.2)', display: 'flex', gap: '1rem' }}>
+                        {isAdmin && (
+                            <Link to="/admin" style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: gold }}>
+                                Dashboard
+                            </Link>
+                        )}
+                        <button onClick={handleLogout} style={{
+                            fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase',
+                            color: 'rgba(255,255,255,0.5)', background: 'transparent', border: 'none', cursor: 'pointer'
+                        }}>
+                            Logout
+                        </button>
+                    </div>
+                )}
+
             </nav>
         </motion.header>
     );

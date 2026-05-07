@@ -1,14 +1,15 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
+import coverMatrimoni from '../assets/cover-matrimoni.png';
+import coverFeste from '../assets/cover-feste.png';
+import coverDrone from '../assets/cover-drone.png';
+import PhotoDeck from '../components/PhotoDeck';
+import imgMichele from '../utils/Michele.png';
+
 
 export default function Home() {
-    const categorie = [
-        { nome: "Matrimoni", keyword: "wedding,couple" },
-        { nome: "Feste ed Eventi", keyword: "party,celebration" },
-        { nome: "Video & Drone", keyword: "aerial,landscape" },
-        { nome: "Servizi Corporate", keyword: "corporate,business" },
-    ];
 
+    const navigate = useNavigate();
     const gold = '#C9A84C';
 
     return (
@@ -32,8 +33,10 @@ export default function Home() {
                         position: 'absolute', inset: 0,
                         width: '100%', height: '100%',
                         objectFit: 'cover',
+                        objectPosition: 'center 30%', // <-- Aggiungi questa riga! (20% focalizza più in alto)
                         filter: 'brightness(0.45)'
                     }}
+
                 />
                 <div style={{ position: 'relative', zIndex: 1, padding: '2rem' }}>
                     <motion.p
@@ -97,68 +100,119 @@ export default function Home() {
                 </motion.div>
             </section>
 
-            {/* SERVIZI */}
-            <section id="portfolio" style={{ backgroundColor: '#fff', padding: '6rem 3rem' }}>
-                <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-                    <p style={{ color: gold, letterSpacing: '4px', fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '1rem' }}>Portfolio</p>
-                    <h2 style={{ color: '#0a0a0a', fontFamily: 'Georgia, serif', fontSize: '2.5rem', fontWeight: 300 }}>Servizi & Categorie</h2>
+            {/* SERVIZI & CATEGORIE - IMMERSIVO CON STUCCO CLASSICO */}
+            <section id="portfolio" style={{
+                backgroundColor: '#FDFBF7', // Avorio elegantissimo
+                // Effetto Stucco Veneziano / Rilievo Classico generato dinamicamente
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='stucco'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.05 0' /%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23stucco)'/%3E%3C/svg%3E")`,
+                padding: '8rem 0',
+                overflow: 'hidden'
+            }}>
+                <div style={{ textAlign: 'center', marginBottom: '6rem' }}>
+                    <p style={{ color: gold, letterSpacing: '4px', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: '1rem' }}>Portfolio</p>
+                    <h2 style={{ color: '#0a0a0a', fontFamily: 'Georgia, serif', fontSize: '3.5rem', fontWeight: 300 }}>Le Collezioni</h2>
                 </div>
-                <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-                    {categorie.map((cat, index) => (
-                        <motion.div
-                            key={cat.nome}
-                            initial={{ x: -20, opacity: 0 }}
-                            whileInView={{ x: 0, opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1, duration: 0.6 }}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '2rem',
-                                padding: '2rem 0',
-                                borderBottom: '1px solid rgba(0,0,0,0.08)',
-                            }}
-                        >
-                <span style={{ color: gold, fontSize: '0.75rem', letterSpacing: '2px', minWidth: '30px' }}>
-                    0{index + 1}
-                </span>
-                            <h3 style={{ color: '#0a0a0a', fontFamily: 'Georgia, serif', fontSize: '1.8rem', fontWeight: 300 }}>
-                                {cat.nome}
-                            </h3>
-                        </motion.div>
-                    ))}
 
-                    <div style={{ textAlign: 'right', marginTop: '3rem' }}>
-                        <Link to="/progetti" style={{
-                            color: gold,
-                            fontSize: '0.75rem',
-                            letterSpacing: '3px',
-                            textTransform: 'uppercase',
-                            borderBottom: `1px solid ${gold}`,
-                            paddingBottom: '3px'
-                        }}>
-                            Vedi tutto il Portfolio →
-                        </Link>
-                    </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8rem' }}>
+                    {[
+                        { nome: 'Matrimoni', slug: 'matrimoni', img: coverMatrimoni, keyword: 'wedding' },
+                        { nome: 'Feste ed Eventi', slug: 'feste-ed-eventi', img: coverFeste, keyword: 'event' },
+                        { nome: 'Video & Drone', slug: 'video-drone', img: coverDrone, keyword: 'aerial' }
+                    ].map((cat, index) => (
+                        <div key={cat.nome} style={{ width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
+
+                            {/* Titolo Sezione */}
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '1px solid rgba(0,0,0,0.08)', paddingBottom: '1rem', marginBottom: '4rem' }}>
+                                <h3 style={{ color: '#0a0a0a', fontFamily: 'Georgia, serif', fontSize: '2.5rem', fontWeight: 300 }}>
+                                    {cat.nome}
+                                </h3>
+                                <button
+                                    onClick={() => navigate(`/categoria/${cat.slug}`)}
+                                    style={{ background: 'none', border: 'none', color: gold, fontSize: '0.85rem', letterSpacing: '3px', textTransform: 'uppercase', cursor: 'pointer', padding: '0.5rem 0', transition: 'opacity 0.3s' }}
+                                    onMouseOver={e => e.currentTarget.style.opacity = '0.6'}
+                                    onMouseOut={e => e.currentTarget.style.opacity = '1'}
+                                >
+                                    Scopri →
+                                </button>
+                            </div>
+
+                            {/* Composizione Immersiva (Fluttuante) */}
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
+
+                                {/* 1. Foto Ufficiale (Centrale) - Entra e poi fa un lento zoom continuo */}
+                                <motion.div
+                                    initial={{ y: 100, opacity: 0 }}
+                                    whileInView={{ y: 0, opacity: 1 }}
+                                    viewport={{ once: true, margin: "-100px" }}
+                                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                                    style={{ width: '100%', maxWidth: '550px', aspectRatio: '3/4', backgroundColor: '#e0e0e0', zIndex: 2, boxShadow: '0 30px 60px rgba(0,0,0,0.2)', overflow: 'hidden' }}
+                                >
+                                    <motion.img
+                                        src={cat.img}
+                                        alt={`${cat.nome} 1`}
+                                        animate={{ scale: [1, 1.05, 1] }} // Zoom lentissimo continuo
+                                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </motion.div>
+
+                                {/* 2. Placeholder 1 (Sinistra) - Fluttua su e giù */}
+                                <motion.div
+                                    initial={{ x: -100, opacity: 0 }}
+                                    whileInView={{ x: 0, opacity: 1 }}
+                                    viewport={{ once: true, margin: "-50px" }}
+                                    transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                    style={{ width: '65%', maxWidth: '350px', aspectRatio: '4/5', alignSelf: 'flex-start', position: 'relative', marginTop: '-200px', zIndex: 1, boxShadow: '0 15px 40px rgba(0,0,0,0.15)', overflow: 'hidden' }}
+                                >
+                                    <motion.img
+                                        src={`https://images.unsplash.com/photo-random?${cat.keyword}&sig=${index}1`}
+                                        alt="placeholder"
+                                        animate={{ y: [0, -15, 0] }} // Effetto fluttuante (Respiro)
+                                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                                        style={{ width: '100%', height: '110%', objectFit: 'cover', filter: 'grayscale(100%) contrast(1.2)' }}
+                                    />
+                                </motion.div>
+
+                                {/* 3. Placeholder 2 (Destra) - Fluttua asincrono */}
+                                <motion.div
+                                    initial={{ x: 100, opacity: 0 }}
+                                    whileInView={{ x: 0, opacity: 1 }}
+                                    viewport={{ once: true, margin: "-50px" }}
+                                    transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                                    style={{ width: '75%', maxWidth: '400px', aspectRatio: '1/1', alignSelf: 'flex-end', position: 'relative', marginTop: '-150px', zIndex: 3, boxShadow: '0 20px 50px rgba(0,0,0,0.2)', overflow: 'hidden' }}
+                                >
+                                    <motion.img
+                                        src={`https://images.unsplash.com/photo-random?${cat.keyword}&sig=${index}2`}
+                                        alt="placeholder"
+                                        animate={{ y: [0, 20, 0] }} // Fluttua al contrario per dinamismo
+                                        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                                        style={{ width: '100%', height: '110%', objectFit: 'cover', filter: 'grayscale(100%) contrast(1.2)' }}
+                                    />
+                                </motion.div>
+
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </section>
+
+
+
             {/* CHI SONO */}
             <section style={{ backgroundColor: '#fff', padding: '8rem 3rem' }}>
                 <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
 
-                    {/* Foto sovrapposte */}
-                    <div style={{ position: 'relative', height: '550px' }}>
-                        <img
-                            src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=500&q=80"
-                            alt="foto 1"
-                            style={{ position: 'absolute', top: 0, left: 0, width: '65%', height: '70%', objectFit: 'cover', zIndex: 1 }}
-                        />
-                        <img
-                            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500&q=80"
-                            alt="foto 2"
-                            style={{ position: 'absolute', bottom: 0, right: 0, width: '65%', height: '70%', objectFit: 'cover', zIndex: 2, border: '6px solid white' }}
+                    {/* Mazzo di Carte Animato */}
+                    <div style={{ position: 'relative', height: '600px' }}>
+                        <PhotoDeck
+                            images={[
+                                imgMichele, // La foto personalizzata in cima
+                                'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=500&q=80',
+                                'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500&q=80'
+                            ]}
                         />
                     </div>
+
 
                     {/* Testo */}
                     <div>
@@ -167,7 +221,7 @@ export default function Home() {
                         <div style={{ width: '50px', height: '1px', backgroundColor: '#C9A84C', marginBottom: '2rem' }}></div>
                         <p style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '1.5rem' }}>
                             Sono un fotografo e videomaker campano specializzato in matrimoni ed eventi esclusivi.
-                            Da oltre 10 anni racconto storie attraverso la mia lente, con uno stile naturale,
+                            Da anni racconto storie attraverso la mia lente, con uno stile naturale,
                             elegante e senza tempo.
                         </p>
                         <p style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '2.5rem' }}>
