@@ -12,7 +12,6 @@ import matrimoni1 from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_10
 import matrimoni2 from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Matrimoni/DSC03399.jpg';
 import matrimoni3 from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Matrimoni/_DSC2798.jpg';
 import feste2 from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Feste ed Eventi/_DSC3781-Migliorato-NR.jpg';
-import trailerVideo from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Trailer/v&a trailer.mp4';
 
 
 export default function Home() {
@@ -135,7 +134,7 @@ export default function Home() {
                     images={[
                         coverDrone,
                         'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=1600&q=80',
-                        trailerVideo
+                        'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1600&q=80'
                     ]} 
                 />
             </div>
