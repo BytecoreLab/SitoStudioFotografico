@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import imgMichele from '../utils/Michele.png';
+import imgMichele from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/About/DSC05416.JPG';
 
 const stats = [
-    { numero: '300+', label: 'Matrimoni fotografati' },
-    { numero: '500+', label: 'Eventi realizzati' },
-    { numero: '15+', label: 'Premi ricevuti' },
+    { numero: '50+', label: 'Matrimoni fotografati' },
+    { numero: '50+', label: 'Eventi realizzati' },
+    { numero: '100+', label: 'Clienti soddisfatti' },
 ];
 
 const valori = [
@@ -75,12 +75,13 @@ export default function About() {
                             alt="Michele De Marco"
                             style={{
                                 position: 'absolute',
-                                top: '1%',
-                                left: '20%',
-                                width: '65%',
+                                top: '-10%',
+                                left: '15%',
+                                width: '70%',
                                 height: '80%',
                                 objectFit: 'cover',
                                 borderRadius: '20px',
+                                zIndex: 1,
                                 boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
                             }}
                         />
@@ -91,14 +92,14 @@ export default function About() {
                             alt="Michele De Marco 2"
                             style={{
                                 position: 'absolute',
-                                bottom: '20px',
-                                left: '0',
+                                bottom: '-15%',
+                                left: '-5%',
                                 width: '50%',
-                                height: '45%',
+                                height: '40%',
                                 objectFit: 'cover',
                                 borderRadius: '20px',
-                                zIndex: 0,
-                                opacity: 0.9,
+                                zIndex: 2,
+                                opacity: 0.95,
                                 boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
                             }}
                         />
@@ -109,14 +110,14 @@ export default function About() {
                             alt="al lavoro"
                             style={{
                                 position: 'absolute',
-                                bottom: 0,
-                                right: 0,
+                                bottom: '-20%',
+                                right: '-5%',
                                 width: '55%',
                                 height: '45%',
                                 objectFit: 'cover',
                                 border: '6px solid white',
                                 borderRadius: '20px',
-                                zIndex: 2,
+                                zIndex: 3,
                                 boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
                             }}
                         />

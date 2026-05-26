@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../services/supabaseClient';
 import type { Session } from '@supabase/supabase-js';
+import mainLogo from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Logo/Main Logo (6).png';
 
 export default function Navbar() {
     const location = useLocation();
@@ -65,15 +66,8 @@ export default function Navbar() {
                 transition: 'background-color 0.4s ease, border-bottom 0.4s ease'
             }}
         >
-            <Link to="/" style={{
-                fontFamily: 'Georgia, serif',
-                fontWeight: 400,
-                fontSize: '1.1rem',
-                letterSpacing: '4px',
-                textTransform: 'uppercase',
-                color: 'white'
-            }}>
-                Michele De Marco
+            <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>
+                <img src={mainLogo} alt="Michele De Marco" style={{ height: '40px', transform: 'scale(7)', transformOrigin: 'left center', objectFit: 'contain' }} />
             </Link>
 
             <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import mainLogo from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Logo/Main Logo (6).png';
 
 export default function Footer() {
     return (
@@ -9,10 +10,8 @@ export default function Footer() {
             textAlign: 'center',
             marginTop: '4rem'
         }}>
-            <div style={{ marginBottom: '2rem' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 300, letterSpacing: '4px', marginBottom: '1rem', textTransform: 'uppercase' }}>
-                    Michele De Marco
-                </h3>
+            <div style={{ marginBottom: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <img src={mainLogo} alt="Michele De Marco" style={{ height: '80px', transform: 'scale(6)', transformOrigin: 'center center', objectFit: 'contain', marginBottom: '1.5rem' }} />
                 <p style={{ color: '#888', fontSize: '0.9rem', maxWidth: '400px', margin: '0 auto' }}>
                     Racconti visivi eleganti e senza tempo per Matrimoni ed Eventi esclusivi in tutta Italia.
                 </p>
