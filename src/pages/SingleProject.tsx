@@ -57,10 +57,10 @@ export default function SingleProject() {
     const lightboxSlides = allPhotos.map(url => ({ src: url }));
 
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} style={{paddingTop: '70px' , backgroundColor: '#FDFBF7'}}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} style={{paddingTop: '70px' , backgroundColor: 'var(--bg-primary)'}}>
 
             {/* 1. SEZIONE SLIDESHOW FULL SCREEN CON TRUCCO "BLUR" PER FOTO VERTICALI */}
-            <div style={{ height: '75vh', width: '100vw', backgroundColor: '#000', overflow: 'hidden' }}>
+            <div data-nav-theme="dark" style={{ height: '75vh', width: '100vw', backgroundColor: 'var(--bg-dark)', overflow: 'hidden' }}>
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
                     navigation

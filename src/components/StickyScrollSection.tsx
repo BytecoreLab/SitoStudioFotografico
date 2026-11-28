@@ -59,7 +59,7 @@ export default function StickyScrollSection({ title, slug, images }: StickyProps
     });
 
     return (
-        <div ref={containerRef} style={{ height: containerHeight, position: 'relative' }}>
+        <div ref={containerRef} data-nav-theme="dark" style={{ height: containerHeight, position: 'relative' }}>
             
             {/* Blocco Sticky: Questo div rimane bloccato sullo schermo mentre si scende lungo i 300vh */}
             <div style={{ position: 'sticky', top: 0, height: '100vh', width: '100%', overflow: 'hidden', backgroundColor: '#0a0a0a' }}>

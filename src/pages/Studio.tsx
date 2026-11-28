@@ -43,9 +43,9 @@ export default function Studio() {
             transition={{ duration: 0.8 }}
         >
             {/* HERO */}
-            <section style={{
+            <section data-nav-theme="dark" style={{
                 height: '50vh',
-                backgroundColor: '#0a0a0a',
+                backgroundColor: 'var(--bg-dark)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -69,7 +69,7 @@ export default function Studio() {
             </section>
 
             {/* SERVIZI GRID */}
-            <section style={{ backgroundColor: '#fff', padding: '7rem 3rem' }}>
+            <section style={{ backgroundColor: 'var(--bg-primary)', padding: '7rem 3rem' }}>
                 <div style={{
                     maxWidth: '1000px',
                     margin: '0 auto',
@@ -102,7 +102,7 @@ export default function Studio() {
             </section>
 
             {/* QUOTE */}
-            <section style={{ backgroundColor: '#0a0a0a', padding: '6rem 3rem', textAlign: 'center' }}>
+            <section data-nav-theme="dark" style={{ backgroundColor: 'var(--bg-dark)', padding: '6rem 3rem', textAlign: 'center' }}>
                 <motion.p
                     initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                     style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.2rem, 3vw, 2rem)', fontWeight: 300, color: 'white', maxWidth: '700px', margin: '0 auto', lineHeight: 1.8, fontStyle: 'italic' }}

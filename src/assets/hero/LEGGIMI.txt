@@ -1,0 +1,11 @@
+Le foto in questa cartella (.jpg, .jpeg, .png, .webp) compaiono automaticamente
+nella hero della home, in ordine di nome: 01-..., 02-..., 03-...
+Le scritte compaiono solo sulla prima.
+
+Metti qui solo copie leggere per il web, non gli originali della fotocamera
+(gli originali vanno in ../hero-originali/). Per creare la copia leggera,
+da PowerShell nella cartella sito-studio-react:
+
+  powershell -ExecutionPolicy Bypass -File scripts\ottimizza-foto.ps1 -Sorgente "src\assets\hero-originali\FOTO.jpg" -Destinazione "src\assets\hero\04-nome-foto.jpg"
+
+Consiglio: foto orizzontali. La copia esce larga 2200 px, di solito 250-450 KB.

@@ -1,10 +1,15 @@
 :root {
-    /* Look luminoso ed elegante */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f7f7f7;
-    --text-primary: #1a1a1a;
-    --text-secondary: #666666;
-    --accent-color: #000000;
+    /* Palette: sfondi che tendono al verde salvia, con un antracite verdastro per le zone scure */
+    --bg-primary: #F4F5F0;     /* sfondo base: bianco sporco con un velo di verde */
+    --bg-secondary: #E8EAE3;   /* salvia chiarissima: sezioni alternate, riquadri, segnaposto foto */
+    --bg-sage: #B8BDB0;        /* salvia chiara: fasce */
+    --bg-sage-deep: #A7AE9E;   /* salvia piena: accenti */
+    --bg-dark: #2F332D;        /* antracite verde: sezioni scure */
+    --bg-darkest: #252823;     /* footer */
+    --bg-dark-glass: rgba(47, 51, 45, 0.97); /* menu a tendina aperto */
+    --text-primary: #2B2A27;
+    --text-secondary: #5E6159;
+    --accent-color: #2B2A27;
 
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --transition-fast: 0.2s ease-in-out;
@@ -38,6 +43,29 @@ a:hover {
 
 ul {
     list-style: none;
+}
+
+/* Logo: il PNG (1563x1563) ha molto margine trasparente attorno alla scritta.
+   Il contenitore mostra solo la scritta (misurata: x 172–1394, y 592–960, con qualche px di respiro),
+   così il logo occupa il suo spazio reale invece di essere ingrandito con transform
+   (che lo faceva finire sopra al menu e allargava la pagina su telefono).
+   --logo-w = larghezza visibile della scritta. */
+.brand-logo {
+    --logo-w: 156px;
+    position: relative;
+    display: block;
+    width: var(--logo-w);
+    height: calc(var(--logo-w) * 0.3011);
+    overflow: hidden;
+}
+
+.brand-logo img {
+    position: absolute;
+    max-width: none;
+    width: calc(var(--logo-w) * 1.2791);
+    height: auto;
+    left: calc(var(--logo-w) * -0.1407);
+    top: calc(var(--logo-w) * -0.4845);
 }
 
 /* Utilities per bottoni generici */

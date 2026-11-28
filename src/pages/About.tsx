@@ -21,8 +21,9 @@ export default function About() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
 
             {/* HERO */}
-            <section style={{
+            <section data-nav-theme="dark" style={{
                 height: '100vh',
+                backgroundColor: 'var(--bg-dark)',
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
@@ -57,7 +58,7 @@ export default function About() {
             </section>
 
             {/* BIO */}
-            <section style={{ backgroundColor: '#fff', padding: '8rem 3rem' }}>
+            <section style={{ backgroundColor: 'var(--bg-primary)', padding: '8rem 3rem' }}>
                 <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' }}>
                     <motion.div
                         initial={{ x: -40, opacity: 0 }}
@@ -149,7 +150,7 @@ export default function About() {
             </section>
 
             {/* STATS */}
-            <section style={{ backgroundColor: '#0a0a0a', padding: '5rem 3rem' }}>
+            <section data-nav-theme="dark" style={{ backgroundColor: 'var(--bg-dark)', padding: '5rem 3rem' }}>
                 <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', textAlign: 'center' }}>
                     {stats.map((s, index) => (
                         <motion.div
@@ -164,7 +165,7 @@ export default function About() {
             </section>
 
             {/* VALORI */}
-            <section style={{ backgroundColor: '#fff', padding: '8rem 3rem' }}>
+            <section style={{ backgroundColor: 'var(--bg-secondary)', padding: '8rem 3rem' }}>
                 <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
                     <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
                         <p style={{ color: gold, letterSpacing: '4px', fontSize: '0.72rem', textTransform: 'uppercase', marginBottom: '1rem' }}>Il mio approccio</p>
@@ -186,7 +187,7 @@ export default function About() {
             </section>
 
             {/* CTA */}
-            <section style={{ backgroundColor: '#0a0a0a', padding: '7rem 3rem', textAlign: 'center' }}>
+            <section data-nav-theme="dark" style={{ backgroundColor: 'var(--bg-dark)', padding: '7rem 3rem', textAlign: 'center' }}>
                 <motion.p
                     initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                     style={{ color: gold, letterSpacing: '4px', fontSize: '0.72rem', textTransform: 'uppercase', marginBottom: '1.5rem' }}

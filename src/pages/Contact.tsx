@@ -20,9 +20,9 @@ export default function Contact() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
 
             {/* HERO */}
-            <section style={{
+            <section data-nav-theme="dark" style={{
                 height: '40vh',
-                backgroundColor: '#0a0a0a',
+                backgroundColor: 'var(--bg-dark)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -46,7 +46,7 @@ export default function Contact() {
             </section>
 
             {/* CONTENUTO */}
-            <section style={{ backgroundColor: '#fff', padding: '7rem 3rem' }}>
+            <section style={{ backgroundColor: 'var(--bg-primary)', padding: '7rem 3rem' }}>
                 <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '6rem', alignItems: 'start' }}>
 
                     {/* INFO */}

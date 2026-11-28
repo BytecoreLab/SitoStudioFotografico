@@ -40,7 +40,7 @@ export default function CategoryView() {
     }, [categoryName]);
 
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '8rem 2rem', minHeight: '80vh', backgroundColor: '#FDFBF7' }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '8rem 2rem', minHeight: '80vh', backgroundColor: 'var(--bg-primary)' }}>
             <div style={{ textAlign: 'center', marginBottom: '6rem' }}>
                 <p style={{ color: '#C9A84C', textTransform: 'uppercase', letterSpacing: '4px', fontSize: '0.85rem', marginBottom: '1rem' }}>Collezione</p>
                 <h1 style={{ fontFamily: 'Georgia, serif', fontSize: '3.5rem', fontWeight: 300, color: '#0a0a0a' }}>{categoryName}</h1>
@@ -64,7 +64,7 @@ export default function CategoryView() {
                             onClick={() => navigate(`/progetti/${project.id}`)}
                             style={{ cursor: 'pointer' }}
                         >
-                            <div style={{ width: '100%', aspectRatio: '4/5', overflow: 'hidden', backgroundColor: '#e0e0e0', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
+                            <div style={{ width: '100%', aspectRatio: '4/5', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
                                 <img
                                     src={project.cover_url}
                                     alt={project.title}
