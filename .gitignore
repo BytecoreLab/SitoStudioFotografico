@@ -23,5 +23,27 @@ dist-ssr
 *.sln
 *.sw?
 
-# Video pesanti
+# Video pesanti (GitHub rifiuta i file sopra i 100 MB)
 *.mp4
+
+# Variabili d'ambiente: si condivide solo l'esempio
+.env
+.env.*
+!.env.example
+
+# Risultati dei test
+coverage
+test-results
+playwright-report
+
+# AI Company OS: si condividono piano, profilo e mappa del contesto;
+# pacchetti di consegna, copie di sicurezza e grafi generati restano locali
+.aicos/*
+!.aicos/plan.json
+!.aicos/project.json
+!.aicos/CONTEXT_MAP.md
+tasks/*.diario.md
+
+# Claude Code: si condivide la configurazione dell'anteprima, non le impostazioni personali
+.claude/*
+!.claude/launch.json

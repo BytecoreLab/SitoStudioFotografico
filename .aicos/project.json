@@ -1,0 +1,19 @@
+{
+  "aicosProjectId" : 14,
+  "name" : "SitoStudioFotografico",
+  "projectType" : "WEB_APP",
+  "stack" : "React 19 + TypeScript + Vite\nFramer Motion, React Router 7, Swiper, yet-another-react-lightbox\nSupabase (Auth, PostgreSQL, Storage)\nVitest + Testing Library, Playwright + axe",
+  "autonomyLevel" : "GUIDED",
+  "planStatus" : "DRAFT",
+  "context" : {
+    "masterPrompt" : "MASTER_PROMPT.md",
+    "governance" : "AGENTS.md",
+    "implementationPlan" : "docs/IMPLEMENTATION_PLAN.md",
+    "plan" : ".aicos/plan.json",
+    "phases" : "docs/phases/",
+    "tasks" : "tasks/",
+    "adr" : "docs/adr/",
+    "references" : "references/",
+    "handoffs" : ".aicos/handoffs/"
+  }
+}
