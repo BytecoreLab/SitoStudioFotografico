@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
 interface StickyProps {
@@ -8,7 +8,7 @@ interface StickyProps {
     images: string[];
 }
 
-function StickyImage({ src, index, total, scrollYProgress, title }: { src: string, index: number, total: number, scrollYProgress: any, title: string }) {
+function StickyImage({ src, index, total, scrollYProgress, title }: { src: string, index: number, total: number, scrollYProgress: MotionValue<number>, title: string }) {
     const startAnimation = index === 0 ? 0 : (index - 0.2) / total;
     const endAnimation = index === 0 ? 1 : index / total;
 
