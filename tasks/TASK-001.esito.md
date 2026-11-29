@@ -68,8 +68,9 @@ Nessun file in `src/` è stato modificato: la task esclude la correzione degli e
   browser già installato.
 - **Screenshot in JPEG qualità 80, a 1× di densità**: pagine intere fino a 5 474 px di altezza restano fra 100
   e 500 kB, adatte a stare in git.
-- **Nessun push**: il branch è solo locale. Pubblicarlo su GitHub e GitLab è un'azione esterna e la decide
-  l'operatore.
+- **Push solo su richiesta**: il commit è stato fatto in locale; il 29 novembre, su richiesta esplicita
+  dell'operatore, il branch è stato pubblicato su `origin` (GitHub) e `gitlab`. La CI di GitHub Actions non
+  parte, perché gira solo su `main` e sulle pull request.
 - **Commit solo dei file di TASK-001**: TASK-002 lavorava in parallelo nella stessa cartella. Il cambio di
   branch (16:20) è avvenuto prima delle sue modifiche (dalle 16:22), che quindi si trovano, non committate, sul
   branch `feature/aggiornamento-pagine`: chi chiude TASK-002 le committa lì.
@@ -77,7 +78,8 @@ Nessun file in `src/` è stato modificato: la task esclude la correzione degli e
 ## Cosa resta
 
 - **Review dell'operatore** e chiusura della task in AI Company OS.
-- **Push del branch** `feature/aggiornamento-pagine` su `origin` (GitHub) e `gitlab`, se l'operatore lo vuole.
+- **Unione in `main`**: il branch è pubblicato su GitHub e GitLab; il merge (con una pull request, che fa
+  partire la CI) lo decide l'operatore.
 - **Copia di sicurezza** dei due reportage fuori dal repository (16,3 GB che git ora ignora).
 - **Consenso** degli sposi (e dei genitori dei minori) prima di pubblicare le foto nuove.
 - I problemi trovati sono assegnati alle task del piano nella tabella di riepilogo dell'audit; due non hanno

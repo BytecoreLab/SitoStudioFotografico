@@ -81,7 +81,8 @@ Branch `feature/aggiornamento-pagine` creato da `main`, dove il lavoro in corso 
 aggiunge audit, screenshot e la regola di `.gitignore` per i due reportage nuovi (`src/assets/photos*/`, 16,3 GB,
 fuori da git). `npm run build` riuscito con un avviso sul bundle da 733 kB, `npm run lint` pulito.
 `docs/PAGES_AUDIT.md` copre tutte le route, `/faq` e la 404; screenshot di Home e Portfolio a 1440 e 375 px in
-`references/screenshots/`, rifacibili con `scripts/screenshot-pagine.mjs`. Nessun push. Esito completo:
+`references/screenshots/`, rifacibili con `scripts/screenshot-pagine.mjs`. Branch pubblicato su GitHub e GitLab
+su richiesta dell'operatore; il merge in `main` resta da decidere. Esito completo:
 [TASK-001.esito.md](TASK-001.esito.md); lezione di ripasso in `lessons/TASK-001.lezione.md`.
 
 ## Note
