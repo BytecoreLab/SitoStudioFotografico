@@ -70,7 +70,20 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-003.esito.md`](TASK-003.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Confronto misurato fra riferimento e sito (1440 e 375 px), pagina di prova `/__specimen` solo in sviluppo con
+tre coppie di font liberi più «Oggi», ADR-001 **approvato** dall'operatore il 29 novembre 2026 (coppia B,
+Playfair + Jost, SIL OFL 1.1, con le regole consigliate) e `docs/design-system.md` con token proposti, mappa delle sezioni di 7 pagine e 25 foto candidate
+dai reportage nuovi. Test verdi: la route non è nella build (`node scripts/verifica-specimen.mjs`), lint,
+typecheck, Vitest. Criteri di completamento soddisfatti; resta la review. Dettagli in
+[TASK-003.esito.md](TASK-003.esito.md).
 
 ## Note
+
+- Contrasti: oggi il bianco su salvia (Portfolio, catalogo) e l'oro sul chiaro (eyebrow e link in Home,
+  Portfolio, Chi Sono, Contatti) non arrivano a 4,5:1. ADR-001 dà le regole; le correzioni spettano alle task
+  delle pagine.
+- I nomi di alcuni file esistono in entrambe le cartelle di foto (es. `DSC09897.jpg`): citare sempre la cartella.
+- `node scripts/verifica-specimen.mjs` non è ancora in `package.json` né nella CI: va aggiunto quando
+  `package.json` non è in modifica da altre task.
+- Le foto candidate si pubblicano solo con il consenso degli sposi (e dei genitori per i minori).
 

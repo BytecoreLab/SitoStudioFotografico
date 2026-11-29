@@ -1,0 +1,547 @@
+/* Specimen tipografico (TASK-003): solo sviluppo.
+   I valori qui sotto sono la PROPOSTA di design-system.md: TASK-004 li porterà in src/styles/tokens.css.
+   Tutto è chiuso dentro .specimen, così questa pagina non tocca il resto del sito. */
+
+.specimen {
+    /* palette di oggi (index.css) */
+    --sp-bg: #F4F5F0;
+    --sp-bg-2: #E8EAE3;
+    --sp-sage: #B8BDB0;
+    --sp-sage-deep: #A7AE9E;
+    --sp-dark: #2F332D;
+    --sp-text: #2B2A27;
+    --sp-text-2: #5E6159;
+    /* oro: decorazioni (2,1:1 sul chiaro) e versione scura per il testo (5,3:1 sul chiaro) */
+    --sp-gold: #C9A84C;
+    --sp-gold-text: #7D6218;
+
+    --sp-gutter: clamp(1.5rem, 5vw, 3rem);
+    --sp-space: clamp(4.5rem, 10vw, 9rem);
+    --sp-max: 1200px;
+
+    background: var(--sp-bg);
+    color: var(--sp-text);
+    font-family: var(--sp-sans);
+    padding-bottom: 5rem; /* spazio per il pannello fisso */
+}
+
+/* ---------- Contesti di colore: ogni fondo dice che colore ha l'inchiostro ---------- */
+
+.specimen .sp-on-light {
+    --ink: var(--sp-text);
+    --ink-soft: var(--sp-text-2);
+    --paper: var(--sp-bg);
+    --eyebrow: var(--sp-gold-text);
+    background: var(--sp-bg);
+    color: var(--ink);
+}
+
+/* Sulla salvia l'oro non si legge (1,2:1) e il bianco nemmeno (1,9:1): testo antracite */
+.specimen .sp-on-sage {
+    --ink: var(--sp-text);
+    --ink-soft: #3F423C;
+    --paper: var(--sp-sage);
+    --eyebrow: var(--sp-text);
+    background: var(--sp-sage);
+    color: var(--ink);
+}
+
+.specimen .sp-on-sage--deep {
+    --paper: var(--sp-sage-deep);
+    --ink-soft: var(--sp-text); /* #3F423C qui varrebbe 4,47:1: sotto la soglia */
+    background: var(--sp-sage-deep);
+}
+
+.specimen .sp-on-dark {
+    --ink: #FFFFFF;
+    --ink-soft: rgba(255, 255, 255, 0.82);
+    --paper: var(--sp-text);
+    --eyebrow: var(--sp-gold);
+    background: var(--sp-dark);
+    color: var(--ink);
+}
+
+/* «Oro come oggi»: l'oro chiaro ovunque, anche dove non si legge */
+.specimen[data-oro='attuale'] .sp-on-light,
+.specimen[data-oro='attuale'] .sp-on-sage {
+    --eyebrow: var(--sp-gold);
+}
+
+/* ---------- Tipografia ---------- */
+
+.specimen .sp-hero__title,
+.specimen .sp-display,
+.specimen .sp-name,
+.specimen .sp-h2,
+.specimen .sp-h3,
+.specimen .sp-quote__text {
+    font-family: var(--sp-serif);
+    font-weight: var(--sp-title-weight);
+    font-optical-sizing: auto;
+    letter-spacing: 0;
+}
+
+.specimen .sp-hero__title {
+    font-size: clamp(3rem, 2rem + 5.5vw, 6.25rem);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+}
+
+.specimen[data-hero-maiuscolo='true'] .sp-hero__title {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.04;
+}
+
+.specimen .sp-display {
+    font-size: clamp(2.75rem, 1.5rem + 6.5vw, 7.5rem);
+    line-height: 1.04;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.specimen .sp-name {
+    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.375rem);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.specimen .sp-h2 {
+    font-size: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+    line-height: 1.18;
+}
+
+.specimen .sp-h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
+    line-height: 1.15;
+}
+
+.specimen .sp-quote__text {
+    font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.125rem);
+    line-height: 1.2;
+}
+
+/* Parole accentate nei titoli misti: più piene oppure in corsivo, mai in oro */
+.specimen[data-accento='peso'] .sp-accent {
+    font-weight: var(--sp-accent-weight);
+}
+
+.specimen[data-accento='corsivo'] .sp-accent {
+    font-style: italic;
+}
+
+.specimen .sp-eyebrow {
+    font-family: var(--sp-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+    margin-bottom: 1.25rem;
+}
+
+.specimen .sp-lead {
+    font-family: var(--sp-sans);
+    font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.specimen .sp-body {
+    font-family: var(--sp-sans);
+    font-size: clamp(0.975rem, 0.93rem + 0.2vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 38rem;
+}
+
+/* Linea d'oro sottile: l'oro come decorazione, dove va bene a ogni contrasto */
+.specimen .sp-rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    background: var(--sp-gold);
+    margin: 2rem auto;
+}
+
+/* ---------- Pulsanti a contorno ---------- */
+
+.specimen .sp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 2.25rem;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    color: var(--ink);
+    background: transparent;
+    font-family: var(--sp-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.specimen .sp-button:hover {
+    opacity: 1;
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.specimen .sp-button:focus-visible {
+    outline: 1px solid var(--sp-gold);
+    outline-offset: 3px;
+}
+
+.specimen[data-pulsanti='frase'] .sp-button {
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-transform: none;
+}
+
+.specimen[data-pulsanti='oro'] .sp-button {
+    color: var(--sp-gold);
+}
+
+.specimen[data-pulsanti='oro'] .sp-button:hover {
+    background: var(--sp-gold);
+    color: var(--sp-text);
+}
+
+/* Etichetta tecnica di ogni sezione (ruolo e misura) */
+.specimen .sp-tag {
+    position: absolute;
+    right: var(--sp-gutter);
+    bottom: 1rem;
+    font: 11px/1.4 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    opacity: 0.75;
+}
+
+/* ---------- Sezioni ---------- */
+
+.specimen .sp-section {
+    position: relative;
+    padding: var(--sp-space) var(--sp-gutter);
+}
+
+.specimen .sp-hero,
+.specimen .sp-invite {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.specimen .sp-hero {
+    min-height: 100svh;
+}
+
+.specimen .sp-invite {
+    min-height: clamp(460px, 80vh, 760px);
+}
+
+.specimen .sp-hero__photo,
+.specimen .sp-invite__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.specimen .sp-hero__photo {
+    object-position: 62% 30%;
+}
+
+.specimen .sp-hero__shade,
+.specimen .sp-invite__shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.18) 75%);
+}
+
+.specimen .sp-invite__shade {
+    background: rgba(37, 40, 35, 0.45);
+}
+
+.specimen .sp-hero__content,
+.specimen .sp-invite__content {
+    position: relative;
+    max-width: 1100px;
+    padding: 7rem var(--sp-gutter) 4rem;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.3);
+}
+
+.specimen .sp-hero__content .sp-lead {
+    margin-bottom: 2.25rem;
+}
+
+.specimen .sp-invite__content .sp-h2 {
+    margin-bottom: 2.25rem;
+}
+
+.specimen .sp-statement {
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.specimen .sp-about {
+    max-width: var(--sp-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+}
+
+.specimen .sp-about .sp-lead {
+    margin-bottom: 2rem;
+}
+
+.specimen .sp-about .sp-body {
+    margin-bottom: 2.5rem;
+}
+
+.specimen .sp-about__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.specimen .sp-quote {
+    max-width: 56rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.specimen .sp-quote__mark {
+    display: block;
+    font-family: var(--sp-serif);
+    font-size: clamp(5rem, 4rem + 4vw, 8rem);
+    line-height: 0.6;
+    height: 0.45em;
+    color: var(--sp-gold);
+}
+
+.specimen .sp-quote__by {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.specimen .sp-collections__head {
+    text-align: center;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.specimen .sp-collections__grid {
+    max-width: var(--sp-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+}
+
+.specimen .sp-card {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    text-align: center;
+}
+
+.specimen .sp-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+}
+
+/* ---------- Scala, pulsanti, licenze ---------- */
+
+.specimen .sp-scale__title {
+    max-width: var(--sp-max);
+    margin: 0 auto 2rem;
+}
+
+.specimen .sp-scale__title:not(:first-child) {
+    margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.specimen .sp-scale__list {
+    max-width: var(--sp-max);
+    margin: 0 auto;
+    border-top: 1px solid rgba(43, 42, 39, 0.15);
+}
+
+.specimen .sp-scale__list > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(43, 42, 39, 0.15);
+}
+
+.specimen .sp-scale__list dt {
+    font: 12px/1.4 ui-monospace, Consolas, monospace;
+    color: var(--sp-text-2);
+}
+
+.specimen .sp-scale__sample {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.specimen .sp-swatches {
+    max-width: var(--sp-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.specimen .sp-swatch {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    padding: 3rem 1rem 1.5rem;
+}
+
+.specimen .sp-swatch small {
+    font: 11px/1.4 ui-monospace, Consolas, monospace;
+    color: var(--ink-soft);
+}
+
+.specimen .sp-swatch--photo {
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 100vmax rgba(37, 40, 35, 0.45);
+}
+
+.specimen .sp-licenses {
+    max-width: var(--sp-max);
+    margin: 0 auto;
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+}
+
+/* ---------- Pannello di prova (font di sistema, per non confondersi con i candidati) ---------- */
+
+.sp-panel {
+    position: fixed;
+    z-index: 200;
+    left: 50%;
+    bottom: 0.75rem;
+    translate: -50% 0;
+    width: min(1100px, calc(100% - 1.5rem));
+    max-height: calc(100svh - 1.5rem);
+    overflow: auto;
+    background: rgba(37, 40, 35, 0.95);
+    color: #F4F5F0;
+    border: 1px solid rgba(201, 168, 76, 0.45);
+    font: 14px/1.45 system-ui, 'Segoe UI', sans-serif;
+    backdrop-filter: blur(8px);
+}
+
+.sp-panel summary {
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
+
+.sp-panel__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 0 1rem 1rem;
+}
+
+.sp-panel fieldset {
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    align-items: center;
+}
+
+.sp-panel legend {
+    float: left;
+    margin-right: 0.6rem;
+    color: #C9A84C;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sp-panel label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    cursor: pointer;
+}
+
+.sp-panel select {
+    font: inherit;
+    padding: 0.2rem 0.3rem;
+}
+
+.sp-panel__note {
+    flex-basis: 100%;
+    color: rgba(244, 245, 240, 0.8);
+}
+
+.sp-panel output {
+    color: #FFFFFF;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    user-select: all;
+}
+
+/* ---------- Telefono e tablet ---------- */
+
+@media (max-width: 820px) {
+    .specimen .sp-about,
+    .specimen .sp-collections__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .specimen .sp-about__photo {
+        max-width: 420px;
+    }
+
+    .specimen .sp-swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .specimen .sp-scale__list > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+
+    .specimen .sp-tag {
+        position: static;
+        margin-top: 2rem;
+    }
+
+    .specimen .sp-hero .sp-tag,
+    .specimen .sp-invite .sp-tag {
+        position: absolute;
+        left: var(--sp-gutter);
+    }
+}
