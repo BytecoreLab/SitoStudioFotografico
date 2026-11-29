@@ -1,6 +1,6 @@
 # TASK-002 — Installa Vitest e Testing Library con un test di fumo per route
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: OPEN · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: DONE · Priorità: HIGH
 > Agente principale: LFM Test Engineer (Test Engineer)
 
 ## Obiettivo
@@ -70,7 +70,34 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-002.esito.md`](TASK-002.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Vitest 5 con jsdom e Testing Library installati: `npm run test` esegue 8 test verdi (6 test di fumo delle route
+pubbliche, ciascuno con il suo h1 atteso, e 2 test che provano che i dati arrivano solo dal mock di Supabase).
+Setup con jest-dom, mock di Supabase via `vi.mock`, `fetch` bloccato, `matchMedia`, `IntersectionObserver`,
+`scrollTo` e `elementsFromPoint` finti; helper `renderWithRouter(ui, { route })`. Lint e build passano.
+Committato sul branch feature/aggiornamento-pagine alla chiusura. Lezione di ripasso in `lessons/TASK-002.lezione.md`.
+Esito completo: [TASK-002.esito.md](TASK-002.esito.md).
+
+**Chiusa dall'operatore il 2026-11-29** dopo la review (registrata anche in AI Company OS).
 
 ## Note
+
+- 2026-11-29 — Aggiunto il mock di `document.elementsFromPoint`, non previsto dalla task: la Navbar lo chiama
+  a ogni pagina e jsdom non ce l'ha (senza, falliscono tutte le route). `ResizeObserver` non serve.
+- La CI esegue già `npm run test --if-present`: ora il passo gira davvero. Il commento in
+  `.github/workflows/ci.yml` («finché non c'è, il passo non fa nulla») è superato e `--if-present` si può togliere.
+  Non toccato perché fuori scope.
+- Il mock di Supabase copre solo letture (`select`, `eq`, `order`, `single`) e `auth.getSession`,
+  `onAuthStateChange`, `signOut`. Scritture (`insert`, `update`, `delete`), Storage e `signInWithPassword` vanno
+  aggiunti quando arrivano i test di Login e Admin.
+- Il blocco della rete copre `fetch` (quello che usa Supabase), non `XMLHttpRequest` né `WebSocket`.
+- L'`IntersectionObserver` finto non segnala mai «in vista»: gli elementi con `whileInView` restano allo stato
+  iniziale (spesso `opacity: 0`). `toBeInTheDocument` funziona; `toBeVisible` su quegli elementi fallirebbe.
+- I titoli attesi in `src/App.test.tsx` sono quelli di oggi: quando TASK-004/005 cambiano i titoli delle pagine,
+  va aggiornata la lista `publicRoutes`.
+- `npm audit` segnala 21 vulnerabilità, già presenti prima di questa task (dirette: `vite`, `react-router-dom`,
+  `typescript-eslint`): da valutare in una task a parte.
+- Altre sessioni lavoravano in parallelo nella stessa cartella: TASK-001 ha creato il branch
+  `feature/aggiornamento-pagine` e committato i suoi file (`d060e83`); `src/dev/`, `scripts/verifica-specimen.mjs`
+  e la modifica a `src/App.tsx` sono di TASK-003, non di TASK-002.
+  Nel commit di TASK-002 vanno solo i file elencati nell'esito.
 
