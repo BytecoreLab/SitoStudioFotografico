@@ -97,3 +97,9 @@ repository: le misure sono numeri, le foto dello specimen sono quelle del sito.
   (non fatto qui per non toccare `package.json`, che TASK-002 stava modificando in parallelo).
 - La pagina `/__specimen` si può cancellare (cartella `src/dev/` e quattro righe di `App.tsx`) quando i font
   sono installati.
+
+## Chiusura
+
+L'operatore ha fatto la review e ha chiuso la task il 29 novembre 2026, anche in AI Company OS. Commit
+`e09d318` su `feature/aggiornamento-pagine`, pubblicato su GitHub e GitLab. I punti di «Cosa resta» passano
+alle task indicate (TASK-004, TASK-006).

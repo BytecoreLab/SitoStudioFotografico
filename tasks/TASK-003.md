@@ -1,6 +1,6 @@
 # TASK-003 — Fissa la direzione visiva ispirata a robertopanciatici.com
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: OPEN · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: CLOSED (29 novembre 2026, dopo la review dell'operatore) · Priorità: HIGH
 > Agente principale: Claude UI/UX Designer (UI/UX Designer)
 
 ## Obiettivo
@@ -74,7 +74,7 @@ Confronto misurato fra riferimento e sito (1440 e 375 px), pagina di prova `/__s
 tre coppie di font liberi più «Oggi», ADR-001 **approvato** dall'operatore il 29 novembre 2026 (coppia B,
 Playfair + Jost, SIL OFL 1.1, con le regole consigliate) e `docs/design-system.md` con token proposti, mappa delle sezioni di 7 pagine e 25 foto candidate
 dai reportage nuovi. Test verdi: la route non è nella build (`node scripts/verifica-specimen.mjs`), lint,
-typecheck, Vitest. Criteri di completamento soddisfatti; resta la review. Dettagli in
+typecheck, Vitest. Criteri di completamento soddisfatti. **Chiusa dall'operatore il 29 novembre 2026**, anche in AI Company OS. Dettagli in
 [TASK-003.esito.md](TASK-003.esito.md).
 
 ## Note
