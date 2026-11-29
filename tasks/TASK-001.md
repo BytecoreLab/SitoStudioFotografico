@@ -1,6 +1,6 @@
 # TASK-001 — Metti al sicuro il lavoro in corso e scrivi l'audit delle pagine
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: OPEN · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: DONE · Priorità: HIGH
 > Agente principale: Claude Code Engineer (Software Engineer)
 
 ## Obiettivo
@@ -82,7 +82,8 @@ aggiunge audit, screenshot e la regola di `.gitignore` per i due reportage nuovi
 fuori da git). `npm run build` riuscito con un avviso sul bundle da 733 kB, `npm run lint` pulito.
 `docs/PAGES_AUDIT.md` copre tutte le route, `/faq` e la 404; screenshot di Home e Portfolio a 1440 e 375 px in
 `references/screenshots/`, rifacibili con `scripts/screenshot-pagine.mjs`. Branch pubblicato su GitHub e GitLab
-su richiesta dell'operatore; il merge in `main` resta da decidere. Esito completo:
+su richiesta dell'operatore e unito in `main` con la PR BytecoreLab/SitoStudioFotografico#2 (merge `33585c1`, CI
+verde), allineato anche su GitLab. **Chiusa dall'operatore il 29 novembre 2026.** Esito completo:
 [TASK-001.esito.md](TASK-001.esito.md); lezione di ripasso in `lessons/TASK-001.lezione.md`.
 
 ## Note

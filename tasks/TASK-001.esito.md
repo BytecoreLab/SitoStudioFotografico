@@ -75,11 +75,15 @@ Nessun file in `src/` è stato modificato: la task esclude la correzione degli e
   branch (16:20) è avvenuto prima delle sue modifiche (dalle 16:22), che quindi si trovano, non committate, sul
   branch `feature/aggiornamento-pagine`: chi chiude TASK-002 le committa lì.
 
-## Cosa resta
+## Chiusura
 
-- **Review dell'operatore** e chiusura della task in AI Company OS.
-- **Unione in `main`**: il branch è pubblicato su GitHub e GitLab; il merge (con una pull request, che fa
-  partire la CI) lo decide l'operatore.
+- 29 novembre 2026 — pull request https://github.com/BytecoreLab/SitoStudioFotografico/pull/2 unita in `main`
+  su richiesta dell'operatore (merge `33585c1`); CI verde sulla PR (24 s) e su `main` (22 s). `main` allineato
+  anche su GitLab.
+- 29 novembre 2026 — **task chiusa dall'operatore** dopo la review, registrata anche in AI Company OS. Stato
+  `DONE` in `tasks/TASK-001.md`.
+
+## Cosa resta (fuori da questa task)
 - **Copia di sicurezza** dei due reportage fuori dal repository (16,3 GB che git ora ignora).
 - **Consenso** degli sposi (e dei genitori dei minori) prima di pubblicare le foto nuove.
 - I problemi trovati sono assegnati alle task del piano nella tabella di riepilogo dell'audit; due non hanno
