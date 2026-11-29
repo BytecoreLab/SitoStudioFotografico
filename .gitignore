@@ -26,6 +26,11 @@ dist-ssr
 # Video pesanti (GitHub rifiuta i file sopra i 100 MB)
 *.mp4
 
+# Reportage completi consegnati dal cliente (photos/, photos (1)/, ...): migliaia di
+# originali da 10-36 MB, oltre 16 GB in tutto. Restano solo sul PC; nel sito entrano
+# le copie web fatte con scripts/ottimizza-foto.ps1 (vedi docs/PAGES_AUDIT.md)
+/src/assets/photos*/
+
 # Variabili d'ambiente: si condivide solo l'esempio
 .env
 .env.*
