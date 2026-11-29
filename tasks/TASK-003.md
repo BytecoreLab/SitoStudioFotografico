@@ -1,6 +1,6 @@
 # TASK-003 — Fissa la direzione visiva ispirata a robertopanciatici.com
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: CLOSED (29 novembre 2026, dopo la review dell'operatore) · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: DONE · Priorità: HIGH
 > Agente principale: Claude UI/UX Designer (UI/UX Designer)
 
 ## Obiettivo
