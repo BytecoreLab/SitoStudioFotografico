@@ -77,7 +77,13 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-001.esito.md`](TASK-001.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Branch `feature/aggiornamento-pagine` creato da `main`, dove il lavoro in corso era già committato; un commit
+aggiunge audit, screenshot e la regola di `.gitignore` per i due reportage nuovi (`src/assets/photos*/`, 16,3 GB,
+fuori da git). `npm run build` riuscito con un avviso sul bundle da 733 kB, `npm run lint` pulito.
+`docs/PAGES_AUDIT.md` copre tutte le route, `/faq` e la 404; screenshot di Home e Portfolio a 1440 e 375 px in
+`references/screenshots/`, rifacibili con `scripts/screenshot-pagine.mjs`. Branch pubblicato su GitHub e GitLab
+su richiesta dell'operatore; il merge in `main` resta da decidere. Esito completo:
+[TASK-001.esito.md](TASK-001.esito.md); lezione di ripasso in `lessons/TASK-001.lezione.md`.
 
 ## Note
 
@@ -89,3 +95,13 @@ _Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`
   `src/assets/FotoPerHome/` e `src/assets/hero-originali/` e l'immagine «Rosa e Bianco Moda Vendita Post
   Instagram (1)» (non usati dal codice). Restano da fare: audit delle pagine (`docs/PAGES_AUDIT.md`) e
   screenshot di riferimento; i branch di lavoro successivi partono da `main`.
+- 2026-11-29 — Notato durante l'audit e non fatto (fuori scope):
+  - Le cartelle `src/assets/photos/` e `src/assets/photos (1)/` (due reportage di matrimonio, 1 531 scatti)
+    allargano la scelta di TASK-006, che oggi elenca solo FotoPerHome, la cartella WeTransfer e le cover.
+    Sono anche i primi matrimoni che il Portfolio potrebbe pubblicare come storie (TASK-016).
+  - `SingleProject.tsx`: passando dentro il sito da una storia a un id inesistente resta visibile la storia
+    precedente (lo stato non si azzera al cambio di `id`). Da correggere con TASK-016.
+  - `AdminDashboard.tsx` carica le foto senza ridurle: con gli originali nuovi (10–36 MB) lo Storage di
+    Supabase si riempirebbe in fretta. Nessuna task del piano lo prevede: da decidere se aggiungerla.
+  - `PhotoDeck.tsx`, `StickyScrollSection.tsx` e diversi asset (elenco in `docs/PAGES_AUDIT.md`) non sono
+    usati: che cosa togliere lo decide l'operatore.
