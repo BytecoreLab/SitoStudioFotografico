@@ -21,8 +21,10 @@ const SUFFISSO = process.argv[3] ? `-${process.argv[3]}` : '';
 const CARTELLA = 'references/screenshots';
 
 const PAGINE = [
-    // In Home si aspetta che l'intro sparisca e che le scritte della hero siano comparse
-    { nome: 'home', percorso: '/', pronta: "!document.querySelector('.intro-splash') && getComputedStyle(document.querySelector('.hero__content h1') ?? document.body).opacity === '1'" },
+    // In Home si aspetta che l'intro sparisca e che le scritte della hero siano comparse.
+    // Dal TASK-004 l'animazione sta sul contenitore del titolo (l'h1 è un DisplayHeading fermo):
+    // si guarda l'opacità del contenitore, e tutte le scritte devono essere arrivate.
+    { nome: 'home', percorso: '/', pronta: "!document.querySelector('.intro-splash') && document.querySelector('.hero.is-caption') && [...document.querySelectorAll('.hero__content > *')].every(el => getComputedStyle(el).opacity === '1')" },
     { nome: 'portfolio', percorso: '/progetti', pronta: "!document.querySelector('.portfolio-message')" },
 ];
 

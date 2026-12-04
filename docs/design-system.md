@@ -2,7 +2,10 @@
 
 > Prima versione, scritta con [TASK-003](../tasks/TASK-003.md) il 29 novembre 2026. Dipende da
 > [ADR-001](adr/ADR-001-direzione-visiva.md), **approvato** dall'operatore il 29 novembre 2026: coppia B
-> (Playfair + Jost), titoli 300, accenti più pieni, oro parco, pulsanti neutri, header completo in tutte le pagine. TASK-004 traduce la sezione 3 in `src/styles/tokens.css`.
+> (Playfair + Jost), titoli 300, accenti più pieni, oro parco, pulsanti neutri, header completo in tutte le pagine.
+> **Dal [TASK-004](../tasks/TASK-004.md) il design system esiste nel codice**: token in `src/styles/tokens.css` (§3),
+> font in `src/styles/fonts.css` (§6), movimento in `src/lib/motion.ts` (§7), componenti in `src/components/ui/` (§8).
+> Home e Portfolio li usano già.
 > Riferimento: [scheda di robertopanciatici.com](../references/design-targets/robertopanciatici.md).
 > Prova dal vivo: `npm run dev`, poi `/__specimen`.
 
@@ -68,7 +71,30 @@ Regole:
    (5,32:1 su `#B8BDB0`); sulla salvia piena no (4,47:1): lì tutto il testo è `#2B2A27`.
 3. Sullo scuro e sulle foto velate: bianco per il testo, oro chiaro per eyebrow e dettagli.
 
-## 3. Token proposti per TASK-004
+## 3. Token — `src/styles/tokens.css`
+
+I token qui sotto sono nel file `src/styles/tokens.css`, importato una volta da `src/styles/index.css`. Pagine e
+componenti scrivono `var(--nome)`, mai il valore: per cambiare l'oro si cambia una riga. Il test
+`src/styles/tokens.test.ts` legge il file e ricontrolla i contrasti promessi dall'ADR (`--gold-text` su
+`--bg-primary` ≥ 4,5:1 e le altre coppie del §2).
+
+Rispetto alla proposta, il file aggiunge:
+
+- `--text-on-dark` (bianco) e `--text-on-dark-soft` (bianco all'82%) per testo su scuro e foto;
+- `--weight-body` 400 e `--weight-light` 300; `--ls-uppercase` 0,02 em per i titoli maiuscoli; `--duration-hover` 0,3 s;
+- `--gold-ink`, **l'oro per il testo che dipende dal fondo**, e due classi di contesto:
+
+| Classe | Dove | `--gold-ink` | Testo |
+|---|---|---|---|
+| (nessuna) | fondo chiaro | `--gold-text` #7D6218 | come il contenitore |
+| `.on-dark` | scuro, foto velate (la usano `FullBleedImage`, `CtaBand`, `PageHero` su foto; la hero della Home fa lo stesso in `home.css`) | `--gold` #C9A84C | bianco |
+| `.on-sage` | salvia (la usano `SageBand` e `PageHero` senza foto) | `--text-primary`: sulla salvia niente oro | antracite |
+
+Così un `<Eyebrow>` d'oro o il bordo del focus sono sempre leggibili, senza che chi scrive la pagina debba
+ricordarsi quale oro usare. `SageBand` cambia anche `--text-secondary` (`#3F423C` sulla salvia chiara,
+`#2B2A27` sulla salvia piena).
+
+Proposta iniziale di TASK-003, ora nel file:
 
 ```css
 :root {
@@ -122,8 +148,8 @@ Regole:
 }
 ```
 
-I valori sono già applicati e visibili in `src/dev/specimen.css`; i nomi qui sopra sono quelli da usare nei
-componenti di `src/components/ui/`.
+La pagina `/__specimen` (`src/dev/`) ha ancora le sue copie dei valori e scarica i candidati da Google Fonts solo in
+sviluppo: è il documento della scelta, non il riferimento. Il riferimento è `tokens.css`.
 
 ## 4. Mappa delle sezioni, pagina per pagina
 
@@ -148,7 +174,7 @@ Una sezione senza contenuti reali **non si mostra**, oppure mostra `PlaceholderN
 | 9 | Fascia in bianco e nero | foto | `FullBleedImage` | candidato «finestra con le tende, B/N» | — | TASK-013 |
 | 10 | Dichiarazione di stile centrata | chiaro | `DisplayHeading` | — | lo stile in una frase (da chiedere) | TASK-013 |
 | 11 | Evento in evidenza: luogo e titolo su foto, scheda con frecce | foto | `FullBleedImage`, scheda nuova | copertine da Supabase | progetti con `in_evidenza` e `luogo` (TASK-009) | TASK-013 |
-| 12 | Collezioni su salvia: tre schede, titolo sopra la foto | salvia piena | `SageBand`, `DisplayHeading` maiuscolo, `OutlineButton` | Matrimoni: candidato «arco di verde»; Feste ed Eventi e Video & Drone: di oggi | Matrimoni · Feste ed Eventi · Video & Drone → `/categoria/:slug` | TASK-013 |
+| 12 | Collezioni su salvia: una scheda per categoria, titolo sopra la foto | salvia piena | `SageBand`, `DisplayHeading` maiuscolo, `OutlineButton` | Matrimoni: candidato «arco di verde»; Feste ed Eventi: di oggi | Matrimoni · Feste ed Eventi → `/categoria/:slug` (Video & Drone eliminata in TASK-005) | TASK-013 |
 | 13 | Invito alla prenotazione su foto scura | foto scura | `CtaBand` | candidato «scala a chiocciola» | testo provvisorio; «date disponibili» solo se vero | TASK-014 |
 | 14 | Foto con titolo e testimonianza su fascia scura | scuro | `FullBleedImage`, `QuoteBlock` | da scegliere con la testimonianza | solo testimonianze reali; altrimenti la sezione non c'è | TASK-014 |
 | 15 | Ultimi lavori: 2 grandi + 3 piccole | chiaro | griglia nuova | copertine da Supabase | ultimi 5 progetti | TASK-014 |
@@ -249,7 +275,109 @@ degli sposi** (e dei genitori per i minori).
 | Home 17 · invito finale | `photos/Galleria/DSC02270.jpg` | arcate di verde con statue | calma, simmetrica |
 | Portfolio 1 · striscia | `photos/Galleria/DSC01602.jpg`, `photos (1)/Galleria/DSC09937.jpg`, `photos (1)/Galleria/DSC07442.jpg`, `photos (1)/Galleria/DSC08968.jpg`, `photos/Galleria/DSC00545.jpg` | B/N, colore, B/N, colore, B/N | stessa alternanza della striscia di oggi; `DSC01602` è la versione verticale della fascia B/N: non usarle insieme |
 
-## 6. Da decidere
+## 6. Font — `src/styles/fonts.css`
+
+Pacchetti Fontsource `@fontsource-variable/playfair` e `@fontsource-variable/jost` (5.3.0, licenza SIL OFL 1.1),
+importati **una volta** in `src/main.tsx` attraverso `src/styles/fonts.css`. Il file dichiara solo i file
+**latini** (che contengono anche à è é ì ò ù): Vite li copia in `dist/assets` e il sito li serve da sé, senza
+chiamate a Google Fonts. Il CSS di Fontsource non si importa direttamente perché dichiarerebbe cinque alfabeti.
+
+| File (woff2) | Peso | Quando si scarica |
+|---|---|---|
+| Playfair dritto, assi peso 300–900 + dimensione ottica 5–1200 | 107 kB | ogni pagina con un titolo |
+| Jost dritto, asse peso 100–900 | 26 kB | ogni pagina |
+| Playfair corsivo, solo asse peso | 62 kB | solo dove serve il corsivo (oggi i link e i messaggi del Portfolio) |
+
+**Budget** (fissato qui, l'ADR non ne dava uno): ≤ 150 kB di font per la prima schermata. Home: 133 kB ✓;
+Portfolio: 195 kB, ma il corsivo arriva dopo, sotto la striscia di foto. Il budget è rispettato, quindi si tiene
+Playfair variabile con la dimensione ottica (la ragione della scelta) invece dei tagli statici 300 e 500.
+Ripiego mentre il font arriva (`font-display: swap`): Georgia e il sans di sistema.
+
+## 7. Movimento — `src/lib/motion.ts`
+
+Un solo posto per i preset che prima erano copiati in Home, Projects e PhotoStrip. Si usano con l'hook, che
+sceglie da solo la versione ridotta quando il sistema chiede «riduci animazioni»:
+
+```tsx
+const m = useMotionPresets();
+
+<motion.div variants={m.group} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
+    <motion.p variants={m.fadeUp}>Riga che sale</motion.p>
+</motion.div>
+```
+
+| Preset | Pieno | Ridotto |
+|---|---|---|
+| `group` | figli a 0,12 s l'uno dall'altro | figli a 0,06 s |
+| `fadeUp` | sale di 24 px e compare, 0,9 s | solo dissolvenza, 0,6 s |
+| `reveal` | la foto si scopre dal basso (clip-path), 1,3 s | solo dissolvenza |
+| `zoom` | la foto parte a 1,2× e torna a 1×, 1,8 s | ferma |
+| `heroCaptionGroup` / `heroCaptionItem` | scritte della hero: salgono e si mettono a fuoco | solo dissolvenza |
+| `lineGrow` | linea che si allunga da sinistra | solo dissolvenza |
+| `frameIn` | cornice che arriva in diagonale | solo dissolvenza |
+
+Altro: `stagger({ step, delay })` per un gruppo con tempi diversi, `EASE_OUT` (uguale a `--ease-out`) ed
+`EASE_REVEAL`. **Restano attivi anche con «riduci animazioni»**, per scelte già fatte dall'operatore: lo zoom
+lento e le lineette della hero (CSS), la parallasse di `FullBleedImage` (prima nell'invito del Portfolio) e
+l'intro con il logo.
+
+## 8. Componenti — `src/components/ui/`
+
+Ogni componente ha il suo `.tsx` e il suo `.css` accanto, e si importa da un solo indirizzo:
+`import { DisplayHeading, Eyebrow } from '../components/ui'`. Nessuno mette margini esterni: gli spazi li decide
+la pagina con `className`. I componenti non si animano da soli (tranne quelli che hanno una foto o un blocco
+intero): la pagina li avvolge in un `motion.div` con il preset che vuole.
+
+| Componente | Props | Note |
+|---|---|---|
+| `DisplayHeading` | `level: 1 \| 2 \| 3`, `size: 'hero' \| 'section' \| 'statement'`, `children`, `uppercase?`, `align?: 'left' \| 'center'`, `id?`, `className?` | Playfair 300. Le parole in `<em>` diventano Playfair 500, dritte e mai in oro. `hero` = `--fs-hero`, `section` = `--fs-h2`, `statement` = `--fs-display` (le dichiarazioni grandi e i titoli maiuscoli di una o due parole). Il livello è la struttura, la misura è l'aspetto |
+| `Eyebrow` | `children`, `tone?: 'gold' \| 'dark' \| 'light'`, `className?` | Jost maiuscolo 0,8125 rem, spaziatura 0,3 em. `gold` (predefinito) usa `--gold-ink`: giusto su ogni fondo |
+| `OutlineButton` | `to` **oppure** `onClick`, `children`, `tone?: 'dark' \| 'light'`, `className?` | Con `to` è un link (React Router), con `onClick` un `<button type="button">`: TypeScript non accetta tutti e due. Alto 48 px, si riempie al passaggio (solo con un mouse), focus oro leggibile su quel fondo |
+| `PageHero` | `eyebrow?`, `title`, `subtitle?`, `image?`, `imageAlt?`, `imagePosition?`, `height?: 'full' \| 'half'` | Il titolo è l'h1. Con `image`: foto con velo e testo bianco, scaricata subito. Senza: fascia salvia con testo antracite (le aperture di FAQ e Contatti) |
+| `FullBleedImage` | `image`, `alt`, `height?: 'full' \| 'large' \| 'band'`, `overlay?`, `grayscale?`, `position?` | Parallasse leggera (±10%). Con `overlay` aggiunge il velo `--veil` e l'inchiostro chiaro. Foto in `loading="lazy"` |
+| `QuoteBlock` | `quote`, `author?`, `tone?: 'light' \| 'dark' \| 'sage'` | `<figure>` + `<blockquote>` + `<figcaption>` (la firma, solo se c'è). Virgolette decorative nascoste allo screen reader; sulla salvia anche loro antracite |
+| `SageBand` | `children`, `deep?`, `as?: 'section' \| 'div'`, `id?`, `labelledBy?`, `className?` | Fondo salvia (o salvia piena con `deep`), padding di sezione, tutto il testo antracite |
+| `EditorialSplit` | `image`, `alt`, `reverse?`, `children`, `imageLink?: { to, label }`, `imagePosition?`, `onImageError?`, `as?: 'div' \| 'article' \| 'section'` | Testo 5 e foto 6 su 12; su telefono foto sopra. Il testo sale riga per riga, la foto si scopre con uno zoom |
+| `CtaBand` | `eyebrow?`, `title`, `linkTo`, `linkLabel`, `image`, `imagePosition?` | Una `FullBleedImage` con eyebrow, titolo h2 `section` e pulsante chiaro. La sezione prende il nome dal titolo |
+| `PlaceholderNotice` | `children`, `title?` | Riquadro tratteggiato «Contenuto da completare», **solo con `npm run dev`**: nella build pubblicata non c'è |
+
+Esempi:
+
+```tsx
+// Titolo con parole accentate
+<DisplayHeading level={2} size="section">
+    Racconti visivi <em>eleganti</em> e senza tempo
+</DisplayHeading>
+
+// Collezioni su salvia piena, con titolo maiuscolo
+<SageBand deep labelledBy="collezioni">
+    <Eyebrow>Catalogo dei lavori</Eyebrow>
+    <DisplayHeading id="collezioni" level={2} size="statement" uppercase>Matrimoni &amp; Eventi</DisplayHeading>
+</SageBand>
+
+// Foto a tutto schermo con citazione sopra
+<FullBleedImage
+    image={fotoTerrazza}
+    alt="Gli sposi piccoli sulla terrazza al tramonto"
+    height="full"
+    overlay={<QuoteBlock tone="dark" quote="…frase vera, con il consenso…" author="Nome della coppia" />}
+/>
+
+// Invito finale
+<CtaBand title={<>Raccontiamo insieme<br />il vostro giorno</>} linkTo="/contatti"
+         linkLabel="Verifica la disponibilità" image={fotoInvito} />
+
+// Una sezione senza contenuti reali
+<PlaceholderNotice>Citazione di una coppia, con il consenso a pubblicarla</PlaceholderNotice>
+```
+
+**Dove sono già usati** (TASK-004): Home — hero (`Eyebrow`, `DisplayHeading`, `OutlineButton` chiaro), Chi Sono
+(`Eyebrow`, `DisplayHeading`, `.text-body`, `.gold-rule`, `OutlineButton`); Portfolio — titolo (`Eyebrow`,
+`DisplayHeading` hero), racconti (`EditorialSplit`), invito (`CtaBand`), catalogo (`SageBand` piena, `Eyebrow`,
+`DisplayHeading` statement maiuscolo). Classi di testo comuni in `index.css`: `.text-lead` (sottotitolo),
+`.text-body` (testo corrente), `.gold-rule` (linea d'oro).
+
+## 9. Da decidere
 
 - La variante della hero a coppie verticali: si prova in TASK-012, dopo i font.
 - Quali candidati entrano davvero, dopo il consenso degli sposi.

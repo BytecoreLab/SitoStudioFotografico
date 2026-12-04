@@ -1,0 +1,57 @@
+/* Pulsante a contorno (ADR-001 §5): contorno 1 px nel colore del testo, angoli vivi,
+   min 48 px, Jost maiuscolo 0,75 rem spaziato; al passaggio si riempie. */
+
+.outline-button {
+    /* --ink = contorno e testo; --paper = colore del testo quando il pulsante è pieno */
+    --ink: var(--text-primary);
+    --paper: var(--bg-primary);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-h);
+    /* a destra un filo in meno: la spaziatura delle lettere aggiunge spazio dopo l'ultima */
+    padding-block: 0.25rem;
+    padding-inline: 2.25rem calc(2.25rem - var(--ls-button));
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--fs-button);
+    font-weight: var(--weight-body);
+    line-height: 1.3;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-hover) var(--ease-out),
+        color var(--duration-hover) var(--ease-out),
+        scale 160ms var(--ease-out);
+}
+
+.outline-button--light {
+    --ink: var(--text-on-dark);
+    --paper: var(--text-primary);
+}
+
+/* Il riempimento solo con un mouse vero: sul telefono il "passaggio" resterebbe appiccicato dopo il tocco */
+@media (hover: hover) {
+    .outline-button:hover {
+        opacity: 1; /* annulla l'a:hover generale di index.css */
+        background-color: var(--ink);
+        color: var(--paper);
+    }
+}
+
+/* Un piccolo cedimento alla pressione: il pulsante "risponde" al dito */
+.outline-button:active {
+    scale: 0.98;
+}
+
+/* Il focus da tastiera: oro che si legge su quel fondo (--gold-ink, 5,3:1 sul chiaro, 5,6:1 su scuro) */
+.outline-button:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+}

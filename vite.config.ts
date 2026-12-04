@@ -13,5 +13,9 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     // Prima di ogni test azzera il conteggio delle chiamate dei mock (vi.fn)
     clearMocks: true,
+    // Di solito Vitest sostituisce i file CSS con una stringa vuota (nei test non servono).
+    // Token e font invece si leggono come testo (import '...css?raw') per controllarne
+    // contrasti e indirizzi: per questi due file Vitest deve leggere il contenuto vero.
+    css: { include: [/src[\\/]styles[\\/](tokens|fonts)\.css/] },
   },
 })

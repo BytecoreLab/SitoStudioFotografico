@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react';
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import IntroSplash from '../components/IntroSplash';
 import HeroSlideshow, { type HeroSlide } from '../components/HeroSlideshow';
+import { DisplayHeading, Eyebrow, OutlineButton } from '../components/ui';
+import { stagger, useMotionPresets } from '../lib/motion';
 import '../styles/home.css';
 
 // Copia leggera per il web (l'originale ad alta risoluzione resta in src/assets;
@@ -40,58 +41,16 @@ const heroSlides: HeroSlide[] = Object.keys(heroFolder)
 // non ogni volta che si torna alla home dal menu.
 let introAlreadyPlayed = false;
 
-const gold = '#C9A84C';
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const stagger = (delayChildren: number, staggerChildren: number): Variants => ({
-    hidden: {},
-    show: { transition: { delayChildren, staggerChildren } },
-});
-
-const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
-};
-
-// Scritte della hero: compaiono una dopo l'altra poco prima del cambio foto
-// e svaniscono mentre arriva la foto successiva.
-const captionGroup: Variants = {
-    hidden: { transition: { staggerChildren: 0.04, staggerDirection: -1 } },
-    show: { transition: { delayChildren: 0.1, staggerChildren: 0.14 } },
-};
-
-const captionItem: Variants = {
-    hidden: { opacity: 0, y: 18, filter: 'blur(6px)', transition: { duration: 0.5, ease: 'easeIn' } },
-    show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
-};
-
-const lineGrow: Variants = {
-    hidden: { scaleX: 0 },
-    show: { scaleX: 1, transition: { duration: 0.9, ease: EASE } },
-};
-
-// Foto dell'About: si scopre dal basso verso l'alto mentre si "allontana" (zoom da 1.25 a 1),
-// poi arriva la cornice oro.
-const photoReveal: Variants = {
-    hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
-    show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.3, ease: [0.77, 0, 0.175, 1] } },
-};
-
-const photoZoom: Variants = {
-    hidden: { scale: 1.25 },
-    show: { scale: 1, transition: { duration: 1.8, ease: EASE } },
-};
-
-const frameIn: Variants = {
-    hidden: { opacity: 0, x: -18, y: -18 },
-    show: { opacity: 1, x: 0, y: 0, transition: { duration: 1.1, delay: 0.7, ease: EASE } },
-};
+// Il testo di Chi Sono parte dopo la foto: aspetta 0,35 s, poi una riga ogni 0,12 s
+const aboutText = stagger({ delay: 0.35 });
 
 const aboutViewport = { once: true, amount: 0.35 };
 
 export default function Home() {
     const [introDone, setIntroDone] = useState(introAlreadyPlayed);
     const [heroReady, setHeroReady] = useState(false);
+    // Preset di movimento comuni (src/lib/motion.ts), ridotti se il sistema chiede meno animazioni
+    const m = useMotionPresets();
 
     const finishIntro = useCallback(() => {
         introAlreadyPlayed = true;
@@ -114,50 +73,26 @@ export default function Home() {
                     {captionVisible => (<>
                     <motion.div
                         className="hero__content"
-                        variants={captionGroup}
+                        variants={m.heroCaptionGroup}
                         initial="hidden"
                         animate={captionVisible ? 'show' : 'hidden'}
                         style={{ pointerEvents: captionVisible ? 'auto' : 'none' }}
                     >
-                        <motion.p
-                            variants={captionItem}
-                            style={{ letterSpacing: '6px', textTransform: 'uppercase', color: gold, fontSize: '1.1rem', marginBottom: '0.6rem' }}
-                        >
-                            Wedding Photographer
-                        </motion.p>
-                        <motion.p
-                            variants={captionItem}
-                            style={{ letterSpacing: '5px', textTransform: 'uppercase', color: gold, fontSize: '0.8rem', marginBottom: '1.5rem' }}
-                        >
-                            Campania · Italia
-                        </motion.p>
-                        <motion.h1
-                            variants={captionItem}
-                            style={{
-                                fontFamily: 'Georgia, serif',
-                                fontSize: 'clamp(2.5rem, 6vw, 5rem)',
-                                fontWeight: 300,
-                                color: 'white',
-                                lineHeight: 1.2,
-                                marginBottom: '2.5rem',
-                                letterSpacing: '-1px'
-                            }}
-                        >
-                            Emozioni da<br />rivivere per sempre.
-                        </motion.h1>
-                        <motion.div variants={captionItem}>
-                            <Link to="/progetti" style={{
-                                display: 'inline-block',
-                                border: `1px solid ${gold}`,
-                                color: gold,
-                                padding: '0.9rem 2.5rem',
-                                fontSize: '0.75rem',
-                                letterSpacing: '3px',
-                                textTransform: 'uppercase',
-                                transition: 'background 0.3s, color 0.3s'
-                            }}>
-                                Scopri il Portfolio
-                            </Link>
+                        {/* Ogni scritta sta in un contenitore animato: i componenti ui restano semplici,
+                            l'animazione la decide la pagina */}
+                        <motion.div variants={m.heroCaptionItem}>
+                            <Eyebrow className="hero__role">Wedding Photographer</Eyebrow>
+                        </motion.div>
+                        <motion.div variants={m.heroCaptionItem}>
+                            <Eyebrow className="hero__place">Campania · Italia</Eyebrow>
+                        </motion.div>
+                        <motion.div variants={m.heroCaptionItem}>
+                            <DisplayHeading level={1} size="hero" className="hero__title">
+                                Emozioni da<br />rivivere per sempre.
+                            </DisplayHeading>
+                        </motion.div>
+                        <motion.div variants={m.heroCaptionItem}>
+                            <OutlineButton to="/progetti" tone="light">Scopri il Portfolio</OutlineButton>
                         </motion.div>
                     </motion.div>
 
@@ -183,45 +118,46 @@ export default function Home() {
                     <div className="home-about__grid">
 
                         {/* L'animazione parte dal contenitore: la foto, finché è ritagliata
-                            al 100%, per il browser non è mai "in vista" e non partirebbe. */}
+                            al 100%, per il browser non è mai "in vista" e non partirebbe.
+                            La foto si scopre dal basso mentre si "allontana", poi arriva la cornice oro. */}
                         <motion.div className="home-about__media" initial="hidden" whileInView="show" viewport={aboutViewport}>
-                            <motion.span className="home-about__frame" aria-hidden="true" variants={frameIn} />
-                            <motion.div className="home-about__photo" variants={photoReveal}>
+                            <motion.span className="home-about__frame" aria-hidden="true" variants={m.frameIn} />
+                            <motion.div className="home-about__photo" variants={m.reveal}>
                                 <motion.img
                                     src={imgMichele}
                                     alt="Ritratto di Michele De Marco con la macchina fotografica"
                                     style={{ objectPosition: 'center 30%' }}
-                                    variants={photoZoom}
+                                    variants={m.zoom}
                                 />
                             </motion.div>
                         </motion.div>
 
                         <motion.div
-                            variants={stagger(0.35, 0.12)}
+                            variants={aboutText}
                             initial="hidden"
                             whileInView="show"
                             viewport={aboutViewport}
                         >
-                            <motion.p variants={fadeUp} style={{ color: gold, letterSpacing: '4px', fontSize: '0.75rem', textTransform: 'uppercase', marginBottom: '1rem' }}>
-                                Chi Sono
-                            </motion.p>
-                            <motion.h2 variants={fadeUp} style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(2.2rem, 4vw, 2.8rem)', fontWeight: 300, marginBottom: '1rem', lineHeight: 1.2 }}>
-                                Michele<br />De Marco
-                            </motion.h2>
-                            <motion.div variants={lineGrow} style={{ width: '50px', height: '1px', backgroundColor: gold, marginBottom: '2rem', transformOrigin: 'left' }} />
-                            <motion.p variants={fadeUp} style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '1.5rem' }}>
+                            <motion.div variants={m.fadeUp}>
+                                <Eyebrow className="home-about__eyebrow">Chi Sono</Eyebrow>
+                            </motion.div>
+                            <motion.div variants={m.fadeUp}>
+                                <DisplayHeading level={2} size="section" className="home-about__name">
+                                    Michele<br />De Marco
+                                </DisplayHeading>
+                            </motion.div>
+                            <motion.span className="gold-rule home-about__rule" aria-hidden="true" variants={m.lineGrow} />
+                            <motion.p className="text-body home-about__text" variants={m.fadeUp}>
                                 Sono un fotografo e videomaker campano specializzato in matrimoni ed eventi esclusivi.
                                 Da anni racconto storie attraverso la mia lente, con uno stile naturale,
                                 elegante e senza tempo.
                             </motion.p>
-                            <motion.p variants={fadeUp} style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '2.5rem' }}>
+                            <motion.p className="text-body home-about__text" variants={m.fadeUp}>
                                 Ogni servizio è unico, curato nei minimi dettagli per consegnarti ricordi
                                 che durano per sempre. Lavoro in tutta la Campania e su tutto il territorio nazionale.
                             </motion.p>
-                            <motion.div variants={fadeUp}>
-                                <Link to="/about" style={{ color: gold, fontSize: '0.8rem', letterSpacing: '3px', textTransform: 'uppercase', borderBottom: `1px solid ${gold}`, paddingBottom: '3px' }}>
-                                    Scopri di più →
-                                </Link>
+                            <motion.div variants={m.fadeUp}>
+                                <OutlineButton to="/about">Scopri di più</OutlineButton>
                             </motion.div>
                         </motion.div>
                     </div>

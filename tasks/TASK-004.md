@@ -85,7 +85,34 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-004.esito.md`](TASK-004.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Token (`tokens.css`, con i contesti `.on-dark`/`.on-sage`), font Playfair e Jost in self-hosting (solo latino, 133 kB
+nella prima schermata), preset di movimento con versione ridotta (`src/lib/motion.ts`) e i 10 componenti di
+`src/components/ui/` sono pronti; Home e Portfolio li usano e non hanno più Variants proprie. `docs/design-system.md`
+§3, §6–§8 li descrive con esempi. Lint, tsc, build e 211 test verdi (41 di questa task). In attesa di review
+dell'operatore. Esito completo: [TASK-004.esito.md](TASK-004.esito.md) · lezione di ripasso:
+[lessons/TASK-004.lezione.md](../lessons/TASK-004.lezione.md).
 
 ## Note
+
+**Decisioni da confermare in review** (dettagli nell'esito)
+
+- Props facoltative aggiunte ai contratti: `className` ovunque; `position`/`imagePosition` per il punto focale;
+  `imageLink`, `onImageError` e `as` su EditorialSplit. SageBand e PlaceholderNotice non avevano contratto.
+- Eyebrow `tone` = colore dell'inchiostro; QuoteBlock `tone` = colore del fondo.
+- Pulsante della hero bianco invece che d'oro (contratto `dark | light`, ADR "pulsanti neutri").
+- «Scopri di più» di Chi Sono da link oro (1,88:1) a OutlineButton; catalogo del Portfolio in antracite sulla salvia.
+- Zoom delle foto unificato a 1,2; `--container` 1200 px anche per EditorialSplit.
+- Budget font ≤ 150 kB in prima schermata; corsivo di Playfair solo con l'asse del peso.
+
+**Notato e non fatto (fuori scope)**
+
+- Navbar con l'oro scritto in linea → TASK-007.
+- Georgia ancora in linea in About, Studio, Contact, CategoryView, StickyScrollSection.
+- `/__specimen` e `scripts/verifica-specimen.mjs` (TASK-003) si possono cancellare.
+- Bundle JS 735 kB (> 500): servono le pagine caricate a pezzi (`React.lazy`).
+- Titoli con `<br />`: il nome accessibile unisce le parole («insiemeil»).
+- Nessun `size-adjust` sul font di ripiego: piccolo spostamento del testo allo scambio Georgia → Playfair.
+- Parallasse, intro e zoom della hero non seguono ancora "riduci animazioni".
+- Variante a coppie verticali della hero → TASK-012.
+- `.vitest/` non tracciata né ignorata: aggiungerla a `.gitignore`.
 

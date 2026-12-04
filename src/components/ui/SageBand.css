@@ -1,0 +1,16 @@
+/* Fascia salvia: fondo pieno, testo sempre antracite (.on-sage in tokens.css) */
+
+.sage-band {
+    /* il testo secondario (#5E6159) sulla salvia scende a 3,29:1: qui diventa #3F423C (5,32:1) */
+    --text-secondary: var(--text-on-sage-soft);
+
+    background: var(--bg-sage);
+    padding: var(--space-section) var(--gutter);
+}
+
+/* Sulla salvia piena anche #3F423C non basta (4,47:1): tutto il testo è #2B2A27 (6,28:1) */
+.sage-band--deep {
+    --text-secondary: var(--text-primary);
+
+    background: var(--bg-sage-deep);
+}

@@ -1,0 +1,84 @@
+/* Token del design system (ADR-001, docs/design-system.md §3).
+   Un valore si scrive una volta sola, qui; pagine e componenti usano var(--nome).
+   Contrasti calcolati con la formula WCAG 2.1: il test src/styles/tokens.test.ts li ricontrolla. */
+
+:root {
+    /* ---------- Colori: la palette di oggi, più l'oro per il testo ---------- */
+    --bg-primary: #F4F5F0;       /* fondo base: bianco sporco con un velo di verde */
+    --bg-secondary: #E8EAE3;     /* salvia chiarissima: sezioni alternate, riquadri, segnaposto foto */
+    --bg-sage: #B8BDB0;          /* salvia chiara: fasce */
+    --bg-sage-deep: #A7AE9E;     /* salvia piena: fasce più decise */
+    --bg-dark: #2F332D;          /* antracite verde: sezioni scure */
+    --bg-darkest: #252823;       /* footer */
+    --bg-dark-glass: rgba(47, 51, 45, 0.97); /* menu a tendina aperto */
+
+    --text-primary: #2B2A27;     /* 13,1:1 sul chiaro, 7,48:1 sulla salvia */
+    --text-secondary: #5E6159;   /* 5,76:1 sul chiaro; NON sulla salvia (3,29:1) */
+    --text-on-sage-soft: #3F423C; /* testo secondario sulla salvia chiara (5,32:1); sulla salvia piena no */
+    --text-on-dark: #FFFFFF;
+    --text-on-dark-soft: rgba(255, 255, 255, 0.82);
+
+    --gold: #C9A84C;             /* linee, lineette, cornici, virgolette, testo SU SCURO (5,63:1) */
+    --gold-text: #7D6218;        /* testo oro sul chiaro: 5,28:1 su --bg-primary, 4,77:1 su --bg-secondary */
+    --veil: rgba(37, 40, 35, 0.45); /* velo sulle foto quando sopra c'è del testo */
+
+    /* L'oro "giusto" per il testo dipende dal fondo: qui il valore per il chiaro.
+       .on-dark e .on-sage (sotto) lo cambiano, così Eyebrow e focus non sbagliano mai. */
+    --gold-ink: var(--gold-text);
+
+    /* ---------- Font: coppia B, scelta dall'operatore il 29 novembre 2026 ---------- */
+    /* Ripiego (finché il font non è arrivato, font-display: swap): Georgia e il sans di sistema */
+    --font-display: 'Playfair Variable', 'Playfair', Georgia, serif;
+    --font-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --weight-display: 300;       /* titoli sottili */
+    --weight-accent: 500;        /* parole accentate nei titoli misti: più piene, mai in oro */
+    --weight-body: 400;
+    --weight-light: 300;
+
+    /* ---------- Scala tipografica (valori misurati sul riferimento, design-system §1) ---------- */
+    --fs-hero: clamp(3rem, 2rem + 5.5vw, 6.25rem);        /* 100 px a 1440, 53 px a 375 */
+    --fs-display: clamp(2.75rem, 1.5rem + 6.5vw, 7.5rem); /* titoli maiuscoli di una o due parole: 118 / 48 px */
+    --fs-name: clamp(2.5rem, 1.5rem + 3.6vw, 4.375rem);   /* nome nella presentazione */
+    --fs-h2: clamp(2rem, 1.25rem + 3vw, 3.5rem);          /* titolo di sezione: 56 / 32 px */
+    --fs-quote: clamp(1.6rem, 1.1rem + 2.2vw, 3.125rem);  /* citazione */
+    --fs-h3: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);       /* titolo di scheda */
+    --fs-lead: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);     /* sottotitolo */
+    --fs-body: clamp(0.975rem, 0.93rem + 0.2vw, 1.0625rem); /* testo */
+    --fs-eyebrow: 0.8125rem;
+    --fs-button: 0.75rem;
+
+    --lh-display: 1.08;
+    --lh-heading: 1.18;
+    --lh-body: 1.75;
+    --ls-eyebrow: 0.3em;
+    --ls-button: 0.2em;
+    --ls-lead: 0.08em;
+    --ls-uppercase: 0.02em;      /* titoli maiuscoli: un filo d'aria, mai spaziatura negativa */
+
+    /* ---------- Impianto ---------- */
+    --container: 1200px;
+    --gutter: clamp(1.5rem, 5vw, 3rem);
+    --space-section: clamp(4.5rem, 10vw, 9rem);
+    --header-h: 88px;
+    --button-h: 48px;
+
+    /* ---------- Movimento: la stessa curva di src/lib/motion.ts (EASE_OUT) ---------- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-hover: 0.3s;
+}
+
+/* ---------- Contesti di colore ----------
+   Un fondo dice che colore ha l'inchiostro. I componenti li usano già da soli
+   (FullBleedImage, CtaBand, SageBand); una pagina li aggiunge a una sua sezione con la classe. */
+
+/* Su scuro e sulle foto velate: testo bianco, oro chiaro per eyebrow e dettagli */
+.on-dark {
+    --gold-ink: var(--gold);
+    color: var(--text-on-dark);
+}
+
+/* Sulla salvia l'oro non si legge (1,2:1) e il bianco nemmeno (1,9:1): solo antracite */
+.on-sage {
+    --gold-ink: var(--text-primary);
+    color: var(--text-primary);
+}

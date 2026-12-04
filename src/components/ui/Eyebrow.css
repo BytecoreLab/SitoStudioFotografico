@@ -1,0 +1,26 @@
+/* Etichetta: Jost 400 maiuscolo, 0,8125 rem, spaziatura 0,3 em (design-system §1) */
+
+.eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--weight-body);
+    line-height: 1.5;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    /* La spaziatura si aggiunge anche dopo l'ultima lettera: senza questo, un'etichetta
+       centrata finirebbe spostata a sinistra di mezza spaziatura. */
+    margin-inline-end: calc(-1 * var(--ls-eyebrow));
+}
+
+/* --gold-ink cambia con il fondo (tokens.css): oro scuro sul chiaro, oro su scuro, antracite su salvia */
+.eyebrow--gold {
+    color: var(--gold-ink);
+}
+
+.eyebrow--dark {
+    color: var(--text-primary);
+}
+
+.eyebrow--light {
+    color: var(--text-on-dark);
+}

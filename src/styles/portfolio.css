@@ -1,4 +1,6 @@
-/* Pagina Portfolio: striscia di foto, titolo, barra "Vai a", racconti alternati, invito finale */
+/* Pagina Portfolio: striscia di foto, titolo, barra "Vai a", racconti alternati, invito finale, catalogo.
+   Titoli, eyebrow, pulsanti, racconti (EditorialSplit) e invito (CtaBand) hanno il loro CSS in
+   src/components/ui/: qui restano solo gli spazi e i pezzi propri di questa pagina. */
 
 .portfolio-page {
     background: var(--bg-primary);
@@ -10,30 +12,19 @@
 
 .portfolio-intro {
     text-align: center;
-    padding: clamp(4.5rem, 9vw, 7rem) 1.5rem clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .portfolio-intro__eyebrow {
-    color: #C9A84C;
-    font-size: 0.75rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
     margin-bottom: 1.25rem;
 }
 
 .portfolio-intro__title {
-    font-family: Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(2.6rem, 6.5vw, 5.5rem);
-    line-height: 1.05;
-    letter-spacing: -1px;
-    color: var(--text-primary);
     margin-bottom: 1.25rem;
 }
 
 .portfolio-intro__subtitle {
     color: var(--text-secondary);
-    font-size: 1rem;
 }
 
 /* ---------- Barra "Vai a" ---------- */
@@ -45,8 +36,8 @@
     justify-content: center;
     align-items: baseline;
     gap: 0.6rem 1.6rem;
-    padding: 1.4rem 1.5rem;
-    font-family: Georgia, serif;
+    padding: 1.4rem var(--gutter);
+    font-family: var(--font-display);
 }
 
 .portfolio-jump__label {
@@ -60,7 +51,7 @@
     font-size: 1.05rem;
     border-bottom: 1px solid transparent;
     padding-bottom: 2px;
-    transition: border-color 0.3s;
+    transition: border-color var(--duration-hover);
 }
 
 .portfolio-jump a:hover {
@@ -68,21 +59,7 @@
     border-bottom-color: currentColor;
 }
 
-/* ---------- Racconti: testo e foto alternati ---------- */
-
-.story {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(3rem, 7vw, 7rem);
-    align-items: center;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 3rem);
-}
-
-.story.is-reversed .story__text {
-    order: 2;
-}
+/* ---------- Racconti: il testo dentro EditorialSplit ---------- */
 
 .story__pill {
     display: inline-block;
@@ -96,23 +73,16 @@
 }
 
 .story__title {
-    font-family: Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
-    line-height: 1.12;
-    color: var(--text-primary);
     margin-bottom: 1.5rem;
 }
 
 .story__desc {
-    color: var(--text-secondary);
-    line-height: 1.85;
     white-space: pre-line;
     margin-bottom: 2.2rem;
 }
 
 .story__link {
-    font-family: Georgia, serif;
+    font-family: var(--font-display);
     font-style: italic;
     font-size: 1.05rem;
     color: var(--text-primary);
@@ -120,107 +90,21 @@
     padding-bottom: 2px;
 }
 
-.story__media {
-    display: block;
-    position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: var(--bg-secondary);
-}
-
-.story__media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
-    .story__media:hover img {
-        scale: 1.04;
-    }
-}
-
 .portfolio-message {
     text-align: center;
     color: var(--text-secondary);
-    padding: 5rem 1.5rem;
-    font-family: Georgia, serif;
+    padding: 5rem var(--gutter);
+    font-family: var(--font-display);
     font-style: italic;
     font-size: 1.15rem;
 }
 
-/* ---------- Invito finale su foto a tutta larghezza ---------- */
+/* ---------- Catalogo dei lavori: SageBand piena con schede verticali ---------- */
 
-.portfolio-cta {
+/* .portfolio-page davanti: vince sul padding standard di SageBand qualunque sia l'ordine dei CSS */
+.portfolio-page .catalog {
     position: relative;
-    min-height: clamp(420px, 70vh, 700px);
-    display: grid;
-    place-items: center;
-    text-align: center;
-    overflow: hidden;
-    background: var(--bg-dark);
-}
-
-/* La foto è più alta del riquadro (130%) così può scorrere al suo interno senza lasciare vuoti:
-   lo spostamento massimo (±10% della sua altezza) resta dentro il margine del 15% sopra e sotto. */
-.portfolio-cta__photo {
-    position: absolute;
-    left: 0;
-    top: -15%;
-    width: 100%;
-    height: 130%;
-    object-fit: cover;
-    object-position: center 40%;
-    will-change: transform;
-}
-
-.portfolio-cta__shade {
-    position: absolute;
-    inset: 0;
-    background: rgba(37, 40, 35, 0.45);
-}
-
-.portfolio-cta__content {
-    position: relative;
-    padding: 3rem 1.5rem;
-    color: #ffffff;
-}
-
-.portfolio-cta__title {
-    font-family: Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 1.15;
-    margin-bottom: 2.2rem;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
-}
-
-.portfolio-cta__button {
-    display: inline-block;
-    border: 1px solid #ffffff;
-    color: #ffffff;
-    padding: 0.95rem 2.4rem;
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.portfolio-cta__button:hover {
-    opacity: 1;
-    background: #ffffff;
-    color: var(--text-primary);
-}
-
-/* ---------- Catalogo dei lavori: fascia salvia con schede verticali ---------- */
-
-.catalog {
-    position: relative;
-    background: var(--bg-sage-deep);
-    color: #ffffff;
-    padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3rem) clamp(5rem, 9vw, 7rem);
+    padding: clamp(3.5rem, 6vw, 4.5rem) var(--gutter) clamp(5rem, 9vw, 7rem);
 }
 
 .catalog__head {
@@ -229,18 +113,7 @@
 }
 
 .catalog__eyebrow {
-    font-size: clamp(0.85rem, 1.2vw, 1.05rem);
-    font-weight: 300;
-    letter-spacing: 3px;
     margin-bottom: 0.6rem;
-}
-
-.catalog__title {
-    font-family: Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(2.6rem, 6.5vw, 5.2rem);
-    line-height: 1.1;
-    letter-spacing: 0.5px;
 }
 
 .catalog__grid {
@@ -259,6 +132,11 @@
     opacity: 1;
 }
 
+.catalog__card:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 4px;
+}
+
 .catalog__cover {
     position: relative;
     aspect-ratio: 5 / 7;
@@ -271,7 +149,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scale 1.2s var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -283,7 +161,7 @@
 .catalog__name {
     margin-top: 1.4rem;
     font-size: clamp(0.95rem, 1.25vw, 1.1rem);
-    font-weight: 300;
+    font-weight: var(--weight-light);
     letter-spacing: 2.5px;
     line-height: 1.7;
 }
@@ -304,7 +182,7 @@
     cursor: pointer;
     display: grid;
     place-items: center;
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color var(--duration-hover), color var(--duration-hover);
 }
 
 .catalog__top:hover {
@@ -312,8 +190,9 @@
     color: var(--bg-sage-deep);
 }
 
+/* Sulla salvia il focus è antracite (--gold-ink dentro .on-sage): il bianco di prima valeva 2,3:1 */
 .catalog__top:focus-visible {
-    outline: 1px solid #ffffff;
+    outline: 2px solid var(--gold-ink);
     outline-offset: 3px;
 }
 
@@ -324,18 +203,5 @@
 
     .catalog__grid {
         grid-template-columns: minmax(0, 420px);
-    }
-
-    .story {
-        grid-template-columns: 1fr;
-    }
-
-    /* su telefono sempre prima la foto, poi il testo */
-    .story__media-wrap {
-        order: -1;
-    }
-
-    .story.is-reversed .story__text {
-        order: 0;
     }
 }

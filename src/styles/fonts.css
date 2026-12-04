@@ -1,0 +1,47 @@
+/* Font del sito (ADR-001, coppia B): Playfair per i titoli, Jost per i testi.
+   I file arrivano dai pacchetti Fontsource in node_modules: Vite li copia in dist/assets,
+   quindi il sito li serve da sé, senza chiamate a Google Fonts.
+
+   Perché non importare direttamente il CSS di Fontsource (es. '@fontsource-variable/jost')?
+   Quel CSS dichiara cinque alfabeti (latino, latino esteso, cirillico, ...): l'ADR chiede solo
+   il latino, che contiene anche le lettere accentate dell'italiano (à è é ì ò ù).
+   Qui dichiariamo solo i file latini, con lo stesso unicode-range che usa Fontsource.
+
+   Pesi misurati (woff2, TASK-004):
+   - Playfair dritto, assi peso + dimensione ottica: 107 kB  -> titoli di ogni pagina
+   - Playfair corsivo, solo asse peso:               62 kB  -> scaricato solo dove serve il corsivo
+   - Jost dritto, asse peso:                         26 kB  -> testi
+   Il browser scarica un file solo quando una pagina usa davvero quel font in quello stile. */
+
+/* Playfair dritto: i pesi 300–900 e la dimensione ottica 5–1200 in un solo file.
+   La dimensione ottica rende le aste sottilissime nei titoli enormi e più robuste nei piccoli. */
+@font-face {
+    font-family: 'Playfair Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300 900;
+    src: url('@fontsource-variable/playfair/files/playfair-latin-opsz-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Playfair corsivo: serve solo a testi piccoli (link e messaggi del Portfolio), quindi basta
+   il file con il solo asse del peso, metà del peso di quello con la dimensione ottica. */
+@font-face {
+    font-family: 'Playfair Variable';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 300 900;
+    src: url('@fontsource-variable/playfair/files/playfair-latin-wght-italic.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Jost dritto, pesi 100–900. Il corsivo non si usa: se un giorno servisse, il file è
+   '@fontsource-variable/jost/files/jost-latin-wght-italic.woff2' (30 kB). */
+@font-face {
+    font-family: 'Jost Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

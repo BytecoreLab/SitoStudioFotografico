@@ -1,0 +1,73 @@
+/* Apertura delle pagine interne: su foto (velo, testo bianco) o su salvia (testo antracite) */
+
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    overflow: clip; /* taglia senza rendere il riquadro scorrevole (vedi FullBleedImage.css) */
+    display: grid;
+    place-items: center;
+    text-align: center;
+    isolation: isolate;
+}
+
+.page-hero--full {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.page-hero--half {
+    min-height: clamp(360px, 60vh, 620px);
+    min-height: clamp(360px, 60svh, 620px);
+}
+
+.page-hero--photo {
+    background: var(--bg-dark);
+}
+
+.page-hero--sage {
+    background: var(--bg-sage);
+    /* testo secondario leggibile sulla salvia (5,32:1) */
+    --text-secondary: var(--text-on-sage-soft);
+}
+
+.page-hero__photo {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.page-hero__veil {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: var(--veil);
+}
+
+.page-hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--container);
+    /* in alto lo spazio per l'header */
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 4rem;
+}
+
+.page-hero--photo .page-hero__content {
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.3);
+}
+
+.page-hero__eyebrow {
+    margin-bottom: 1.25rem;
+}
+
+.page-hero__subtitle {
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.page-hero--photo .page-hero__subtitle {
+    color: var(--text-on-dark-soft);
+}

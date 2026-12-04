@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { stagger, useMotionPresets } from '../lib/motion';
 import '../styles/photo-strip.css';
 
 export interface StripPhoto {
@@ -17,42 +18,21 @@ interface PhotoStripProps {
     claims?: string[];
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-// Le foto si scoprono una dopo l'altra, dal basso verso l'alto, con un leggero zoom
-const row: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.12 } },
-};
-
-const reveal: Variants = {
-    hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
-    show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.3, ease: [0.77, 0, 0.175, 1] } },
-};
-
-const zoom: Variants = {
-    hidden: { scale: 1.2 },
-    show: { scale: 1, transition: { duration: 1.8, ease: EASE } },
-};
-
-const claimsGroup: Variants = {
-    hidden: {},
-    show: { transition: { delayChildren: 0.15, staggerChildren: 0.12 } },
-};
-
-const claimItem: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};
+// Le frasi partono poco dopo che la fascia è entrata nello schermo
+const claimsGroup = stagger({ delay: 0.15 });
 
 export default function PhotoStrip({ photos, claims }: PhotoStripProps) {
+    // Preset comuni (src/lib/motion.ts): le foto si scoprono una dopo l'altra, dal basso verso
+    // l'alto, con un leggero zoom; le frasi salgono. Ridotti se il sistema chiede meno animazioni.
+    const m = useMotionPresets();
+
     return (
         <section className="photo-strip" aria-label="Galleria fotografica">
             {/* L'animazione parte dalla riga: le singole foto, finché sono ritagliate, non risultano "in vista" */}
             <motion.div
                 className="photo-strip__row"
                 style={{ '--cols': photos.length } as CSSProperties}
-                variants={row}
+                variants={m.group}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.25 }}
@@ -61,14 +41,14 @@ export default function PhotoStrip({ photos, claims }: PhotoStripProps) {
                     <motion.figure
                         key={photo.src}
                         className={`photo-strip__item${photo.wide ? ' is-wide' : ''}`}
-                        variants={reveal}
+                        variants={m.reveal}
                     >
                         <motion.img
                             src={photo.src}
                             alt={photo.alt}
                             decoding="async"
                             style={{ objectPosition: photo.position ?? 'center' }}
-                            variants={zoom}
+                            variants={m.zoom}
                         />
                     </motion.figure>
                 ))}
@@ -84,7 +64,7 @@ export default function PhotoStrip({ photos, claims }: PhotoStripProps) {
                         viewport={{ once: true, amount: 0.6 }}
                     >
                         {claims.map(claim => (
-                            <motion.li key={claim} variants={claimItem}>{claim}</motion.li>
+                            <motion.li key={claim} variants={m.fadeUp}>{claim}</motion.li>
                         ))}
                     </motion.ul>
                 </div>

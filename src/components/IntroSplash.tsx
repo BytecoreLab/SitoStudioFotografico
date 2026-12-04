@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { EASE_OUT } from '../lib/motion';
 import logoNero from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Logo/Main Logo (6)nero.png';
 
 // Il logo resta visibile almeno MIN_MS; se la prima foto della hero non è ancora pronta
@@ -58,7 +59,7 @@ export default function IntroSplash({ ready, onFinish }: IntroSplashProps) {
                 initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.6, ease: 'easeIn' } }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.2, ease: EASE_OUT }}
             />
         </motion.div>
     );

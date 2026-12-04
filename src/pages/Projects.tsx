@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { useEffect, useState, type SyntheticEvent } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { supabase } from '../services/supabaseClient';
 import PhotoStrip, { type StripPhoto } from '../components/PhotoStrip';
+import { CtaBand, DisplayHeading, EditorialSplit, Eyebrow, SageBand } from '../components/ui';
+import { useMotionPresets } from '../lib/motion';
 // Le stesse categorie delle pagine /categoria/:slug: una sola fonte in src/content
 import { categories } from '../content/categories';
 import '../styles/portfolio.css';
@@ -41,39 +43,19 @@ const galleryClaims = [
     'Disponibile su tutto il territorio nazionale.',
 ];
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+// Se una copertina non arriva da Supabase, al suo posto compare un segnaposto (come prima).
+// Il controllo evita un giro infinito nel caso non arrivasse nemmeno il segnaposto.
+const COVER_FALLBACK = 'https://placehold.co/600x800/eeeeee/999999?text=Immagine+Non+Trovata';
 
-const storyGroup: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.12 } },
-};
-
-const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
-};
-
-// La copertina si scopre dal basso con un leggero zoom (l'animazione parte dal blocco intero)
-const reveal: Variants = {
-    hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
-    show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.3, ease: [0.77, 0, 0.175, 1] } },
-};
-
-const zoom: Variants = {
-    hidden: { scale: 1.2 },
-    show: { scale: 1, transition: { duration: 1.8, ease: EASE } },
-};
+function showCoverFallback(event: SyntheticEvent<HTMLImageElement>) {
+    if (event.currentTarget.src !== COVER_FALLBACK) event.currentTarget.src = COVER_FALLBACK;
+}
 
 export default function Projects() {
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
-
-    // Parallasse dell'invito finale: mentre la sezione attraversa lo schermo la foto,
-    // più alta del riquadro, scorre più lenta della pagina e si sposta al suo interno.
-    // Scelta voluta: resta attiva anche con "riduci animazioni" del sistema.
-    const ctaRef = useRef<HTMLElement>(null);
-    const { scrollYProgress: ctaProgress } = useScroll({ target: ctaRef, offset: ['start end', 'end start'] });
-    const ctaPhotoY = useTransform(ctaProgress, [0, 1], ['-10%', '10%']);
+    // Preset di movimento comuni (src/lib/motion.ts), ridotti se il sistema chiede meno animazioni
+    const m = useMotionPresets();
 
     useEffect(() => {
         // Funzione asincrona che interroga Supabase
@@ -112,11 +94,17 @@ export default function Projects() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.5 }}
-                variants={storyGroup}
+                variants={m.group}
             >
-                <motion.p className="portfolio-intro__eyebrow" variants={fadeUp}>Portfolio</motion.p>
-                <motion.h1 className="portfolio-intro__title" variants={fadeUp}>Racconti in evidenza</motion.h1>
-                <motion.p className="portfolio-intro__subtitle" variants={fadeUp}>
+                <motion.div variants={m.fadeUp}>
+                    <Eyebrow className="portfolio-intro__eyebrow">Portfolio</Eyebrow>
+                </motion.div>
+                <motion.div variants={m.fadeUp}>
+                    <DisplayHeading level={1} size="hero" className="portfolio-intro__title">
+                        Racconti in evidenza
+                    </DisplayHeading>
+                </motion.div>
+                <motion.p className="text-lead portfolio-intro__subtitle" variants={m.fadeUp}>
                     Una selezione dei miei migliori racconti visivi.
                 </motion.p>
             </motion.header>
@@ -136,72 +124,57 @@ export default function Projects() {
                 <p className="portfolio-message">Nuovi racconti in arrivo.</p>
             ) : (
                 projects.map((project, index) => (
-                    <motion.article
+                    <EditorialSplit
                         key={project.id}
-                        className={`story${index % 2 === 1 ? ' is-reversed' : ''}`}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true, amount: 0.3 }}
-                        variants={storyGroup}
+                        as="article"
+                        image={project.cover_url}
+                        alt={project.title}
+                        reverse={index % 2 === 1}
+                        imageLink={{ to: `/progetti/${project.id}`, label: `Apri la galleria: ${project.title}` }}
+                        onImageError={showCoverFallback}
                     >
-                        <div className="story__text">
-                            <motion.span className="story__pill" variants={fadeUp}>{project.category}</motion.span>
-                            <motion.h2 className="story__title" variants={fadeUp}>{project.title}</motion.h2>
-                            {project.description && (
-                                <motion.p className="story__desc" variants={fadeUp}>{project.description}</motion.p>
-                            )}
-                            <motion.div variants={fadeUp}>
-                                <Link to={`/progetti/${project.id}`} className="story__link">Guarda la galleria →</Link>
-                            </motion.div>
-                        </div>
-
-                        <motion.div className="story__media-wrap" variants={reveal}>
-                            <Link to={`/progetti/${project.id}`} className="story__media" aria-label={`Apri la galleria: ${project.title}`}>
-                                <motion.img
-                                    src={project.cover_url}
-                                    alt={project.title}
-                                    decoding="async"
-                                    variants={zoom}
-                                    onError={(e) => e.currentTarget.src = `https://placehold.co/600x800/eeeeee/999999?text=Immagine+Non+Trovata`}
-                                />
-                            </Link>
+                        <motion.span className="story__pill" variants={m.fadeUp}>{project.category}</motion.span>
+                        <motion.div variants={m.fadeUp}>
+                            <DisplayHeading level={2} size="section" className="story__title">{project.title}</DisplayHeading>
                         </motion.div>
-                    </motion.article>
+                        {project.description && (
+                            <motion.p className="text-body story__desc" variants={m.fadeUp}>{project.description}</motion.p>
+                        )}
+                        <motion.div variants={m.fadeUp}>
+                            <Link to={`/progetti/${project.id}`} className="story__link">Guarda la galleria →</Link>
+                        </motion.div>
+                    </EditorialSplit>
                 ))
             )}
 
-            {/* Invito finale su foto a tutta larghezza */}
-            <section className="portfolio-cta" data-nav-theme="dark" ref={ctaRef}>
-                <motion.img className="portfolio-cta__photo" src={fotoInvito} alt="" style={{ y: ctaPhotoY }} />
-                <div className="portfolio-cta__shade" />
-                <motion.div
-                    className="portfolio-cta__content"
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.5 }}
-                    variants={storyGroup}
-                >
-                    <motion.h2 className="portfolio-cta__title" variants={fadeUp}>
-                        Raccontiamo insieme<br />il vostro giorno
-                    </motion.h2>
-                    <motion.div variants={fadeUp}>
-                        <Link to="/contatti" className="portfolio-cta__button">Verifica la disponibilità</Link>
-                    </motion.div>
-                </motion.div>
-            </section>
+            {/* Invito finale su foto a tutta larghezza, con la parallasse di FullBleedImage */}
+            <CtaBand
+                title={<>Raccontiamo insieme<br />il vostro giorno</>}
+                linkTo="/contatti"
+                linkLabel="Verifica la disponibilità"
+                image={fotoInvito}
+                imagePosition="center 40%"
+            />
 
-            {/* Catalogo dei lavori: tutte le gallerie, a schede verticali su fascia salvia */}
+            {/* Catalogo dei lavori: tutte le gallerie, a schede verticali su fascia salvia piena.
+                SageBand rende antracite tutto il testo: il bianco sulla salvia (2,28:1) non si leggeva. */}
             {projects.length > 0 && (
-                <section className="catalog" aria-labelledby="catalog-title">
+                <SageBand deep className="catalog" labelledBy="catalog-title">
                     <motion.div
                         className="catalog__head"
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true, amount: 0.6 }}
-                        variants={storyGroup}
+                        variants={m.group}
                     >
-                        <motion.p className="catalog__eyebrow" variants={fadeUp}>Catalogo dei lavori</motion.p>
-                        <motion.h2 id="catalog-title" className="catalog__title" variants={fadeUp}>Matrimoni &amp; Eventi</motion.h2>
+                        <motion.div variants={m.fadeUp}>
+                            <Eyebrow className="catalog__eyebrow">Catalogo dei lavori</Eyebrow>
+                        </motion.div>
+                        <motion.div variants={m.fadeUp}>
+                            <DisplayHeading id="catalog-title" level={2} size="statement" uppercase>
+                                Matrimoni &amp; Eventi
+                            </DisplayHeading>
+                        </motion.div>
                     </motion.div>
 
                     <motion.div
@@ -209,18 +182,19 @@ export default function Projects() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true, amount: 0.2 }}
-                        variants={storyGroup}
+                        variants={m.group}
                     >
                         {projects.map(project => (
-                            <motion.div key={project.id} variants={fadeUp}>
+                            <motion.div key={project.id} variants={m.fadeUp}>
                                 <Link to={`/progetti/${project.id}`} className="catalog__card">
-                                    <motion.div className="catalog__cover" variants={reveal}>
+                                    <motion.div className="catalog__cover" variants={m.reveal}>
                                         <motion.img
                                             src={project.cover_url}
                                             alt={project.title}
+                                            loading="lazy"
                                             decoding="async"
-                                            variants={zoom}
-                                            onError={(e) => e.currentTarget.src = `https://placehold.co/600x800/eeeeee/999999?text=Immagine+Non+Trovata`}
+                                            variants={m.zoom}
+                                            onError={showCoverFallback}
                                         />
                                     </motion.div>
                                     <p className="catalog__name">{project.title}</p>
@@ -232,7 +206,7 @@ export default function Projects() {
                     <button type="button" className="catalog__top" aria-label="Torna in cima alla pagina" onClick={scrollToTop}>
                         ↑
                     </button>
-                </section>
+                </SageBand>
             )}
         </motion.div>
     );

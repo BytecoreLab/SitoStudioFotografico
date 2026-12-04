@@ -19,7 +19,7 @@
     height: 100%;
     object-fit: cover;
     /* "scale" è separato dal transform usato dall'animazione d'ingresso, così non si disturbano */
-    transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scale 1.2s var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -30,11 +30,11 @@
 
 .photo-strip__band {
     background: var(--bg-sage);
-    padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+    padding: clamp(3rem, 6vw, 4.5rem) var(--gutter);
 }
 
 .photo-strip__claims {
-    max-width: 1200px;
+    max-width: var(--container);
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -45,7 +45,7 @@
 
 .photo-strip__claims li {
     font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-    font-weight: 300;
+    font-weight: var(--weight-light);
     letter-spacing: 0.2px;
     color: var(--text-primary);
 }

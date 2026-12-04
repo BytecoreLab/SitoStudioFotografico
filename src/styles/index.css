@@ -1,17 +1,8 @@
-:root {
-    /* Palette: sfondi che tendono al verde salvia, con un antracite verdastro per le zone scure */
-    --bg-primary: #F4F5F0;     /* sfondo base: bianco sporco con un velo di verde */
-    --bg-secondary: #E8EAE3;   /* salvia chiarissima: sezioni alternate, riquadri, segnaposto foto */
-    --bg-sage: #B8BDB0;        /* salvia chiara: fasce */
-    --bg-sage-deep: #A7AE9E;   /* salvia piena: accenti */
-    --bg-dark: #2F332D;        /* antracite verde: sezioni scure */
-    --bg-darkest: #252823;     /* footer */
-    --bg-dark-glass: rgba(47, 51, 45, 0.97); /* menu a tendina aperto */
-    --text-primary: #2B2A27;
-    --text-secondary: #5E6159;
-    --accent-color: #2B2A27;
+/* Token (colori, font, scala, spazi): un solo posto, src/styles/tokens.css */
+@import './tokens.css';
 
-    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+:root {
+    --accent-color: var(--text-primary);
     --transition-fast: 0.2s ease-in-out;
     --transition-slow: 0.5s ease-in-out;
 }
@@ -25,7 +16,9 @@
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: var(--font-main);
+    /* Jost per tutto il sito (ADR-001): sostituisce Inter, che era dichiarato ma mai caricato */
+    font-family: var(--font-sans);
+    font-weight: var(--weight-body);
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     overflow-x: hidden;
@@ -43,6 +36,34 @@ a:hover {
 
 ul {
     list-style: none;
+}
+
+/* ---------- Testi ricorrenti: sottotitolo, testo, linea d'oro ---------- */
+
+/* Sottotitolo in sans leggero e spaziato */
+.text-lead {
+    font-family: var(--font-sans);
+    font-size: var(--fs-lead);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--ls-lead);
+    line-height: 1.5;
+}
+
+/* Testo corrente: sans 400, interlinea ampia, grigio (5,76:1 sul chiaro) */
+.text-body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    font-weight: var(--weight-body);
+    line-height: var(--lh-body);
+    color: var(--text-secondary);
+}
+
+/* Linea d'oro sottile: l'oro come decorazione, dove va bene a ogni contrasto */
+.gold-rule {
+    display: block;
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
 }
 
 /* Logo: il PNG (1563x1563) ha molto margine trasparente attorno alla scritta.

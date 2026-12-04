@@ -1,0 +1,48 @@
+/* Titolo serif sottile: Playfair 300, interlinea stretta, nessuna spaziatura negativa (ADR-001 §5) */
+
+.display-heading {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    /* la dimensione ottica di Playfair segue la misura del testo: aste finissime nei titoli enormi */
+    font-optical-sizing: auto;
+    letter-spacing: 0;
+    color: inherit;
+    /* righe di lunghezza simile, senza una parola sola in fondo */
+    text-wrap: balance;
+}
+
+/* Parole accentate: più piene, mai in oro e mai in corsivo (l'accento è il peso) */
+.display-heading em {
+    font-style: normal;
+    font-weight: var(--weight-accent);
+}
+
+/* Le tre misure */
+.display-heading--hero {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-display);
+}
+
+.display-heading--statement {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+}
+
+.display-heading--section {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+}
+
+/* Maiuscolo: solo per una o due parole, con un filo d'aria fra le lettere */
+.display-heading.is-uppercase {
+    text-transform: uppercase;
+    letter-spacing: var(--ls-uppercase);
+}
+
+.display-heading.is-left {
+    text-align: left;
+}
+
+.display-heading.is-center {
+    text-align: center;
+}
