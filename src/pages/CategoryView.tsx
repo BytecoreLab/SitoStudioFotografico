@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../services/supabaseClient';
+import { categoryBySlug } from '../content/categories';
 
 interface Project {
     id: string;
@@ -10,19 +11,15 @@ interface Project {
     cover_url: string;
 }
 
-const slugToCategory: Record<string, string> = {
-    'matrimoni': 'Matrimoni',
-    'feste-ed-eventi': 'Feste ed Eventi',
-    'video-drone': 'Video & Drone',
-};
-
 export default function CategoryView() {
     const { slug } = useParams();
     const navigate = useNavigate();
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const categoryName = slugToCategory[slug ?? ''] ?? slug;
+    // Le categorie stanno in src/content/categories.ts, le stesse della barra «Vai a» del Portfolio.
+    // Slug sconosciuto: per ora si mostra lo slug come prima; la pagina 404 arriva con TASK-011 e TASK-017.
+    const categoryName = categoryBySlug(slug)?.name ?? slug;
 
     useEffect(() => {
         const fetchByCategory = async () => {

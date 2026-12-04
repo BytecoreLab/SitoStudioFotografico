@@ -3,6 +3,8 @@ import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { supabase } from '../services/supabaseClient';
 import PhotoStrip, { type StripPhoto } from '../components/PhotoStrip';
+// Le stesse categorie delle pagine /categoria/:slug: una sola fonte in src/content
+import { categories } from '../content/categories';
 import '../styles/portfolio.css';
 
 // Copie leggere per il web delle foto in src/assets/FotoPerHome (gli originali restano lì;
@@ -37,13 +39,6 @@ const galleryClaims = [
     'Fotografia e videomaking per matrimoni.',
     'Matrimoni ed eventi esclusivi in Campania.',
     'Disponibile su tutto il territorio nazionale.',
-];
-
-// Le stesse categorie delle pagine /categoria/:slug
-const categories = [
-    { name: 'Matrimoni', slug: 'matrimoni' },
-    { name: 'Feste ed Eventi', slug: 'feste-ed-eventi' },
-    { name: 'Video & Drone', slug: 'video-drone' },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;

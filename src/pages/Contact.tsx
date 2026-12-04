@@ -1,10 +1,19 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { contactChannels, siteConfig, socialLinks } from '../content/site';
+import { services } from '../content/services';
 
 export default function Contact() {
     const gold = '#C9A84C';
     const [formData, setFormData] = useState({ nome: '', email: '', telefono: '', messaggio: '', servizio: '' });
     const [inviato, setInviato] = useState(false);
+
+    // Solo i dati presenti in src/content/site.ts: un dato vuoto non si mostra.
+    // Se non c'è nessun dato, sparisce tutta la colonna «Informazioni» e resta il modulo.
+    const channels = contactChannels(siteConfig);
+    const hours = siteConfig.hours ?? [];
+    const socials = socialLinks(siteConfig);
+    const hasInfo = channels.length > 0 || hours.length > 0 || socials.length > 0;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -47,40 +56,45 @@ export default function Contact() {
 
             {/* CONTENUTO */}
             <section style={{ backgroundColor: 'var(--bg-primary)', padding: '7rem 3rem' }}>
-                <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '6rem', alignItems: 'start' }}>
+                <div style={{ maxWidth: hasInfo ? '1100px' : '640px', margin: '0 auto', display: 'grid', gridTemplateColumns: hasInfo ? '1fr 1.5fr' : '1fr', gap: '6rem', alignItems: 'start' }}>
 
-                    {/* INFO */}
+                    {/* INFO: solo se src/content/site.ts ha almeno un dato */}
+                    {hasInfo && (
                     <div>
                         <p style={{ color: gold, letterSpacing: '4px', fontSize: '0.72rem', textTransform: 'uppercase', marginBottom: '2rem' }}>Informazioni</p>
 
-                        {[
-                            { label: 'Telefono', valore: '+39 333 123 4567' },
-                            { label: 'Email', valore: 'info@micheledemarco.it' },
-                            { label: 'Indirizzo', valore: 'Via Roma 12, Napoli' },
-                        ].map(item => (
-                            <div key={item.label} style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+                        {channels.map(item => (
+                            <div key={item.id} style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
                                 <p style={{ fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.5rem' }}>{item.label}</p>
-                                <p style={{ fontSize: '1rem', color: '#111' }}>{item.valore}</p>
+                                <p style={{ fontSize: '1rem', color: '#111' }}>
+                                    {item.href ? <a href={item.href} style={{ color: 'inherit' }}>{item.value}</a> : item.value}
+                                </p>
                             </div>
                         ))}
 
-                        <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
-                            <p style={{ fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.5rem' }}>Orari</p>
-                            <p style={{ fontSize: '0.95rem', color: '#111', lineHeight: 1.8 }}>
-                                Lun – Ven: 9:00 – 18:00<br />
-                                Sab: 10:00 – 14:00<br />
-                                Dom: Su appuntamento
-                            </p>
-                        </div>
-
-                        <div>
-                            <p style={{ fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#aaa', marginBottom: '1rem' }}>Social</p>
-                            <div style={{ display: 'flex', gap: '1.5rem' }}>
-                                <a href="https://instagram.com" target="_blank" rel="noreferrer" style={{ color: gold, fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', borderBottom: `1px solid ${gold}`, paddingBottom: '2px' }}>Instagram</a>
-                                <a href="https://facebook.com" target="_blank" rel="noreferrer" style={{ color: gold, fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', borderBottom: `1px solid ${gold}`, paddingBottom: '2px' }}>Facebook</a>
+                        {hours.length > 0 && (
+                            <div style={{ marginBottom: '2rem', paddingBottom: '2rem', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+                                <p style={{ fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.5rem' }}>Orari</p>
+                                <p style={{ fontSize: '0.95rem', color: '#111', lineHeight: 1.8 }}>
+                                    {hours.map((line, index) => (
+                                        <span key={line}>{index > 0 && <br />}{line}</span>
+                                    ))}
+                                </p>
                             </div>
-                        </div>
+                        )}
+
+                        {socials.length > 0 && (
+                            <div>
+                                <p style={{ fontSize: '0.7rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#aaa', marginBottom: '1rem' }}>Social</p>
+                                <div style={{ display: 'flex', gap: '1.5rem' }}>
+                                    {socials.map(social => (
+                                        <a key={social.id} href={social.href} target="_blank" rel="noreferrer" style={{ color: gold, fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', borderBottom: `1px solid ${gold}`, paddingBottom: '2px' }}>{social.label}</a>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
+                    )}
 
                     {/* FORM */}
                     <div>
@@ -136,10 +150,10 @@ export default function Contact() {
                                         style={{ width: '100%', border: 'none', borderBottom: '1px solid #ddd', padding: '0.8rem 0', fontSize: '1rem', outline: 'none', color: '#111', backgroundColor: 'transparent', appearance: 'none' }}
                                     >
                                         <option value="">Seleziona un servizio</option>
-                                        <option value="matrimonio">Matrimonio</option>
-                                        <option value="eventi">Feste ed Eventi</option>
-                                        <option value="video">Video & Drone</option>
-                                        <option value="corporate">Servizi Corporate</option>
+                                        {/* Il valore inviato è l'id stabile del servizio (src/content/services.ts) */}
+                                        {services.map(service => (
+                                            <option key={service.id} value={service.id}>{service.title}</option>
+                                        ))}
                                     </select>
                                 </div>
 

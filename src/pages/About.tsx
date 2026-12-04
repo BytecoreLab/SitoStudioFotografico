@@ -142,7 +142,7 @@ export default function About() {
                             cerco il momento vero, quello che fa stringere il cuore ogni volta che lo riguardi.
                         </p>
                         <p style={{ color: '#555', lineHeight: 1.9, fontSize: '1rem', marginBottom: '2.5rem' }}>
-                            Integro fotografia professionale, videomaking cinematografico e riprese con drone
+                            Integro fotografia professionale e videomaking cinematografico
                             per offrirti un racconto visivo completo del tuo giorno più bello.
                         </p>
                     </motion.div>

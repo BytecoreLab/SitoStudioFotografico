@@ -330,6 +330,56 @@ Raccolti da tutte le route, in ordine di urgenza per il piano:
 8. **Party Corner**: che cosa offre e con quali foto.
 9. **Privacy e Cookie policy** validate dal titolare.
 
+### Campi vuoti in `src/content` (aggiornato da TASK-005, 29 novembre 2026)
+
+Da TASK-005 i dati e i testi condivisi stanno in `src/content/`. Un campo vuoto non è un errore: è un dato
+che manca, e la parte di pagina che lo mostrerebbe **non compare**. Per riempirlo: chiederlo a Michele,
+scriverlo nel file, togliere la riga da questa tabella. I dati di esempio di `/contatti` (telefono, email,
+indirizzo, orari, link generici ai social) sono stati tolti dal codice; un test (`src/content/site.test.ts`)
+diventa rosso se tornano.
+
+| File | Campo | Oggi | Da chiedere a Michele | Dove comparirà |
+|---|---|---|---|---|
+| `site.ts` | `phone` | vuoto | il numero da pubblicare | Contatti, footer |
+| `site.ts` | `email` | vuoto | l'indirizzo email da pubblicare | Contatti, footer |
+| `site.ts` | `address` | vuoto | se mostrare un indirizzo (il riferimento non lo espone) | Contatti |
+| `site.ts` | `hours` | vuoto | se ci sono orari o si riceve solo su appuntamento | Contatti |
+| `site.ts` | `vatNumber` | vuoto | la partita IVA | footer (TASK-008) |
+| `site.ts` | `instagramUrl` | vuoto | l'indirizzo completo del profilo | navbar, footer, Contatti, invito Instagram del Portfolio |
+| `site.ts` | `facebookUrl` | vuoto | l'indirizzo completo della pagina | navbar, footer, Contatti |
+| `site.ts` | `claim` | «Emozioni da rivivere per sempre.» (titolo della hero di oggi) | conferma, o una frase sua | metadati, footer |
+| `site.ts` | `area` | «Campania» | conferma; e se lavora davvero «su tutto il territorio nazionale» | hero, Chi Sono, FAQ sulle trasferte |
+| `categories.ts` | `cover` di Feste ed Eventi | vuota | una foto di una festa vera (la candidata di TASK-006 è il ricevimento di un matrimonio) | collezioni della Home (TASK-013) |
+| `categories.ts` | `cover` di Matrimoni | provvisoria (`galleria-2-velo-tramonto.jpg`) | la sceglie TASK-006 con l'operatore | collezioni della Home |
+| `categories.ts` | `description` | vuota | una frase per categoria, se la vuole | `/categoria/:slug` |
+| `services.ts` | `video` (provisional) | «Realizziamo film emozionali del tuo matrimonio.» | il testo del servizio video | Lo Studio, Contatti |
+| `services.ts` | `eventi` (provisional) | il testo di prima | se fa davvero comunioni, battesimi ed eventi aziendali | Lo Studio, Contatti |
+| `services.ts` | `corporate` (provisional) | il testo di prima | se fa servizi per le aziende; se no, il servizio si toglie | Lo Studio, Contatti |
+| `services.ts` | `party` | non c'è | che cosa offre il Party Corner (TASK-021) | Lo Studio, Contatti, Party Corner |
+| `testimonials.ts` | tutto | vuoto | testimonianze reali, con consenso scritto e nome da mostrare | Home (TASK-014), storie |
+| `press.ts` | tutto | vuoto | pubblicazioni reali, se ci sono | Home (TASK-014) |
+| `faq.ts` | `answer` delle 9 domande proposte | vuote, tutte provisional | quali domande tenere, quali aggiungere, le risposte | `/faq` (TASK-020) |
+
+Restano scritti nelle pagine, fuori da `src/content` (li spostano le task delle pagine): i numeri di Chi Sono
+(«50+», «100+», TASK-018), «Campania · Italia» e «su tutto il territorio nazionale» in Home (TASK-012),
+«Disponibile su tutto il territorio nazionale» nella striscia del Portfolio (TASK-015), «in tutta Italia» nel
+footer (TASK-008), «Il Team» e «Tecnica e Passione» in Lo Studio (TASK-019).
+
+### Decisione dell'operatore: eliminata la sezione Video & Drone (29 novembre 2026)
+
+Durante TASK-005 l'operatore ha chiesto di eliminare la sezione droni. Fatto in questa task:
+
+- la categoria `video-drone` non c'è più in `src/content/categories.ts`: sparisce dalla barra «Vai a» del
+  Portfolio, e `/categoria/video-drone` diventa uno slug sconosciuto (mostra lo slug grezzo finché TASK-011 e
+  TASK-017 non aggiungono la 404);
+- il servizio «Videomaking & Drone» è diventato «Videomaking», senza la frase sulle riprese con drone;
+- tolti «dronisti» da «Il Team» in Lo Studio e «riprese con drone» dalla biografia in Chi Sono;
+- tolta l'opzione «Video & Drone» dalle due tendine della dashboard admin.
+
+Allineati alla chiusura di TASK-005 (4 dicembre 2026): TASK-013, TASK-023, `.aicos/plan.json`,
+`docs/design-system.md` e `references/design-targets/robertopanciatici.md` (riga 12). Restano da allineare
+`docs/ASSETS.md` (riga «collezione Video & Drone», di TASK-006) e la pagina di prova `src/dev/Specimen.tsx`. Il file `src/assets/cover-drone.png` resta nel repository, non usato.
+
 ## Screenshot di riferimento
 
 In `references/screenshots/`, a pagina intera, presi il 29 novembre 2026 dal server di sviluppo con i dati

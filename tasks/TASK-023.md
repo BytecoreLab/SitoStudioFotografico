@@ -51,7 +51,7 @@ Include: SageBand d'apertura; modulo con label collegate; schema in src/lib/cont
 ## Test richiesti
 
 - Inviare il modulo vuoto mostra gli errori e porta il focus sul primo campo
-- /contatti?servizio=video preseleziona Video & Drone
+- /contatti?servizio=video preseleziona Videomaking
 - Con l'honeypot compilato l'invio viene scartato
 - I campi vuoti di siteConfig non compaiono
 

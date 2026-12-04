@@ -5,7 +5,7 @@
 
 ## Obiettivo
 
-La Home prosegue con il collage asimmetrico e la parola in trasparenza, una fascia in bianco e nero, la dichiarazione di stile, l'evento in evidenza con frecce precedente/successivo e le tre collezioni su salvia.
+La Home prosegue con il collage asimmetrico e la parola in trasparenza, una fascia in bianco e nero, la dichiarazione di stile, l'evento in evidenza con frecce precedente/successivo e le collezioni su salvia.
 
 ## Perché esiste
 
@@ -13,7 +13,7 @@ Sono le sezioni centrali del riferimento: mostrano il lavoro e portano a Portfol
 
 ## Scope
 
-Include: EditorialCollage; BwBand; StyleStatement; FeaturedEvent con i progetti di getFeatured (sfondo, luogo, titolo, scheda verticale, frecce, link alla storia) e stato vuoto se nessun progetto è in evidenza; Collections su SageBand con Matrimoni, Feste ed Eventi e Video & Drone verso /categoria/:slug. Esclude le sezioni finali.
+Include: EditorialCollage; BwBand; StyleStatement; FeaturedEvent con i progetti di getFeatured (sfondo, luogo, titolo, scheda verticale, frecce, link alla storia) e stato vuoto se nessun progetto è in evidenza; Collections su SageBand con le categorie di src/content/categories.ts (oggi Matrimoni e Feste ed Eventi; Video & Drone eliminata dall'operatore in TASK-005) verso /categoria/:slug. Esclude le sezioni finali.
 
 ## Come implementarla
 
@@ -52,7 +52,7 @@ Include: EditorialCollage; BwBand; StyleStatement; FeaturedEvent con i progetti 
 
 - Con due progetti in evidenza le frecce passano dall'uno all'altro e annunciano il cambio
 - Senza progetti in evidenza la sezione FeaturedEvent non viene resa
-- Le tre collezioni puntano a /categoria/matrimoni, /categoria/feste-ed-eventi e /categoria/video-drone
+- Una collezione per ogni voce di categories.ts, ciascuna verso /categoria/<slug> (oggi /categoria/matrimoni e /categoria/feste-ed-eventi)
 - La parola decorativa del collage ha aria-hidden
 
 ## Debiti collegati

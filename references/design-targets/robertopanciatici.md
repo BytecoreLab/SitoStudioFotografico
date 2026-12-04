@@ -54,7 +54,7 @@ Georgia come ripiego.
 | 9 | **Fascia foto in bianco e nero** a tutta larghezza | Una foto in B/N dei nostri matrimoni |
 | 10 | **Dichiarazione di stile** centrata | Il nostro stile in una frase |
 | 11 | **Evento in evidenza**: sfondo del luogo a tutta larghezza, luogo e titolo a sinistra, scheda verticale con frecce precedente/successivo | Progetti «in evidenza» da Supabase (servono i campi luogo e in_evidenza) |
-| 12 | **Collezioni su salvia** («La visione»): tre schede con titolo sopra la foto, pulsante | Matrimoni · Feste ed Eventi · Video & Drone → /categoria/:slug |
+| 12 | **Collezioni su salvia** («La visione»): tre schede con titolo sopra la foto, pulsante | Matrimoni · Feste ed Eventi → /categoria/:slug (Video & Drone eliminata, TASK-005) |
 | 13 | **Invito alla prenotazione** su foto scura: eyebrow, titolo, pulsante | «Date disponibili per la prossima stagione» solo se vero; testo provvisorio |
 | 14 | **Foto a tutto schermo con titolo** e, sotto, **testimonianza** su fascia scura | Solo testimonianze reali fornite dal cliente |
 | 15 | **Ultimi lavori**: griglia 2 grandi + 3 piccole, categoria sopra, titolo sotto | Ultimi 5 progetti da Supabase |

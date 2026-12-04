@@ -198,7 +198,6 @@ export default function AdminDashboard() {
                         <select value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', width: '100%', marginTop: '0.5rem', border: '1px solid #ccc' }}>
                             <option value="Matrimoni">Matrimoni</option>
                             <option value="Feste ed Eventi">Feste ed Eventi</option>
-                            <option value="Video & Drone">Video & Drone</option>
                             <option value="Servizi Corporate">Servizi Corporate</option>
                         </select>
                     </div>
@@ -242,7 +241,6 @@ export default function AdminDashboard() {
                         <select value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', border: '1px solid #ccc' }}>
                             <option value="Matrimoni">Matrimoni</option>
                             <option value="Feste ed Eventi">Feste ed Eventi</option>
-                            <option value="Video & Drone">Video & Drone</option>
                             <option value="Servizi Corporate">Servizi Corporate</option>
                         </select>
                         <button onClick={handleUpdateBaseDetails} className="btn-primary" style={{ padding: '0 2rem' }}>SALVA TITOLO E CATEGORIA</button>

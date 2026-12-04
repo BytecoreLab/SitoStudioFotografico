@@ -1,36 +1,32 @@
 import { motion } from 'framer-motion';
+import { services, type ServiceId } from '../content/services';
 
-const servizi = [
-    {
-        icon: '◎',
-        titolo: 'Fotografia Matrimoniale',
-        testo: 'Raccontiamo il tuo giorno speciale con uno stile naturale e senza tempo. Ogni scatto cattura l\'emozione autentica del momento.'
-    },
-    {
-        icon: '▷',
-        titolo: 'Videomaking & Drone',
-        testo: 'Realizziamo film emozionali del tuo matrimonio, arricchiti da riprese aeree con drone per una prospettiva unica e cinematografica.'
-    },
-    {
-        icon: '◇',
-        titolo: 'Feste ed Eventi',
-        testo: 'Compleanni, battesimi, comunioni e eventi aziendali. Ogni occasione merita di essere immortalata con cura e professionalità.'
-    },
-    {
-        icon: '△',
-        titolo: 'Servizi Corporate',
-        testo: 'Shooting professionali per aziende, personal branding, eventi aziendali e comunicazione visiva d\'impresa.'
-    },
+// Le icone sono solo grafica: restano qui, i testi dei servizi stanno in src/content/services.ts
+const serviceIcons: Partial<Record<ServiceId, string>> = {
+    matrimonio: '◎',
+    video: '▷',
+    eventi: '◇',
+    corporate: '△',
+};
+
+// Questi due non sono servizi ma testi sullo studio: passano in src/content/studio.ts con TASK-019
+const studioNotes = [
     {
         icon: '◈',
-        titolo: 'Il Team',
-        testo: 'Uno staff qualificato composto da operatori video, dronisti e collaboratori esperti per offrire un servizio completo a 360°.'
+        title: 'Il Team',
+        text: 'Uno staff qualificato composto da operatori video e collaboratori esperti per offrire un servizio completo a 360°.'
     },
     {
         icon: '✦',
-        titolo: 'Tecnica e Passione',
-        testo: 'Ogni dettaglio è curato con attenzione maniacale. Utilizziamo attrezzatura professionale di ultima generazione per risultati impeccabili.'
+        title: 'Tecnica e Passione',
+        text: 'Ogni dettaglio è curato con attenzione maniacale. Utilizziamo attrezzatura professionale di ultima generazione per risultati impeccabili.'
     },
+];
+
+// Le schede della griglia: prima i servizi, poi i testi sullo studio, come prima
+const cards = [
+    ...services.map(service => ({ icon: serviceIcons[service.id] ?? '◇', title: service.title, text: service.text })),
+    ...studioNotes,
 ];
 
 export default function Studio() {
@@ -77,9 +73,9 @@ export default function Studio() {
                     gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
                     gap: '4rem 5rem'
                 }}>
-                    {servizi.map((s, index) => (
+                    {cards.map((card, index) => (
                         <motion.div
-                            key={s.titolo}
+                            key={card.title}
                             initial={{ y: 30, opacity: 0 }}
                             whileInView={{ y: 0, opacity: 1 }}
                             viewport={{ once: true }}
@@ -87,14 +83,14 @@ export default function Studio() {
                             style={{ textAlign: 'center' }}
                         >
                             <div style={{ fontSize: '1.5rem', color: gold, marginBottom: '1.2rem' }}>
-                                {s.icon}
+                                {card.icon}
                             </div>
                             <p style={{ letterSpacing: '3px', fontSize: '0.72rem', textTransform: 'uppercase', marginBottom: '1rem', color: '#111' }}>
-                                {s.titolo}
+                                {card.title}
                             </p>
                             <div style={{ width: '30px', height: '1px', backgroundColor: gold, margin: '0 auto 1rem' }}></div>
                             <p style={{ color: '#777', fontSize: '0.9rem', lineHeight: 1.8 }}>
-                                {s.testo}
+                                {card.text}
                             </p>
                         </motion.div>
                     ))}
