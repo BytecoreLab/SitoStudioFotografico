@@ -1,6 +1,6 @@
 # TASK-006 — Prepara le copie web delle foto per tutte le sezioni nuove
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: OPEN · Priorità: MEDIUM
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: DONE · Priorità: MEDIUM
 > Agente principale: Claude Code Engineer (Software Engineer)
 
 ## Obiettivo
@@ -71,7 +71,16 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-006.esito.md`](TASK-006.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+36 copie web nuove in `src/assets/web/` (Home, footer, Portfolio, Chi Sono, Lo Studio, FAQ, Contatti, Party Corner
+provvisoria), tutte sotto i 600 KB; `docs/ASSETS.md` le registra con originale, dimensioni, peso, B/N e testo
+alternativo; `src/assets/assets.test.ts` controlla peso e registro. Test (138), lint e build passano. Foto scelte
+in autonomia dai candidati del design system, accettate in review. Chiusa il 4 dicembre 2026. Esito completo:
+[TASK-006.esito.md](TASK-006.esito.md).
 
 ## Note
+
+- Mancano foto vere per Feste ed Eventi (candidata provvisoria) e Party Corner (serve il brief). Video & Drone non serve più: categoria eliminata in TASK-005.
+- `About.tsx` importa ancora l'originale da 14,7 MB: la copia `web/about-hero.jpg` è pronta per TASK-018.
+- Le copie dai reportage di luglio e giugno vanno online solo con il consenso degli sposi.
+- L'originale di `hero/01-bacio.jpg` non è registrato.
 
