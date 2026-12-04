@@ -71,6 +71,11 @@ richiama la scritta geometrica del logo e sostituisce sia Inter (mai caricato) s
 sottoinsieme latino), nessuna chiamata a Google Fonts nel sito pubblicato. La pagina `/__specimen` scarica i
 candidati da Google Fonts solo in sviluppo e non entra nella build (`node scripts/verifica-specimen.mjs`).
 
+> **Attuato** in TASK-004 (chiusa il 4 dicembre 2026): `@fontsource-variable/playfair` e `@fontsource-variable/jost`,
+> dichiarati in `src/styles/fonts.css` con il solo sottoinsieme latino. Peso misurato: Playfair dritto con i due assi
+> 107 kB, Jost 26 kB, corsivo (solo asse del peso) 62 kB caricato dove serve. Prima schermata 133 kB, dentro il
+> budget di 150 kB: i tagli statici non servono. I file restano in `node_modules`, quindi il `LICENSE` non è copiato.
+
 **Licenze**
 
 | Font | Licenza | Uso commerciale e self-hosting |

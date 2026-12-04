@@ -1,6 +1,6 @@
 # TASK-004 — Costruisci token, tipografia e componenti editoriali condivisi
 
-> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: OPEN · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 1 — Fondamenta e direzione visiva · Stato: DONE · Priorità: HIGH
 > Agente principale: Claude Frontend Engineer (Frontend Engineer)
 
 ## Obiettivo
@@ -88,8 +88,7 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 Token (`tokens.css`, con i contesti `.on-dark`/`.on-sage`), font Playfair e Jost in self-hosting (solo latino, 133 kB
 nella prima schermata), preset di movimento con versione ridotta (`src/lib/motion.ts`) e i 10 componenti di
 `src/components/ui/` sono pronti; Home e Portfolio li usano e non hanno più Variants proprie. `docs/design-system.md`
-§3, §6–§8 li descrive con esempi. Lint, tsc, build e 211 test verdi (41 di questa task). In attesa di review
-dell'operatore. Esito completo: [TASK-004.esito.md](TASK-004.esito.md) · lezione di ripasso:
+§3, §6–§8 li descrive con esempi. Lint, tsc, build e 211 test verdi (41 di questa task). **Chiusa dall'operatore il 4 dicembre 2026**, anche in AI Company OS. Esito completo: [TASK-004.esito.md](TASK-004.esito.md) · lezione di ripasso:
 [lessons/TASK-004.lezione.md](../lessons/TASK-004.lezione.md).
 
 ## Note

@@ -3,7 +3,7 @@
 > Eseguita da Claude Code (desktop) il 4 dicembre 2026, in autonomia: l'operatore non poteva seguire, quindi il
 > codice è scritto direttamente nei file e la lezione di ripasso è in
 > [`lessons/TASK-004.lezione.md`](../lessons/TASK-004.lezione.md). Diario passo per passo in `tasks/TASK-004.diario.md`
-> (non tracciato da git). **La task resta aperta fino alla review dell'operatore.**
+> (non tracciato da git). **Chiusa dall'operatore il 4 dicembre 2026** (vedi «Chiusura» in fondo).
 
 ## In breve
 
@@ -194,3 +194,10 @@ ripristinato subito dopo.
 - Parallasse, intro e zoom della hero non rispettano ancora "riduci animazioni".
 - La variante a coppie verticali della hero → TASK-012.
 - La cartella `.vitest/` (cache) non è tracciata né ignorata: conviene aggiungerla a `.gitignore`.
+
+## Chiusura
+
+L'operatore ha fatto la review e ha chiuso la task il 4 dicembre 2026, anche in AI Company OS. Commit `0769554`
+su `feature/aggiornamento-pagine`, pubblicato su GitHub e GitLab. L'ADR-001 registra l'attuazione dei font (peso
+misurato, budget rispettato senza tagli statici). I punti di «Cosa resta» passano alle task indicate (TASK-007,
+TASK-012, TASK-015) o restano nelle Note di [TASK-004.md](TASK-004.md) per la pianificazione.
