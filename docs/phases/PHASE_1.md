@@ -1,6 +1,6 @@
 # PHASE 1 — Fondamenta e direzione visiva
 
-> Progetto: SitoStudioFotografico · Stato: PLANNED · Approvazione: PENDING
+> Progetto: SitoStudioFotografico · Stato: DONE · Approvazione: APPROVED
 
 ## Obiettivo
 
@@ -84,6 +84,10 @@ Nessuno registrato alla generazione.
 - Screenshot di Home e Portfolio prima e dopo, su desktop e a 375 px: cambia solo ciò che l'ADR decide
 - Nessun file, testo o immagine del sito di riferimento nel repository
 - Nessun dato di contatto, numero o testimonianza inventati in src/content
+
+## Chiusura
+
+Fase chiusa il 4 dicembre 2026: TASK-001, 002, 003, 004, 005 e 006 chiuse dall'operatore dopo la review, anche in AI Company OS. Branch `feature/aggiornamento-pagine` con audit delle pagine, Vitest con i test di fumo delle route, ADR-001 approvato con design system, token e componenti editoriali, dati e testi in `src/content` e copie web delle foto registrate in `docs/ASSETS.md`. I punti rimasti aperti sono negli esiti delle task e nelle fasi successive.
 
 ## Prompt della fase
 
