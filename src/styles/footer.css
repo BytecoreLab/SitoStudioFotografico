@@ -1,0 +1,188 @@
+/* Footer di tutte le pagine (TASK-008, riferimento sezione 18).
+   Due colonne: a sinistra logo, link in riga, «Scrivimi» e social; a destra sei foto in fila.
+   Sotto, una barra più scura. Su telefono una colonna sola. Solo token.
+   È volutamente basso (revisione dell'operatore, 4 dicembre 2026): metà dell'altezza della prima versione. */
+
+.site-footer {
+    margin-top: 4rem;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+}
+
+/* ---------- Parte principale ---------- */
+
+.site-footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 2rem var(--gutter);
+}
+
+@media (min-width: 900px) {
+    .site-footer__main {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(2rem, 4vw, 4rem);
+        /* le foto stanno in basso, allineate al pulsante */
+        align-items: end;
+        padding-block: 2.5rem 2rem;
+    }
+}
+
+.site-footer__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.site-footer__logo {
+    --logo-w: min(200px, 50vw);
+}
+
+/* I link a tutte le pagine, in riga: vanno a capo da soli quando lo spazio finisce */
+.site-footer__nav {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+}
+
+.site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    /* 36 px: si tocca bene col dito (il minimo WCAG è 24) senza allungare il footer */
+    min-height: 36px;
+    font-size: var(--fs-button);
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    color: var(--text-on-dark-soft);
+    transition: color var(--duration-hover) var(--ease-out);
+}
+
+/* La pagina in cui sei: bianca e con la lineetta d'oro sotto */
+.site-footer__link[aria-current='page'] {
+    color: var(--text-on-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.5em;
+}
+
+/* «Scrivimi» e le icone social sulla stessa riga */
+.site-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Le icone (SocialIcons, di TASK-007) prendono il colore del testo intorno */
+.site-footer__social {
+    color: var(--text-on-dark-soft);
+}
+
+.site-footer__social .social-icons__link {
+    transition: color var(--duration-hover) var(--ease-out);
+}
+
+/* ---------- Foto: sei in fila ---------- */
+
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.375rem;
+}
+
+.site-footer__photo {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    /* mentre la foto arriva (loading lazy) il riquadro non resta un buco nero */
+    background-color: var(--bg-darkest);
+}
+
+.site-footer__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-footer__instagram {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    margin-top: 0.5rem;
+    font-size: var(--fs-button);
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    color: var(--text-on-dark-soft);
+    border-bottom: 1px solid var(--gold);
+    transition: color var(--duration-hover) var(--ease-out);
+}
+
+/* ---------- Barra in fondo ---------- */
+
+.site-footer__bar {
+    background-color: var(--bg-darkest);
+    color: var(--text-on-dark-soft);
+    font-size: 0.8125rem;
+}
+
+/* Copyright e link legali: su telefono vanno a capo, da 700 px in su stanno su una riga */
+.site-footer__bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.5rem;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 0.5rem var(--gutter);
+}
+
+@media (min-width: 700px) {
+    .site-footer__bar-inner {
+        justify-content: space-between;
+    }
+}
+
+.site-footer__legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.site-footer__bar .site-footer__link {
+    font-size: 0.75rem;
+}
+
+/* ---------- Stati ---------- */
+
+/* Il passaggio del mouse schiarisce verso il bianco (e annulla l'opacità generale di index.css) */
+@media (hover: hover) {
+    .site-footer__link:hover,
+    .site-footer__social .social-icons__link:hover,
+    .site-footer__instagram:hover {
+        opacity: 1;
+        color: var(--text-on-dark);
+    }
+}
+
+/* Focus da tastiera: l'oro che su scuro si legge (--gold-ink vale --gold dentro .on-dark) */
+.site-footer a:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+}
+
+/* Testo per gli screen reader, invisibile a schermo */
+.site-footer__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

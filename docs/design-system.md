@@ -2,7 +2,7 @@
 
 > Prima versione, scritta con [TASK-003](../tasks/TASK-003.md) il 29 novembre 2026. Dipende da
 > [ADR-001](adr/ADR-001-direzione-visiva.md), **approvato** dall'operatore il 29 novembre 2026: coppia B
-> (Playfair + Jost), titoli 300, accenti più pieni, oro parco, pulsanti neutri, header completo in tutte le pagine.
+> (Playfair + Jost), titoli 300, accenti più pieni, oro parco, pulsanti neutri; header completo **solo in Home** (rivisto il 4 dicembre 2026: nelle altre pagine solo il logo, per scelta).
 > **Dal [TASK-004](../tasks/TASK-004.md) il design system esiste nel codice**: token in `src/styles/tokens.css` (§3),
 > font in `src/styles/fonts.css` (§6), movimento in `src/lib/motion.ts` (§7), componenti in `src/components/ui/` (§8).
 > Home e Portfolio li usano già.
@@ -23,8 +23,8 @@ screenshot di `references/screenshots/` per il sito).
 | Spazio verticale fra sezioni | ~110–140 px di respiro interno, sezioni alte 360–1 700 px | `clamp(4.5rem, 9vw, 7rem)` – `clamp(5rem, 10vw, 9rem)` | **`clamp(4.5rem, 10vw, 9rem)`** (`--space-section`) |
 | Sezioni in Home | 18 | 3 (intro, hero, Chi Sono) | mappa al punto 4 |
 | Hero | 100 vh, due foto affiancate, titolo maiuscolo | 100 svh, slideshow a foto intere, titolo su due righe | resta la nostra slideshow; variante a coppie verticali da valutare |
-| Header in cima | trasparente: logo, social, icona menu | trasparente: logo e link (solo in Home) | come il riferimento (TASK-007) |
-| Header dopo lo scroll | barra chiara `#F7F7F7` fissa, alta 90 px, link + «Contatti» a contorno | resta trasparente, cambia solo il colore del logo | barra chiara `--bg-primary` alta 80–90 px |
+| Header in cima | trasparente: logo, social, icona menu | trasparente: logo e link (solo in Home) | in Home come il riferimento (TASK-007); nelle altre pagine **solo il logo**, voluto |
+| Header dopo lo scroll | barra chiara `#F7F7F7` fissa, alta 90 px, link + «Contatti» a contorno | resta trasparente, cambia solo il colore del logo | in Home barra chiara `--bg-primary` alta 80–90 px; nelle altre pagine solo il logo |
 
 ### Tipografia
 

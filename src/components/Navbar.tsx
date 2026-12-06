@@ -1,44 +1,61 @@
-import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
-import { supabase } from '../services/supabaseClient';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import type { Session } from '@supabase/supabase-js';
+import { supabase } from '../services/supabaseClient';
+import { CONTACT_PATH, navLinks } from '../content/navigation';
+import { siteConfig, socialLinks } from '../content/site';
+import { cx } from '../lib/cx';
+import { OutlineButton } from './ui';
+import SiteMenu from './SiteMenu';
+import SocialIcons from './SocialIcons';
 import mainLogo from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Logo/Main Logo (6).png';
 import mainLogoNero from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/Logo/Main Logo (6)nero.png';
 import '../styles/navbar.css';
 
-const gold = '#C9A84C';
+// Nella barra Contatti è il pulsante a contorno: i link di testo sono tutte le altre pagine
+const textLinks = navLinks.filter(link => link.path !== CONTACT_PATH);
 
-const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Portfolio', path: '/progetti' },
-    { name: 'Lo Studio', path: '/studio' },
-    { name: 'Chi Sono', path: '/about' },
-    { name: 'Contatti', path: '/contatti' },
-];
+// Solo i profili che siteConfig ha davvero (oggi nessuno: nessuna icona)
+const socials = socialLinks(siteConfig);
 
-// Menu a tendina (telefono/tablet): scende dall'alto e le voci entrano una dopo l'altra
-const menuPanel: Variants = {
-    closed: { opacity: 0, y: -10, transition: { duration: 0.2, ease: 'easeIn' } },
-    open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.05, delayChildren: 0.05 } },
-};
+// Da questa larghezza in su la barra ha i link; sotto, l'icona del menu (ADR-002, variante C)
+const WIDE_QUERY = '(min-width: 1100px)';
 
-const menuItem: Variants = {
-    closed: { opacity: 0, y: -6 },
-    open: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-};
-
+/**
+ * L'header del sito (ADR-002).
+ * - In Home: trasparente sopra la prima schermata, poi barra chiara fissa con link e «Contatti»;
+ *   sotto i 1100 px un'icona apre il menu a tutta pagina (SiteMenu).
+ * - Nelle altre pagine: solo il logo, che riporta alla Home (scelta dell'operatore).
+ */
 export default function Navbar() {
     const location = useLocation();
     const navigate = useNavigate();
+    const reduceMotion = useReducedMotion();
     const [session, setSession] = useState<Session | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    // La barra è sempre trasparente: onLight dice se sotto c'è una zona chiara (logo e link scuri)
+    // Sotto l'header c'è una zona chiara? (le zone scure hanno data-nav-theme="dark")
     const [onLight, setOnLight] = useState(false);
+    // In Home: la prima schermata è già passata?
+    const [pastHero, setPastHero] = useState(false);
     const headerRef = useRef<HTMLElement>(null);
-    // La navbar completa c'è solo nella home; nelle altre pagine resta solo il logo, che riporta alla home
+    const sentinelRef = useRef<HTMLDivElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+
+    // Cambio di pagina (anche col tasto Indietro): il menu si chiude.
+    // Si aggiorna lo stato durante il render, come consiglia React, invece di farlo in un effetto.
+    const [menuPath, setMenuPath] = useState(location.pathname);
+    if (menuPath !== location.pathname) {
+        setMenuPath(location.pathname);
+        setMenuOpen(false);
+    }
+
     const isHome = location.pathname === '/';
+    // Barra chiara fissa: solo in Home, dopo la prima schermata
+    const solid = isHome && pastHero;
+    // Testo e logo chiari: quando la barra è trasparente e sotto c'è una zona scura
+    const onDark = !solid && !onLight;
 
     // Guarda cosa c'è sotto la barra: le zone scure (hero, footer) hanno data-nav-theme="dark";
     // tutto il resto è considerato chiaro (es. la sezione About o le pagine a fondo bianco).
@@ -51,8 +68,8 @@ export default function Navbar() {
             const y = header.offsetHeight / 2;
             const below = document
                 .elementsFromPoint(window.innerWidth / 2, y)
-                // salta la navbar stessa, lo sfondo del menu e la pagina bianca dell'intro
-                .find(el => !header.contains(el) && !el.closest('.mobile-menu-backdrop, .intro-splash'));
+                // salta la navbar stessa, il menu a tutta pagina e la pagina bianca dell'intro
+                .find(el => !header.contains(el) && !el.closest('.site-menu, .intro-splash'));
             setOnLight(!below?.closest('[data-nav-theme="dark"]'));
         };
         const schedule = () => {
@@ -67,6 +84,24 @@ export default function Navbar() {
             window.removeEventListener('resize', schedule);
         };
     }, [location.pathname]);
+
+    // Stato fisso: un elemento invisibile (il sentinel) è alto quanto la prima schermata.
+    // Finché se ne vede un pezzo siamo sulla hero; quando esce dallo schermo la barra diventa chiara.
+    // L'IntersectionObserver avvisa solo quando la soglia si passa, non a ogni scroll.
+    useEffect(() => {
+        const sentinel = sentinelRef.current;
+        if (!isHome || !sentinel) return;
+        const observer = new IntersectionObserver(entries => {
+            const latest = entries[entries.length - 1];
+            if (latest) setPastHero(!latest.isIntersecting);
+        });
+        observer.observe(sentinel);
+        return () => {
+            observer.disconnect();
+            // Tornando in Home si riparte dalla cima: barra trasparente
+            setPastHero(false);
+        };
+    }, [isHome]);
 
     const checkRole = async (userId: string) => {
         const { data } = await supabase.from('profiles').select('role').eq('id', userId).single();
@@ -85,25 +120,19 @@ export default function Navbar() {
         return () => subscription.unsubscribe();
     }, []);
 
-    // Menu aperto: si chiude con Esc o se la finestra torna larga (dove c'è la navbar completa)
+    // Stabile (useCallback): SiteMenu la usa nel suo effetto, che altrimenti ripartirebbe a ogni render
+    const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+    // Menu aperto e finestra che si allarga oltre la soglia: c'è di nuovo la barra con i link, il menu si chiude
     useEffect(() => {
         if (!menuOpen) return;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setMenuOpen(false);
+        const wide = window.matchMedia(WIDE_QUERY);
+        const onChange = () => {
+            if (wide.matches) closeMenu();
         };
-        const wide = window.matchMedia('(min-width: 981px)');
-        const onWide = () => {
-            if (wide.matches) setMenuOpen(false);
-        };
-        window.addEventListener('keydown', onKey);
-        wide.addEventListener('change', onWide);
-        return () => {
-            window.removeEventListener('keydown', onKey);
-            wide.removeEventListener('change', onWide);
-        };
-    }, [menuOpen]);
-
-    const closeMenu = () => setMenuOpen(false);
+        wide.addEventListener('change', onChange);
+        return () => wide.removeEventListener('change', onChange);
+    }, [menuOpen, closeMenu]);
 
     const handleLogout = async () => {
         closeMenu();
@@ -111,153 +140,86 @@ export default function Navbar() {
         navigate('/');
     };
 
-    // La barra è sempre trasparente (diventa scura solo col menu a tendina aperto, nella home).
-    // Sopra le zone chiare logo, link e icona diventano scuri per restare leggibili.
-    const transparent = !menuOpen;
-    const darkText = transparent && onLight;
-    const linkColor = darkText ? 'rgba(26,26,26,0.8)' : 'rgba(255,255,255,0.75)';
-
     return (
         <>
+            {/* Il sentinel sta fuori dall'header: l'header è fisso, il sentinel deve scorrere con la pagina */}
+            {isHome && <div ref={sentinelRef} className="site-header__sentinel" aria-hidden="true" />}
+
             <motion.header
                 ref={headerRef}
-                className={`site-header${darkText ? ' on-light' : ''}${isHome ? '' : ' is-minimal'}`}
-                initial={{ y: -60, opacity: 0 }}
+                className={cx(
+                    'site-header',
+                    isHome ? 'is-home' : 'is-minimal',
+                    solid && 'is-solid',
+                    // classe di contesto di tokens.css: testo bianco, oro chiaro
+                    onDark && 'on-dark',
+                )}
+                initial={reduceMotion ? { opacity: 0 } : { y: -60, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, ease: 'easeOut' }}
-                style={{
-                    backgroundColor: transparent ? 'rgba(47,51,45,0)' : 'var(--bg-dark-glass)',
-                    backdropFilter: transparent ? 'blur(0px)' : 'blur(12px)',
-                }}
             >
                 <Link to="/" className="brand-logo site-logo" onClick={closeMenu} aria-label="Michele De Marco – torna alla home">
-                    <img className="logo-light" src={mainLogo} alt="Michele De Marco" />
-                    <img className="logo-dark" src={mainLogoNero} alt="" aria-hidden="true" />
+                    {/* Logo bianco e logo nero sovrapposti: il CSS mostra quello giusto per il fondo */}
+                    <img className="logo-light" src={mainLogo} alt="" />
+                    <img className="logo-dark" src={mainLogoNero} alt="" />
                 </Link>
 
-                {/* Navbar completa: solo nella home e su schermi larghi */}
+                {/* Da qui in giù solo in Home: nelle altre pagine l'header è il solo logo (ADR-002) */}
                 {isHome && (
-                <nav className="site-nav" aria-label="Menu principale">
-                    {navLinks.map((link) => {
-                        const active = location.pathname === link.path;
-                        return (
-                            <Link key={link.name} to={link.path} style={{
-                                fontSize: '0.75rem',
-                                letterSpacing: '2px',
-                                textTransform: 'uppercase',
-                                color: active ? gold : linkColor,
-                                borderBottom: active ? `1px solid ${gold}` : '1px solid transparent',
-                                paddingBottom: '3px',
-                                transition: 'color 0.35s, border-color 0.35s',
-                                fontWeight: 400
-                            }}>
-                                {link.name}
-                            </Link>
-                        );
-                    })}
+                    <nav className="site-nav" aria-label="Menu principale">
+                        <ul className="site-nav__list">
+                            {textLinks.map(link => (
+                                <li key={link.path}>
+                                    <NavLink to={link.path} end={link.path === '/'} className="site-nav__link">
+                                        {link.label}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ul>
 
-                    <Link to="/party" style={{
-                        fontSize: '0.72rem',
-                        letterSpacing: '2px',
-                        textTransform: 'uppercase',
-                        color: gold,
-                        border: `1px solid ${gold}`,
-                        padding: '0.5rem 1rem',
-                        marginLeft: '0.5rem',
-                        transition: 'background 0.3s, color 0.3s'
-                    }}>
-                        Party Corner
-                    </Link>
+                        <SocialIcons links={socials} className="site-nav__social" />
 
-                    {/* Se l'utente è loggato come Admin, mostro Dashboard e Logout. Altrimenti NON MOSTRO NULLA */}
-                    {session && (
-                        <div style={{ paddingLeft: '1rem', borderLeft: `1px solid ${darkText ? 'rgba(26,26,26,0.2)' : 'rgba(255,255,255,0.2)'}`, display: 'flex', gap: '1rem' }}>
-                            {isAdmin && (
-                                <Link to="/admin" style={{ fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase', color: gold }}>
-                                    Dashboard
-                                </Link>
-                            )}
-                            <button onClick={handleLogout} style={{
-                                fontSize: '0.72rem', letterSpacing: '2px', textTransform: 'uppercase',
-                                color: darkText ? 'rgba(26,26,26,0.55)' : 'rgba(255,255,255,0.5)', background: 'transparent', border: 'none', cursor: 'pointer'
-                            }}>
-                                Logout
-                            </button>
-                        </div>
-                    )}
-                </nav>
+                        {/* Con una sessione aperta: Logout, e Dashboard se è un admin */}
+                        {session && (
+                            <div className="site-nav__account">
+                                {isAdmin && <Link to="/admin" className="site-nav__admin">Dashboard</Link>}
+                                <button type="button" className="site-nav__logout" onClick={handleLogout}>Logout</button>
+                            </div>
+                        )}
+
+                        <OutlineButton to={CONTACT_PATH} tone={onDark ? 'light' : 'dark'} className="site-nav__contact">
+                            Contatti
+                        </OutlineButton>
+                    </nav>
                 )}
 
-                {/* Telefono/tablet (solo nella home): icona che apre il menu a tendina */}
                 {isHome && (
                     <button
+                        ref={toggleRef}
                         type="button"
-                        className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-                        aria-label={menuOpen ? 'Chiudi il menu' : 'Apri il menu'}
+                        className="menu-toggle"
+                        aria-label="Apri il menu"
+                        aria-haspopup="dialog"
                         aria-expanded={menuOpen}
-                        aria-controls="mobile-menu"
-                        onClick={() => setMenuOpen(open => !open)}
+                        aria-controls="site-menu"
+                        onClick={() => setMenuOpen(true)}
                     >
                         <span />
                         <span />
                     </button>
                 )}
-
-                <AnimatePresence>
-                    {isHome && menuOpen && (
-                        <motion.nav
-                            id="mobile-menu"
-                            className="mobile-menu"
-                            aria-label="Menu"
-                            variants={menuPanel}
-                            initial="closed"
-                            animate="open"
-                            exit="closed"
-                        >
-                            {navLinks.map((link) => (
-                                <motion.div key={link.name} variants={menuItem}>
-                                    <Link
-                                        to={link.path}
-                                        className={`mobile-menu__link${location.pathname === link.path ? ' is-active' : ''}`}
-                                        onClick={closeMenu}
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </motion.div>
-                            ))}
-
-                            <motion.div variants={menuItem}>
-                                <Link to="/party" className="mobile-menu__party" onClick={closeMenu}>
-                                    Party Corner
-                                </Link>
-                            </motion.div>
-
-                            {session && (
-                                <motion.div variants={menuItem} className="mobile-menu__account">
-                                    {isAdmin && (
-                                        <Link to="/admin" onClick={closeMenu}>Dashboard</Link>
-                                    )}
-                                    <button type="button" onClick={handleLogout}>Logout</button>
-                                </motion.div>
-                            )}
-                        </motion.nav>
-                    )}
-                </AnimatePresence>
             </motion.header>
 
-            <AnimatePresence>
-                {isHome && menuOpen && (
-                    <motion.div
-                        className="mobile-menu-backdrop"
-                        aria-hidden="true"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        onClick={closeMenu}
-                    />
-                )}
-            </AnimatePresence>
+            {/* Aperto solo in Home: fuori dalla Home l'header non ha menu (ADR-002) */}
+            <SiteMenu
+                open={isHome && menuOpen}
+                onClose={closeMenu}
+                returnFocusRef={toggleRef}
+                socials={socials}
+                signedIn={session !== null}
+                isAdmin={isAdmin}
+                onLogout={handleLogout}
+            />
         </>
     );
 }

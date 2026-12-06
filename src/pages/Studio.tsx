@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { services, type ServiceId } from '../content/services';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 // Le icone sono solo grafica: restano qui, i testi dei servizi stanno in src/content/services.ts
 const serviceIcons: Partial<Record<ServiceId, string>> = {
@@ -38,6 +40,7 @@ export default function Studio() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
         >
+            <Seo {...pageMeta.studio} />
             {/* HERO */}
             <section data-nav-theme="dark" style={{
                 height: '50vh',

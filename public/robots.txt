@@ -1,0 +1,9 @@
+# Istruzioni per i motori di ricerca (TASK-011).
+# Area riservata e accesso non vanno nei risultati; tutto il resto sì.
+User-agent: *
+Disallow: /login
+Disallow: /admin
+
+# DA AGGIORNARE quando si sceglie l'hosting: il dominio vero al posto di dominio-da-definire.example
+# (anche in sitemap.xml). Lo stesso segnaposto, apposta, in entrambi i file.
+Sitemap: https://dominio-da-definire.example/sitemap.xml

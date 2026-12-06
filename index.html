@@ -1,10 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sito-studio-react</title>
+    <meta name="theme-color" content="#F4F5F0" />
+
+    <!-- Icone: la fotocamera del logo (scripts/genera-icone.py) -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!--
+      Titolo e anteprima di base, uguali a quelli della Home (src/content/seo.ts, defaultMeta).
+      Li leggono i servizi che non eseguono JavaScript, come le anteprime di WhatsApp e Facebook.
+      Quando l'app parte, src/main.tsx toglie i tag con data-static-seo e ogni pagina mette i suoi
+      con il componente Seo: così nella <head> non restano mai due titoli o due descrizioni.
+      Se cambi questi testi, cambia anche defaultMeta (lo controlla src/content/seo.test.ts).
+    -->
+    <title data-static-seo>Michele De Marco · Fotografo di matrimoni ed eventi in Campania</title>
+    <meta data-static-seo name="description" content="Michele De Marco, fotografo di matrimoni, feste ed eventi in Campania. Emozioni da rivivere per sempre." />
+    <meta data-static-seo property="og:type" content="website" />
+    <meta data-static-seo property="og:locale" content="it_IT" />
+    <meta data-static-seo property="og:site_name" content="Michele De Marco" />
+    <meta data-static-seo property="og:title" content="Michele De Marco · Fotografo di matrimoni ed eventi in Campania" />
+    <meta data-static-seo property="og:description" content="Michele De Marco, fotografo di matrimoni, feste ed eventi in Campania. Emozioni da rivivere per sempre." />
+    <meta data-static-seo property="og:image" content="/og-image.jpg" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

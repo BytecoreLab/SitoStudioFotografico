@@ -52,3 +52,6 @@ tasks/*.diario.md
 # Claude Code: si condivide la configurazione dell'anteprima, non le impostazioni personali
 .claude/*
 !.claude/launch.json
+
+# Cache di Vitest
+.vitest/

@@ -1,6 +1,6 @@
 # Esito — TASK-009 · Estendi i dati dei progetti su Supabase con una migrazione
 
-> Agente: Claude Database Engineer (Claude Code) · 4 dicembre 2026 · Stato proposto: **da rivedere** (la chiude l'operatore)
+> Agente: Claude Database Engineer (Claude Code) · 4 dicembre 2026 · **Chiusa dall'operatore il 6 dicembre 2026** (vedi «Chiusura» in fondo)
 > Lezione di ripasso: [lessons/TASK-009.lezione.md](../lessons/TASK-009.lezione.md)
 
 ## In breve
@@ -103,3 +103,7 @@ Il punto 1 qui sotto è fatto.
 4. ~~**Approvare ADR-003**~~ approvato dall'operatore il 6 dicembre 2026.
 5. Debito: manca la migrazione di base che ricrea `projects`, `profiles`, bucket e policy da zero.
 6. `AdminDashboard.tsx` legge ancora `projects` direttamente: passa al servizio in TASK-010 (concordato).
+
+## Chiusura
+
+L'operatore ha fatto la review e ha chiuso la task il 6 dicembre 2026, anche in AI Company OS. Commit della fase 2 su `feature/aggiornamento-pagine`, pubblicato su GitHub e GitLab; suite completa verde (329 test), lint, tsc e build puliti. Commit `a781097` del 6 dicembre 2026; migrazione applicata e verificata lo stesso giorno, ADR-003 approvato. I punti 2 e 5 di «Cosa resta» restano come debito.

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { supabase } from '../services/supabaseClient';
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -18,6 +20,7 @@ export default function Login() {
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80vh' }}>
+            <Seo {...pageMeta.login} noindex />
             <div style={{ width: '100%', maxWidth: '400px', padding: '2.5rem', backgroundColor: 'var(--bg-secondary)', borderRadius: '12px' }}>
                 <h2 style={{ textAlign: 'center', marginBottom: '2rem', fontSize: '2rem', fontWeight: 300 }}>Accedi</h2>
 

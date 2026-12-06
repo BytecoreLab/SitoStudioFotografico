@@ -1,6 +1,7 @@
 # ADR-001 — Direzione visiva: ispirata a robertopanciatici.com, costruita sulla base attuale
 
-- **Stato**: APPROVATO dall'operatore il 29 novembre 2026 (coppia B e tutte le regole consigliate)
+- **Stato**: APPROVATO dall'operatore il 29 novembre 2026 (coppia B e tutte le regole consigliate);
+  **rivisto il 4 dicembre 2026** per l'header (vedi *Revisione* in fondo)
 - **Data**: 29 novembre 2026
 - **Task**: [TASK-003](../../tasks/TASK-003.md) · **Fase**: [PHASE 1](../phases/PHASE_1.md)
 - **Prove**: pagina `/__specimen` (solo con `npm run dev`), [design-system.md](../design-system.md),
@@ -103,8 +104,9 @@ accanto ai font, se li mette fuori da `node_modules`.
   riempiono. Il pulsante d'oro resta solo su foto o fondo scuro.
 - **Titoli**: serif sottile, interlinea 1,05–1,2, nessuna spaziatura negativa; maiuscolo solo per una o due
   parole. Testi in sans 400 con interlinea 1,75; eyebrow in sans maiuscolo piccolo con spaziatura ampia.
-- **Header**: aderire al riferimento (barra chiara fissa dopo l'hero, link in tutte le pagine) cambia la scelta
-  di oggi «navbar completa solo in Home»: con questo ADR l'operatore approva anche questo cambio (TASK-007).
+- **Header**: la navbar completa resta **solo in Home**, dove segue il riferimento (trasparente sull'hero, poi
+  barra chiara fissa con link e «Contatti»). Nelle altre pagine c'è solo il logo, per scelta: si naviga dal
+  footer. Qui non seguiamo il riferimento (decisione rivista il 4 dicembre 2026, vedi *Revisione*).
 
 ## Conseguenze
 
@@ -130,7 +132,22 @@ Data dall'operatore in chat il 29 novembre 2026, dopo la proposta di `/__specime
 - Hero in maiuscolo: **no**; maiuscolo solo per titoli di una o due parole
 - Oro: **parco**, con `--gold-text #7D6218` per il testo sul chiaro
 - Pulsanti a contorno: **neutri e maiuscoli**; oro solo su foto o fondo scuro
-- Header completo in tutte le pagine: **sì**, come il riferimento (TASK-007)
+- Header completo in tutte le pagine: ~~sì, come il riferimento (TASK-007)~~ → **no**, rivista il 4 dicembre 2026:
+  navbar completa solo in Home (vedi *Revisione*)
 - Approvato da: l'operatore · data: 29 novembre 2026
 
 Riga dello specimen: `B · Moderna ad alto contrasto · Playfair + Jost · titoli 300 · accento peso · hero normale · oro parco · pulsanti neutro`
+
+
+## Revisione — 4 dicembre 2026
+
+Header, scelta data dall'operatore in chat il 4 dicembre 2026: la navbar che manca fuori dalla Home **è voluta e resta**.
+Sostituisce la riga «Header completo in tutte le pagine: sì» della scelta del 29 novembre.
+
+- **In Home** l'header segue il riferimento: trasparente sull'hero, poi barra chiara fissa con link e pulsante
+  «Contatti» a contorno; da telefono il menu a tutta pagina ([TASK-007](../../tasks/TASK-007.md)).
+- **In tutte le altre pagine pubbliche** l'header mostra **solo il logo**, senza link, menu né icona del menu.
+  Non è un difetto: nessuna task, review o verifica deve «correggerlo».
+- Fuori dalla Home si naviga dal **footer**, che ha i link a tutte le pagine pubbliche
+  ([TASK-008](../../tasks/TASK-008.md)), e dal logo, che porta alla Home. Conseguenza: se una pagina manca nei
+  link del footer, dalle pagine interne non si raggiunge.

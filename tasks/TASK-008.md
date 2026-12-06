@@ -1,6 +1,6 @@
 # TASK-008 — Rifai il footer con link, social e griglia di foto
 
-> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: OPEN · Priorità: MEDIUM
+> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: DONE · Priorità: MEDIUM
 > Agente principale: Claude Frontend Engineer (Frontend Engineer)
 
 ## Obiettivo
@@ -69,7 +69,21 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-008.esito.md`](TASK-008.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Footer riscritto in due colonne (link a tutte le pagine di `navLinks`, Scrivimi, social solo se presenti; griglia
+di sei foto locali con lazy loading) e barra scura con copyright, P.IVA solo se presente, Cookie e Privacy.
+Stili in `src/styles/footer.css` con i token, nessuno stile in linea; link «Admin Area» tolto. 9 test nuovi verdi,
+suite verde, controllato a 375 px.
+Dopo la revisione dell'operatore il footer è alto meno della metà di prima (323 px invece di 817 su desktop,
+468 invece di 1012 su telefono). **Chiusa dall'operatore il 6 dicembre 2026**, anche in AI Company OS. Esito completo in [TASK-008.esito.md](TASK-008.esito.md).
 
 ## Note
+
+- **Decisione da confermare**: accesso admin senza link visibile, si entra da `/login` scritto a mano (l'operatore non
+  poteva seguire; un link si aggiunge in `legalLinks` di `Footer.tsx`).
+- **Debito**: cinque foto del footer vengono dai reportage che richiedono il consenso degli sposi (`docs/ASSETS.md`):
+  da ottenere o sostituire prima di andare online.
+- `/privacy`, `/cookie-policy` (TASK-024) e `/faq` (TASK-020) non hanno ancora una route: i link portano a una pagina
+  vuota finché non arrivano.
+- Su telefono, fuori dalla Home, il logo fisso dell'header scorreva sopra il footer: segnalato a TASK-007, che l'ha
+  risolto (header `position: absolute` fuori dalla Home); ricontrollato a 375 px.
 

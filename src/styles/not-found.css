@@ -1,0 +1,51 @@
+/* Pagina 404 (TASK-011): fondo chiaro, tutto al centro, come l'apertura del Portfolio.
+   Titolo, eyebrow e pulsanti hanno il loro CSS in src/components/ui/: qui solo spazi e linea. */
+
+.not-found {
+    background: var(--bg-primary);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* in alto lo spazio per il logo fisso dell'header */
+    padding: calc(var(--header-h) + clamp(3rem, 8vw, 6rem)) var(--gutter) var(--space-section);
+}
+
+.not-found__eyebrow {
+    margin-bottom: 1.25rem;
+}
+
+/* La lineetta oro fra titolo e testo: si allunga da sinistra (preset lineGrow) */
+.not-found__line {
+    display: block;
+    width: 4rem;
+    height: 1px;
+    margin: clamp(1.75rem, 4vw, 2.5rem) auto;
+    background: var(--gold);
+    transform-origin: left center;
+}
+
+.not-found__message {
+    max-width: 34rem;
+    color: var(--text-secondary);
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+}
+
+.not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: clamp(2.25rem, 5vw, 3rem);
+}
+
+/* Su telefono i due pulsanti uno sotto l'altro, larghi uguali */
+@media (max-width: 30rem) {
+    .not-found__actions {
+        flex-direction: column;
+        align-self: stretch;
+    }
+}

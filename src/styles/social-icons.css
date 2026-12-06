@@ -1,0 +1,26 @@
+/* Icone social (SocialIcons.tsx): prendono il colore del testo intorno */
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* 44 × 44 px: abbastanza grande per un dito, anche se l'icona è di 20 px */
+.social-icons__link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+}
+
+.social-icons__link svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-icons__link:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 2px;
+}

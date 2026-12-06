@@ -14,6 +14,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import SingleProject from './pages/SingleProject';
 import Footer from './components/Footer';
 import CategoryView from './pages/CategoryView';
+import NotFound from './pages/NotFound';
 
 // Specimen tipografico (TASK-003): esiste solo con `npm run dev`.
 // Nella build di produzione import.meta.env.DEV vale false: Specimen è null, la route non c'è
@@ -43,6 +44,8 @@ function App() {
                     {Specimen && (
                         <Route path="/__specimen" element={<Suspense fallback={null}><Specimen /></Suspense>} />
                     )}
+                    {/* Ogni altro indirizzo: la pagina 404 (TASK-011) */}
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </main>
             <Footer/>

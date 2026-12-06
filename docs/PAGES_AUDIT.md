@@ -57,10 +57,11 @@ L'avviso della build e ciò che la build rivela:
 
 ### Navbar (`src/components/Navbar.tsx`, `src/styles/navbar.css`)
 
-- **La navigazione completa c'è solo in Home.** Nelle altre pagine resta il logo, senza menu né icona: da
-  Portfolio, Chi Sono, Contatti… non si raggiungono **Lo Studio** e **Party Corner** (il footer ha solo
-  Portfolio, Chi Sono, Contatti). Scelta dell'operatore; il riferimento ha una barra fissa ovunque, quindi
-  serve l'ADR (TASK-003) prima di TASK-007.
+- **La navigazione completa c'è solo in Home, ed è voluto.** Nelle altre pagine resta il logo, senza menu né
+  icona: è una scelta dell'operatore, confermata il 4 dicembre 2026 ([ADR-001](adr/ADR-001-direzione-visiva.md),
+  *Revisione*), non un difetto. Il problema è il footer: oggi ha solo Portfolio, Chi Sono e Contatti, quindi da
+  quelle pagine non si raggiungono **Lo Studio** e **Party Corner**. Lo risolve TASK-008 con i link a tutte le
+  pagine pubbliche.
 - Trasparente sempre; logo e link cambiano colore leggendo `data-nav-theme="dark"` sotto la barra: funziona.
 - Stili in linea per i link (6 blocchi `style`) e oro `#C9A84C` scritto nel codice; il pulsante «Party
   Corner» in oro su cielo chiaro, in Home, si legge a fatica.

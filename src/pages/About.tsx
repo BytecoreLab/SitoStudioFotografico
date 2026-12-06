@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import imgMichele from '../assets/wetransfer_main-logo-6-copia-png_2026-05-08_1049/About/DSC05416.JPG';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 const stats = [
     { numero: '50+', label: 'Matrimoni fotografati' },
@@ -19,6 +21,7 @@ export default function About() {
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+            <Seo {...pageMeta.about} />
 
             {/* HERO */}
             <section data-nav-theme="dark" style={{

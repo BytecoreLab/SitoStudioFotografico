@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { getByCategory, type Project } from '../services/projects';
 import { categoryBySlug } from '../content/categories';
+import Seo from '../components/Seo';
+import NotFound from './NotFound';
 
 export default function CategoryView() {
     const { slug } = useParams();
@@ -12,8 +14,9 @@ export default function CategoryView() {
     const [result, setResult] = useState<{ category: string; projects: Project[] } | null>(null);
 
     // Le categorie stanno in src/content/categories.ts, le stesse della barra «Vai a» del Portfolio.
-    // Slug sconosciuto: per ora si mostra lo slug come prima; la pagina 404 arriva con TASK-011 e TASK-017.
-    const categoryName = categoryBySlug(slug)?.name ?? slug;
+    // Slug sconosciuto: category è undefined e la pagina mostra la 404 (TASK-011), più sotto.
+    const category = categoryBySlug(slug);
+    const categoryName = category?.name;
 
     useEffect(() => {
         if (!categoryName) return;
@@ -32,11 +35,26 @@ export default function CategoryView() {
         };
     }, [categoryName]);
 
-    const loading = result === null || result.category !== categoryName;
+    // Dopo gli hook (che vanno chiamati sempre, nello stesso ordine): una categoria che non esiste è una 404
+    if (!category) {
+        return (
+            <NotFound
+                title="Categoria non trovata"
+                message="Questa raccolta non esiste. Nel Portfolio trovi tutte le categorie dei racconti."
+            />
+        );
+    }
+
+    const loading = result === null || result.category !== category.name;
     const projects = loading ? [] : result.projects;
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '8rem 2rem', minHeight: '80vh', backgroundColor: 'var(--bg-primary)' }}>
+            <Seo
+                title={category.name}
+                description={category.description ?? `${category.name}: i racconti di questa categoria nel Portfolio di Michele De Marco.`}
+                image={category.cover}
+            />
             <div style={{ textAlign: 'center', marginBottom: '6rem' }}>
                 <p style={{ color: '#C9A84C', textTransform: 'uppercase', letterSpacing: '4px', fontSize: '0.85rem', marginBottom: '1rem' }}>Collezione</p>
                 <h1 style={{ fontFamily: 'Georgia, serif', fontSize: '3.5rem', fontWeight: 300, color: '#0a0a0a' }}>{categoryName}</h1>

@@ -1,6 +1,6 @@
 # TASK-009 — Estendi i dati dei progetti su Supabase con una migrazione
 
-> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: OPEN · Priorità: HIGH
+> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: DONE · Priorità: HIGH
 > Agente principale: Claude Database Engineer (Database Engineer)
 
 ## Obiettivo
@@ -79,7 +79,7 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 Migrazione additiva `supabase/migrations/20261204120000_projects_extended_fields.sql` scritta (con query di
 verifica), `supabase/SCHEMA.md` e ADR-003 scritti, `src/services/projects.ts` adottato da Portfolio, storia e
 categoria; 10 test nuovi, suite completa verde (255). Migrazione applicata dall'operatore il 6 dicembre 2026 e
-verificata (colonne presenti, righe intatte con i default). ADR-003 approvato dall'operatore il 6 dicembre 2026; commit e push lo stesso giorno. Dettagli in [TASK-009.esito.md](TASK-009.esito.md).
+verificata (colonne presenti, righe intatte con i default). ADR-003 approvato dall'operatore il 6 dicembre 2026; commit e push lo stesso giorno. **Chiusa dall'operatore il 6 dicembre 2026**, anche in AI Company OS. Dettagli in [TASK-009.esito.md](TASK-009.esito.md).
 
 ## Note
 

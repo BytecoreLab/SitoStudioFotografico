@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Le pagine pubbliche del sito (TASK-011), da dare ai motori di ricerca.
+  Le stesse di src/content/navigation.ts più le pagine delle categorie (src/content/categories.ts):
+  se ne aggiungi una lì, aggiungila anche qui (lo controlla src/content/seo.test.ts).
+  Non ci sono: /login e /admin (riservate) e i singoli progetti /progetti/:id, che arrivano da Supabase.
+  DA AGGIORNARE quando si sceglie l'hosting: il dominio vero al posto di dominio-da-definire.example.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dominio-da-definire.example/</loc></url>
+  <url><loc>https://dominio-da-definire.example/progetti</loc></url>
+  <url><loc>https://dominio-da-definire.example/studio</loc></url>
+  <url><loc>https://dominio-da-definire.example/about</loc></url>
+  <url><loc>https://dominio-da-definire.example/faq</loc></url>
+  <url><loc>https://dominio-da-definire.example/party</loc></url>
+  <url><loc>https://dominio-da-definire.example/contatti</loc></url>
+  <url><loc>https://dominio-da-definire.example/categoria/matrimoni</loc></url>
+  <url><loc>https://dominio-da-definire.example/categoria/feste-ed-eventi</loc></url>
+</urlset>

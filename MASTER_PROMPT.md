@@ -21,7 +21,7 @@ cosa si prende e come lo si traduce.
 - **Dal riferimento** si prendono struttura e ritmo: hero con titolo serif enorme, dichiarazioni in
   serif sottile su più righe, alternanza di fondo chiaro, fasce salvia piene, foto a tutto schermo e
   fasce scure, citazioni con virgolette grandi, collage editoriali asimmetrici, collezioni su salvia,
-  inviti su foto, header che diventa una barra chiara fissa con menu e pulsante Contatti, footer con
+  inviti su foto, header della Home che diventa una barra chiara fissa con menu e pulsante Contatti, footer con
   griglia di foto, pagina storia con crediti dell'evento e sequenza editoriale, pagina FAQ, modulo
   Contatti essenziale.
 - **Dalla base attuale** restano: palette (i salvia `#B8BDB0` e `#A7AE9E` coincidono già con quelli del
@@ -73,7 +73,8 @@ GitHub e GitLab (vedi la nota in `tasks/TASK-001.md`).
 - Sistema condiviso: token, serif display libero e sans leggero in self-hosting, preset di animazione,
   componenti `DisplayHeading` (anche con parole accentate), `Eyebrow`, `OutlineButton`, `PageHero`,
   `FullBleedImage`, `QuoteBlock`, `SageBand`, `EditorialSplit`, `CtaBand`, `PlaceholderNotice`.
-- Cornice: header trasparente che diventa barra fissa con menu e pulsante Contatti, menu a tutta pagina,
+- Cornice: in Home header trasparente che diventa barra fissa con menu e pulsante Contatti, menu a tutta pagina
+  (nelle altre pagine l'header ha solo il logo, per scelta),
   footer con link, pulsante, social e griglia di foto, metadati per pagina, 404.
 - Dati dei progetti: luogo, data, introduzione, crediti, «in evidenza» e ordine, modificabili dalla
   dashboard admin.
@@ -95,8 +96,9 @@ GitHub e GitLab (vedi la nota in `tasks/TASK-001.md`).
   `Trailer/v&a trailer.mp4` (oltre 1 GB) non entra nel bundle né nel repository.
 - Nessuna chiave privata nel frontend: solo `VITE_SUPABASE_URL` e la chiave anon, con RLS attiva.
 - Le modifiche allo schema di Supabase sono migrazioni SQL versionate e additive.
-- La navbar completa solo in Home era una scelta dell'operatore: passare alla barra fissa del
-  riferimento richiede un ADR approvato.
+- La navbar completa c'è **solo in Home**, per scelta dell'operatore confermata il 4 dicembre 2026: nelle altre
+  pagine l'header mostra solo il logo e si naviga dal footer. È voluto, non è un difetto da correggere
+  (ADR-001, *Revisione*).
 
 ## Da confermare con il cliente
 

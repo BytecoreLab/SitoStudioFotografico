@@ -1,6 +1,6 @@
 # TASK-011 — Imposta metadati per pagina e la pagina 404
 
-> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: OPEN · Priorità: MEDIUM
+> Progetto: SitoStudioFotografico · Fase 2 — Cornice del sito e dati dei progetti · Stato: DONE · Priorità: MEDIUM
 > Agente principale: Claude Frontend Engineer (Frontend Engineer)
 
 ## Obiettivo
@@ -72,7 +72,18 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-011.esito.md`](TASK-011.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+index.html in italiano con titolo, descrizione e icone dal logo (fotocamera); componente `Seo` (tag nativi di React 19)
+in tutte le pagine, testi in `src/content/seo.ts`; `og-image.jpg`, `robots.txt` e `sitemap.xml` (con `/faq`);
+`NotFound` per `path="*"`, progetto e categoria inesistenti. 329 test verdi, tsc ed eslint puliti.
+Da fare in review: controllo visivo della 404 (browser non disponibile). Dominio segnaposto nella sitemap.
+**Chiusa dall'operatore il 6 dicembre 2026**, anche in AI Company OS. Esito completo: [TASK-011.esito.md](TASK-011.esito.md) · lezione: [lessons/TASK-011.lezione.md](../lessons/TASK-011.lezione.md)
 
 ## Note
 
+- **Decisione** (agente): i metadati di `index.html` hanno `data-static-seo` e `main.tsx` li toglie all'avvio, perché
+  React 19 aggiunge un secondo `<title>` invece di sostituire quello esistente, e il browser mostra il primo.
+- **Decisione** (agente): `Seo` ha anche `noindex?`, oltre al contratto `{ title, description, image? }`.
+- **Decisione** (agente): sitemap e robots con dominio segnaposto `dominio-da-definire.example`: l'hosting non è scelto.
+- **Debito**: anteprime social per pagina solo con prerendering/SSR (escluso, da valutare in un ADR).
+- **Debito**: la 404 risponde HTTP 200 (SPA): da sistemare nella configurazione dell'hosting.
+- **Notato, non fatto**: `public/icons.svg` è del template Vite e non è usato.

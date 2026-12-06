@@ -17,6 +17,8 @@ import galleria3 from '../assets/web/galleria-3-mamma-sulla-porta.jpg';
 import galleria4 from '../assets/web/galleria-4-abito-porta-rossa.jpg';
 import galleria5 from '../assets/web/galleria-5-papa-e-sposa.jpg';
 import fotoInvito from '../assets/hero/02-sposa-terrazza.jpg';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 // Si alternano bianco e nero e colore; quella orizzontale sta al centro,
 // ritagliata in verticale sulla mamma (su telefono va in fondo, intera).
@@ -58,6 +60,7 @@ export default function Projects() {
 
     return (
         <motion.div className="portfolio-page" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <Seo {...pageMeta.projects} />
 
             {/* Striscia di foto a tutta larghezza con la fascia salvia sotto */}
             <PhotoStrip photos={galleryPhotos} claims={galleryClaims} />

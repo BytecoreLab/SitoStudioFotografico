@@ -1,14 +1,20 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../services/supabaseClient';
+import { createProject, deleteProject, getProjects, updateProject, type Project } from '../services/projects';
+import ProjectDetailsFields from '../components/admin/ProjectDetailsFields';
+import { detailsFormFrom, emptyDetailsForm, readDetailsForm, type ProjectDetailsForm } from '../components/admin/projectForm';
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
-interface ProjectData {
-    id: string;
-    title: string;
-    category: string;
-    cover_url: string;
-    gallery_urls: string[];
-    created_at?: string;
+/** Il messaggio di un errore qualunque, per la riga di stato. */
+function errorMessage(err: unknown): string {
+    return err instanceof Error ? err.message : String(err);
+}
+
+/** 'AAAA-MM-GG' → '12/06/2026'. In UTC, così il giorno non scivola di uno col fuso orario. */
+function formatEventDate(isoDay: string): string {
+    return new Date(isoDay).toLocaleDateString('it-IT', { timeZone: 'UTC' });
 }
 
 
@@ -20,14 +26,16 @@ export default function AdminDashboard() {
     const [utenti, setUtenti] = useState<{ id: string; role: string; email?: string }[]>([]);
 
     // ---------- STATI PER TAB 'MANAGE' ----------
-    const [allProjects, setAllProjects] = useState<ProjectData[]>([]);
-    const [editingProject, setEditingProject] = useState<ProjectData | null>(null);
+    const [allProjects, setAllProjects] = useState<Project[]>([]);
+    const [editingProject, setEditingProject] = useState<Project | null>(null);
 
     // ---------- STATI PER TAB 'UPLOAD' E EDIT ----------
     const [title, setTitle] = useState('');
     const [category, setCategory] = useState('Matrimoni');
     const [coverFile, setCoverFile] = useState<File | null>(null);
     const [galleryFiles, setGalleryFiles] = useState<FileList | null>(null);
+    // Luogo, data, introduzione, crediti, in evidenza e ordine (TASK-010)
+    const [details, setDetails] = useState<ProjectDetailsForm>(emptyDetailsForm);
 
 
     // ============================================
@@ -39,8 +47,16 @@ export default function AdminDashboard() {
     };
 
     const fetchProjects = async () => {
-        const { data } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
-        if (data) setAllProjects(data);
+        try {
+            setAllProjects(await getProjects());
+        } catch (err: unknown) {
+            setStatus("Errore nel caricare i progetti: " + errorMessage(err));
+        }
+    };
+
+    // Il modulo di caricamento torna vuoto: niente dati di un progetto aperto prima finiscono in uno nuovo
+    const resetUploadForm = () => {
+        setTitle(''); setCategory('Matrimoni'); setDetails(emptyDetailsForm());
     };
 
     useEffect(() => {
@@ -55,6 +71,9 @@ export default function AdminDashboard() {
     const handleUpload = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!coverFile) return setStatus("Errore: La foto/video copertina è obbligatoria.");
+        // Prima si controllano i campi nuovi: se c'è un errore non si carica nessun file
+        const read = readDetailsForm(details);
+        if (!read.ok) return setStatus(read.error);
         setStatus("1/3 Caricamento copertina in corso...");
 
         try {
@@ -80,14 +99,10 @@ export default function AdminDashboard() {
             }
 
             setStatus("3/3 Salvataggio dati finali...");
-            const { error: dbErr } = await supabase.from('projects').insert([
-                { title, category, cover_url: coverUrl, gallery_urls: mediaUrls }
-            ]);
-
-            if (dbErr) throw dbErr;
+            await createProject({ title, category, cover_url: coverUrl, gallery_urls: mediaUrls, ...read.details });
 
             setStatus("Progetto Caricato con successo 🔥");
-            setTitle(''); setCoverFile(null); setGalleryFiles(null);
+            resetUploadForm(); setCoverFile(null); setGalleryFiles(null);
         } catch (err: unknown) {
             setStatus("Errore tragico: " + (err instanceof Error ? err.message : String(err)));
         }
@@ -100,12 +115,24 @@ export default function AdminDashboard() {
     const handleDeleteProject = async (id: string, projTitle: string) => {
         if (!window.confirm(`Sei sicuro di voler ELIMINARE PER SEMPRE il lavoro "${projTitle}"?`)) return;
 
-        const { error } = await supabase.from('projects').delete().eq('id', id);
-        if (!error) {
+        try {
+            await deleteProject(id);
             setStatus("Progetto disintegrato con successo!");
             fetchProjects(); // Aggiorna la vista
-        } else {
-            setStatus("Errore di eliminazione.");
+        } catch (err: unknown) {
+            setStatus("Errore di eliminazione: " + errorMessage(err));
+        }
+    };
+
+    // L'interruttore «in evidenza» dell'elenco: salva subito, senza aprire la modifica
+    const handleToggleFeatured = async (proj: Project) => {
+        const featured = !proj.featured;
+        try {
+            await updateProject(proj.id, { featured });
+            setAllProjects(list => list.map(p => (p.id === proj.id ? { ...p, featured } : p)));
+            setStatus(featured ? `«${proj.title}» ora è in evidenza.` : `«${proj.title}» non è più in evidenza.`);
+        } catch (err: unknown) {
+            setStatus("Errore: in evidenza non aggiornato. " + errorMessage(err));
         }
     };
 
@@ -113,22 +140,31 @@ export default function AdminDashboard() {
     // ============================================
     // 3. EDIT (MODIFICA) PROGETTO ESISTENTE
     // ============================================
-    const openEditMode = (proj: ProjectData) => {
+    const openEditMode = (proj: Project) => {
         setEditingProject(proj);
         setTitle(proj.title);
         setCategory(proj.category);
+        // Il modulo parte dai dati che il progetto ha già: salvando senza toccare nulla non si perde niente
+        setDetails(detailsFormFrom(proj));
         setStatus('');
     };
 
-    const handleUpdateBaseDetails = async () => {
+    // Salva titolo, categoria e campi nuovi insieme. Copertina, galleria e descrizione non si toccano.
+    const handleSaveDetails = async (e: React.FormEvent) => {
+        e.preventDefault();
         if (!editingProject) return;
-        setStatus("Salvataggio titolo/categoria...");
-        const { error } = await supabase.from('projects').update({ title, category }).eq('id', editingProject.id);
-        if (!error) {
-            setStatus("Dettagli base aggiornati!");
-            setEditingProject({ ...editingProject, title, category });
+        const read = readDetailsForm(details);
+        if (!read.ok) return setStatus(read.error);
+
+        setStatus("Salvataggio dei dettagli...");
+        try {
+            await updateProject(editingProject.id, { title, category, ...read.details });
+            setStatus("Dettagli aggiornati!");
+            setEditingProject({ ...editingProject, title, category, ...read.details });
             fetchProjects();
-        } else setStatus("Errore aggiornamento testuale.");
+        } catch (err: unknown) {
+            setStatus("Errore aggiornamento dei dettagli: " + errorMessage(err));
+        }
     };
 
     const handleRemovePhotoFromGallery = async (photoUrlToRemove: string) => {
@@ -137,11 +173,12 @@ export default function AdminDashboard() {
 
         // Filtriamo l'array togliendo il link cliccato
         const newGallery = editingProject.gallery_urls.filter((url: string) => url !== photoUrlToRemove);
-        const { error } = await supabase.from('projects').update({ gallery_urls: newGallery }).eq('id', editingProject.id);
-
-        if (!error) {
+        try {
+            await updateProject(editingProject.id, { gallery_urls: newGallery });
             setEditingProject({ ...editingProject, gallery_urls: newGallery });
             setStatus("Scatto rimosso correttamente!");
+        } catch (err: unknown) {
+            setStatus("Errore: scatto non rimosso. " + errorMessage(err));
         }
     };
 
@@ -162,7 +199,7 @@ export default function AdminDashboard() {
                 newMediaUrls.push(publicUrl);
             }
 
-            await supabase.from('projects').update({ gallery_urls: newMediaUrls }).eq('id', editingProject.id);
+            await updateProject(editingProject.id, { gallery_urls: newMediaUrls });
             setEditingProject({ ...editingProject, gallery_urls: newMediaUrls });
             setStatus("Foto nuove attaccate in coda con successo!");
         } catch(_err) {
@@ -176,11 +213,12 @@ export default function AdminDashboard() {
     // ============================================
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '3rem 2rem', maxWidth: '1000px', margin: '0 auto' ,paddingTop: '100px'}}>
+            <Seo {...pageMeta.admin} noindex />
             <h1 style={{ fontSize: '2.5rem', fontWeight: 300, marginBottom: '2rem' }}>Centro di Comando (CMS)</h1>
 
             {/* TABS SUPERIORI */}
             <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid #eee', paddingBottom: '1rem', marginBottom: '2rem' }}>
-                <button onClick={() => { setActiveTab('upload'); setEditingProject(null); setStatus('') }} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', fontWeight: activeTab === 'upload' ? 'bold' : 'normal', color: activeTab === 'upload' ? 'black' : 'gray' }}>Aggiungi Nuovo</button>
+                <button onClick={() => { setActiveTab('upload'); setEditingProject(null); resetUploadForm(); setStatus('') }} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', fontWeight: activeTab === 'upload' ? 'bold' : 'normal', color: activeTab === 'upload' ? 'black' : 'gray' }}>Aggiungi Nuovo</button>
                 <button onClick={() => { setActiveTab('manage'); setEditingProject(null); setStatus('') }} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', fontWeight: activeTab === 'manage' ? 'bold' : 'normal', color: activeTab === 'manage' ? 'black' : 'gray' }}>Gestisci Lavori (Scrivi/Elimina)</button>
                 <button onClick={() => setActiveTab('users')} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', fontWeight: activeTab === 'users' ? 'bold' : 'normal', color: activeTab === 'users' ? 'black' : 'gray' }}>Ospiti/Utenti</button>
             </div>
@@ -192,15 +230,17 @@ export default function AdminDashboard() {
             {/* ======================= TAB: CARICA NUOVO ======================= */}
             {activeTab === 'upload' && (
                 <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', background: 'var(--bg-secondary)', padding: '2rem', borderRadius: '12px' }}>
-                    <div><label style={{ fontWeight: 600 }}>Titolo</label><input type="text" required value={title} onChange={e => setTitle(e.target.value)} style={{ padding: '0.8rem', width: '100%', marginTop: '0.5rem', border: '1px solid #ccc' }} /></div>
+                    <div><label htmlFor="upload-title" style={{ fontWeight: 600 }}>Titolo</label><input id="upload-title" type="text" required value={title} onChange={e => setTitle(e.target.value)} style={{ padding: '0.8rem', width: '100%', marginTop: '0.5rem', border: '1px solid #ccc' }} /></div>
                     <div>
-                        <label style={{ fontWeight: 600 }}>Categoria</label>
-                        <select value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', width: '100%', marginTop: '0.5rem', border: '1px solid #ccc' }}>
+                        <label htmlFor="upload-category" style={{ fontWeight: 600 }}>Categoria</label>
+                        <select id="upload-category" value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', width: '100%', marginTop: '0.5rem', border: '1px solid #ccc' }}>
                             <option value="Matrimoni">Matrimoni</option>
                             <option value="Feste ed Eventi">Feste ed Eventi</option>
                             <option value="Servizi Corporate">Servizi Corporate</option>
                         </select>
                     </div>
+                    {/* LUOGO, DATA, INTRODUZIONE, CREDITI, IN EVIDENZA, ORDINE (TASK-010) */}
+                    <ProjectDetailsFields value={details} onChange={setDetails} />
                     {/* ACCETTA FOTO E VIDEO! */}
                     <div style={{ padding: '1rem', border: '2px dashed #aaa' }}><label>COPERTINA (Foto o Video Intro)</label><input type="file" accept="image/*,video/*" required onChange={e => setCoverFile(e.target.files?.[0] || null)} /></div>
                     <div style={{ padding: '1rem', border: '2px dashed #aaa' }}><label>GALLERIA (Multi-selezione Foto/Video)</label><input type="file" accept="image/*,video/*" multiple onChange={e => setGalleryFiles(e.target.files)} /></div>
@@ -213,11 +253,27 @@ export default function AdminDashboard() {
             {activeTab === 'manage' && !editingProject && (
                 <div style={{ display: 'grid', gap: '1rem' }}>
                     {allProjects.map((p) => (
-                        <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.5rem', backgroundColor: 'var(--bg-secondary)', borderRadius: '8px' }}>
+                        <div key={p.id} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', padding: '1.5rem', backgroundColor: 'var(--bg-secondary)', borderRadius: '8px' }}>
                             <div>
                                 <h3 style={{ fontSize: '1.2rem', marginBottom: '0.3rem' }}>{p.title}</h3>
-                                <span style={{ fontSize: '0.85rem', color: 'gray' }}>{p.category} | Media: {(p.gallery_urls?.length || 0) + 1}</span>
+                                <div className="admin-list__meta">
+                                    <span>{p.category} | Media: {(p.gallery_urls?.length || 0) + 1}</span>
+                                    {p.location && <span>{p.location}</span>}
+                                    {p.event_date && <span>{formatEventDate(p.event_date)}</span>}
+                                    <span>Ordine: {p.sort_order}</span>
+                                </div>
                             </div>
+                            <label className="admin-list__featured">
+                                <input
+                                    type="checkbox"
+                                    role="switch"
+                                    className="admin-switch"
+                                    checked={p.featured}
+                                    onChange={() => handleToggleFeatured(p)}
+                                    aria-label={`In evidenza: ${p.title}`}
+                                />
+                                In evidenza
+                            </label>
                             <div style={{ display: 'flex', gap: '1rem' }}>
                                 <button onClick={() => openEditMode(p)} style={{ padding: '0.6rem 1rem', background: '#ccc', border: 'none', cursor: 'pointer', borderRadius: '4px', fontWeight: 600 }}>MODIFICA</button>
                                 <button onClick={() => handleDeleteProject(p.id, p.title)} style={{ padding: '0.6rem 1rem', background: 'red', color: 'white', border: 'none', cursor: 'pointer', borderRadius: '4px', fontWeight: 600 }}>ELIMINA</button>
@@ -235,16 +291,21 @@ export default function AdminDashboard() {
 
                     <h2 style={{ marginBottom: '1.5rem' }}>Stai Modificando: {editingProject.title}</h2>
 
-                    {/* Form Cambio Titolo */}
-                    <div style={{ display: 'flex', gap: '1rem', marginBottom: '3rem' }}>
-                        <input type="text" value={title} onChange={e => setTitle(e.target.value)} style={{ padding: '0.8rem', border: '1px solid #ccc', flex: 1 }} />
-                        <select value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', border: '1px solid #ccc' }}>
-                            <option value="Matrimoni">Matrimoni</option>
-                            <option value="Feste ed Eventi">Feste ed Eventi</option>
-                            <option value="Servizi Corporate">Servizi Corporate</option>
-                        </select>
-                        <button onClick={handleUpdateBaseDetails} className="btn-primary" style={{ padding: '0 2rem' }}>SALVA TITOLO E CATEGORIA</button>
-                    </div>
+                    {/* Form dei dettagli: titolo, categoria e campi nuovi (TASK-010) */}
+                    <form onSubmit={handleSaveDetails} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '3rem' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+                            <label htmlFor="edit-title" className="admin-visually-hidden">Titolo</label>
+                            <input id="edit-title" type="text" required value={title} onChange={e => setTitle(e.target.value)} style={{ padding: '0.8rem', border: '1px solid #ccc', flex: 1 }} />
+                            <label htmlFor="edit-category" className="admin-visually-hidden">Categoria</label>
+                            <select id="edit-category" value={category} onChange={e => setCategory(e.target.value)} style={{ padding: '0.8rem', border: '1px solid #ccc' }}>
+                                <option value="Matrimoni">Matrimoni</option>
+                                <option value="Feste ed Eventi">Feste ed Eventi</option>
+                                <option value="Servizi Corporate">Servizi Corporate</option>
+                            </select>
+                        </div>
+                        <ProjectDetailsFields value={details} onChange={setDetails} />
+                        <button type="submit" className="btn-primary" style={{ padding: '1rem 2rem', alignSelf: 'flex-start' }}>SALVA DETTAGLI</button>
+                    </form>
 
                     {/* Gestione Galleria Interna CRUD */}
                     <h3 style={{ marginBottom: '1rem' }}>Sostituzione e Taglio Galleria ({(editingProject.gallery_urls?.length || 0)} media collaterali)</h3>

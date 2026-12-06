@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getProject, type Project } from '../services/projects';
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
+import NotFound from './NotFound';
 
 // Imporzioni Swiper (Per il carosello in cima)
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -33,8 +36,24 @@ export default function SingleProject() {
         }
     }, [id]);
 
-    if (loading) return <div style={{ padding: '6rem', textAlign: 'center' }}>Caricamento Dettagli...</div>;
-    if (!project) return <div style={{ padding: '6rem', textAlign: 'center' }}>Progetto non trovato.</div>;
+    if (loading) {
+        return (
+            <div style={{ padding: '6rem', textAlign: 'center' }}>
+                {/* Finché il progetto non arriva, la scheda del browser dice «Portfolio» */}
+                <Seo {...pageMeta.projects} />
+                Caricamento Dettagli...
+            </div>
+        );
+    }
+    // Un id che non esiste: la pagina 404 del sito (TASK-011), con un titolo che dice che cosa manca
+    if (!project) {
+        return (
+            <NotFound
+                title="Progetto non trovato"
+                message="Questo racconto non c'è, o non c'è più. Gli altri ti aspettano nel Portfolio."
+            />
+        );
+    }
 
     const galleryWithoutDuplicates = (project.gallery_urls || [])
         .filter((url: string) => url !== project.cover_url);
@@ -46,6 +65,12 @@ export default function SingleProject() {
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} style={{paddingTop: '70px' , backgroundColor: 'var(--bg-primary)'}}>
+            {/* Titolo e anteprima dal progetto: la descrizione è l'introduzione, se Michele l'ha scritta */}
+            <Seo
+                title={project.title}
+                description={project.intro ?? project.description ?? `${project.title}: un racconto di ${project.category} nel Portfolio di Michele De Marco.`}
+                image={project.cover_url || undefined}
+            />
 
             {/* 1. SEZIONE SLIDESHOW FULL SCREEN CON TRUCCO "BLUR" PER FOTO VERTICALI */}
             <div data-nav-theme="dark" style={{ height: '75vh', width: '100vw', backgroundColor: 'var(--bg-dark)', overflow: 'hidden' }}>

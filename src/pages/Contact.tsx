@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { contactChannels, siteConfig, socialLinks } from '../content/site';
 import { services } from '../content/services';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 export default function Contact() {
     const gold = '#C9A84C';
@@ -27,6 +29,7 @@ export default function Contact() {
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+            <Seo {...pageMeta.contact} />
 
             {/* HERO */}
             <section data-nav-theme="dark" style={{

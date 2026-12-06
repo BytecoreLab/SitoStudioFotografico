@@ -132,3 +132,67 @@ export async function getSiblings(id: string): Promise<{ prev?: Project; next?: 
     if (index === -1) return {};
     return { prev: projects[index - 1], next: projects[index + 1] };
 }
+
+
+// --- Scritture (TASK-010) ---
+// Le usa solo la dashboard admin. Le policy RLS di Supabase decidono chi può scrivere:
+// qui non si controlla il ruolo, si mostra l'errore che il server restituisce.
+
+/** I campi che l'admin può scrivere: tutti tranne id e created_at, che decide il database. */
+export type ProjectWrite = Omit<Project, 'id' | 'created_at'>;
+
+/** Un progetto nuovo: titolo, categoria, copertina e galleria servono; il resto prende i valori predefiniti. */
+export type NewProject = Pick<ProjectWrite, 'title' | 'category' | 'cover_url' | 'gallery_urls'> & Partial<ProjectWrite>;
+
+// Colonne di testo che nel database possono essere NULL
+const NULLABLE_TEXT: readonly string[] = ['description', 'location', 'event_date', 'intro'];
+
+/**
+ * Trasforma i campi di un Project nella riga da mandare a Supabase. Esportata per i test.
+ * - Si scrivono solo le chiavi presenti: una chiave assente resta com'è nel database.
+ * - Testo facoltativo vuoto o undefined → null (JSON.stringify scarterebbe undefined e il campo non si svuoterebbe).
+ * - credits → array di { role, name } puliti: niente chiavi in più, niente spazi ai lati.
+ */
+export function toRow(fields: Partial<ProjectWrite>): Record<string, unknown> {
+    const row: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(fields)) {
+        if (NULLABLE_TEXT.includes(key)) {
+            row[key] = typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
+        } else if (key === 'credits') {
+            row.credits = ((value as Credit[] | undefined) ?? []).map(credit => ({ role: credit.role.trim(), name: credit.name.trim() }));
+        } else if (value !== undefined) {
+            row[key] = value;
+        }
+    }
+    return row;
+}
+
+/** Salva un progetto nuovo. */
+export async function createProject(project: NewProject): Promise<void> {
+    const { error } = await supabase.from(TABLE).insert([toRow(project)]);
+    if (error) throw new Error(`Salvataggio del progetto nuovo: ${error.message}`);
+}
+
+/**
+ * Aggiorna solo i campi passati in `patch`; gli altri restano come sono.
+ * Se nessuna riga cambia (id sbagliato, o le policy non lo permettono) lancia un Error:
+ * Supabase in quel caso non segnala errori, restituisce solo zero righe.
+ */
+export async function updateProject(id: string, patch: Partial<ProjectWrite>): Promise<void> {
+    const row = toRow(patch);
+    if (Object.keys(row).length === 0) return;
+    const { data, error } = await supabase.from(TABLE).update(row).eq('id', id).select('id');
+    if (error) throw new Error(`Aggiornamento del progetto ${id}: ${error.message}`);
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new Error(`Aggiornamento del progetto ${id}: nessuna riga modificata (progetto inesistente o permessi mancanti)`);
+    }
+}
+
+/** Elimina un progetto. Le foto nello Storage restano: la dashboard non le cancellava neanche prima. */
+export async function deleteProject(id: string): Promise<void> {
+    const { data, error } = await supabase.from(TABLE).delete().eq('id', id).select('id');
+    if (error) throw new Error(`Eliminazione del progetto ${id}: ${error.message}`);
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new Error(`Eliminazione del progetto ${id}: nessuna riga eliminata (progetto inesistente o permessi mancanti)`);
+    }
+}

@@ -68,8 +68,9 @@ Georgia come ripiego.
 - Dopo lo scroll: barra chiara fissa con logo, link (Chi sono, Portfolio, FAQ, …) e un pulsante
   «Contatti» a contorno.
 - Menu a scomparsa a tutta pagina con «Chiudi».
-- Nel sito oggi la navbar completa c'è solo in Home: allinearsi al riferimento cambia questa scelta,
-  quindi passa da un ADR approvato dall'operatore.
+- **Qui non seguiamo il riferimento**: da noi header e menu completi ci sono solo in Home; nelle altre
+  pagine l'header mostra solo il logo e si naviga dal footer. Scelta dell'operatore, confermata il 4 dicembre 2026
+  ([ADR-001](../../docs/adr/ADR-001-direzione-visiva.md), *Revisione*).
 
 ## Altre pagine
 

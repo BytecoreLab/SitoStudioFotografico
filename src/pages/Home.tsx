@@ -9,6 +9,8 @@ import '../styles/home.css';
 // Copia leggera per il web (l'originale ad alta risoluzione resta in src/assets;
 // la copia si rifà con scripts/ottimizza-foto.ps1)
 import imgMichele from '../assets/web/ritratto-michele.jpg';
+import Seo from '../components/Seo';
+import { pageMeta } from '../content/seo';
 
 // Foto della hero: tutte quelle nella cartella src/assets/hero/, in ordine di nome
 // (01-..., 02-..., 03-...). Per aggiungerne o toglierne una basta mettere o togliere
@@ -60,6 +62,7 @@ export default function Home() {
 
     return (
         <>
+            <Seo {...pageMeta.home} />
             {/* INTRO: logo al centro su pagina bianca */}
             <AnimatePresence>
                 {!introDone && <IntroSplash key="intro" ready={heroReady} onFinish={finishIntro} />}

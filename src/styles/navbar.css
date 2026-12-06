@@ -1,19 +1,47 @@
+/* Header del sito e menu a tutta pagina (ADR-002).
+   Solo token di tokens.css: colori, font, spazi e curve si cambiano lì. */
+
+/* ============ La barra ============ */
+
 .site-header {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 1.2rem 3rem;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: background-color 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease;
+    gap: 2rem;
+    /* Contesto chiaro di base: testo antracite. Sulle zone scure il componente aggiunge .on-dark */
+    color: var(--text-primary);
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color 0.45s var(--ease-out),
+        border-color 0.45s var(--ease-out),
+        color 0.35s ease;
 }
 
-/* Pagine diverse dalla home: resta solo il logo. La barra non deve bloccare i clic
+/* .on-dark di tokens.css cambia già --gold-ink; il colore va ripetuto qui perché questo file
+   arriva dopo tokens.css e la regola .site-header lo riporterebbe all'antracite */
+.site-header.on-dark {
+    color: var(--text-on-dark);
+}
+
+/* Home, dopo la prima schermata: barra chiara fissa con un filo in basso */
+.site-header.is-solid {
+    background-color: var(--bg-primary);
+    border-bottom-color: rgba(43, 42, 39, 0.08);
+}
+
+/* Le altre pagine: resta solo il logo, in cima alla pagina. Non è fisso: scorre via con la pagina,
+   così non resta sopra al testo e al footer (che ha il suo logo). La barra non deve bloccare i clic
    sul contenuto sotto di lei, tranne che sul logo. */
 .site-header.is-minimal {
+    position: absolute;
     pointer-events: none;
 }
 
@@ -21,37 +49,148 @@
     pointer-events: auto;
 }
 
-/* Larghezza visibile del logo nella navbar (il ritaglio è .brand-logo in index.css) */
+/* Il segnaposto invisibile alto quanto la prima schermata (meno l'header): quando esce dallo
+   schermo l'header della Home diventa la barra chiara. Scorre con la pagina (non è dentro l'header). */
+.site-header__sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: calc(100svh - var(--header-h));
+    pointer-events: none;
+}
+
+/* ============ Logo ============ */
+
+/* Larghezza visibile del logo (il ritaglio è .brand-logo in index.css) */
 .site-logo {
     --logo-w: 156px;
     flex-shrink: 0;
 }
 
-/* Logo bianco e logo nero sovrapposti: sopra le sezioni chiare della home si vede quello nero */
+/* Logo bianco e logo nero sovrapposti: si vede quello giusto per il fondo */
 .site-logo img {
     transition: opacity 0.35s ease;
 }
 
-.site-logo .logo-dark,
-.site-header.on-light .site-logo .logo-light {
+.site-logo .logo-light,
+.site-header.on-dark .site-logo .logo-dark {
     opacity: 0;
 }
 
-.site-header.on-light .site-logo .logo-dark {
+.site-header.on-dark .site-logo .logo-light {
     opacity: 1;
 }
 
-.site-header.on-light .menu-toggle span {
-    background: var(--text-primary);
+.site-logo:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 6px;
 }
+
+/* ============ Link, social, admin, Contatti (schermi larghi, solo in Home) ============ */
 
 .site-nav {
     display: flex;
-    gap: 2.5rem;
     align-items: center;
+    gap: clamp(1.25rem, 2.2vw, 2.5rem);
 }
 
-/* ============ Telefono e tablet: icona + menu a tendina ============ */
+.site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2vw, 2.25rem);
+}
+
+.site-nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-size: var(--fs-button);
+    font-weight: var(--weight-body);
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: inherit;
+}
+
+/* La linea sotto: piena sulla pagina corrente, cresce da sinistra al passaggio del mouse.
+   L'oro "giusto" per il fondo (--gold-ink): scuro sulla barra chiara, chiaro sulla hero. */
+.site-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    /* la spaziatura delle lettere lascia aria dopo l'ultima: la linea si ferma prima */
+    right: var(--ls-button);
+    bottom: 0.3rem;
+    height: 1px;
+    background-color: var(--gold-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+}
+
+.site-nav__link[aria-current='page']::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) {
+    .site-nav__link:hover {
+        opacity: 1; /* annulla l'a:hover generale di index.css: qui parla la linea */
+    }
+
+    .site-nav__link:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+.site-nav__link:focus-visible,
+.site-nav__account a:focus-visible,
+.site-nav__account button:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 4px;
+}
+
+.site-nav__social {
+    margin-inline: -0.5rem;
+}
+
+.site-nav__account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid currentColor;
+    border-left-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.site-nav__account a,
+.site-nav__account button {
+    font: inherit;
+    font-size: var(--fs-button);
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.site-nav__account .site-nav__admin {
+    color: var(--gold-ink);
+}
+
+.site-nav__account .site-nav__logout {
+    opacity: 0.7;
+}
+
+/* Il pulsante a contorno, un filo più basso dentro la barra */
+.site-nav__contact {
+    min-height: 44px;
+    padding-inline: 1.75rem calc(1.75rem - var(--ls-button));
+}
+
+/* ============ Telefono e tablet: icona del menu ============ */
 
 .menu-toggle {
     display: none;
@@ -60,108 +199,181 @@
     height: 44px;
     margin-right: -10px;
     padding: 0;
+    color: inherit;
     background: none;
     border: 0;
     cursor: pointer;
 }
 
+/* Due linee nel colore del testo: bianche sulla hero, antracite sulla barra chiara */
 .menu-toggle span {
     position: absolute;
     left: 10px;
     right: 10px;
     height: 1.5px;
-    background: #ffffff;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    background-color: currentColor;
 }
 
 .menu-toggle span:nth-child(1) { top: 17px; }
 .menu-toggle span:nth-child(2) { top: 26px; }
 
-/* Le due linee diventano una X */
-.menu-toggle.is-open span:nth-child(1) { top: 21.5px; transform: rotate(45deg); }
-.menu-toggle.is-open span:nth-child(2) { top: 21.5px; transform: rotate(-45deg); }
+/* ============ Menu a tutta pagina ============ */
 
-.menu-toggle:focus-visible,
-.mobile-menu a:focus-visible,
-.mobile-menu button:focus-visible {
-    outline: 1px solid #C9A84C;
-    outline-offset: 2px;
-}
-
-.mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--bg-dark-glass);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(201, 168, 76, 0.2);
-    padding: 0.25rem 1.5rem 1.75rem;
-    max-height: calc(100svh - 70px);
-    overflow-y: auto;
-}
-
-.mobile-menu__link {
-    display: block;
-    padding: 1.05rem 0;
-    text-align: center;
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.82);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mobile-menu__link.is-active {
-    color: #C9A84C;
-}
-
-.mobile-menu__party {
-    display: block;
-    width: fit-content;
-    margin: 1.6rem auto 0;
-    padding: 0.8rem 1.9rem;
-    border: 1px solid #C9A84C;
-    color: #C9A84C;
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.mobile-menu__account {
+.site-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
     display: flex;
-    justify-content: center;
-    gap: 1.75rem;
-    margin-top: 1.4rem;
+    flex-direction: column;
+    padding: 0 var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-.mobile-menu__account a,
-.mobile-menu__account button {
+/* In alto, alla stessa altezza dell'header: logo nero e «Chiudi» */
+.site-menu__bar {
+    flex-shrink: 0;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-menu .site-logo {
+    --logo-w: 132px;
+}
+
+.site-menu__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    margin-right: -0.5rem;
+    padding-inline: 0.5rem;
     font: inherit;
-    font-size: 0.72rem;
-    letter-spacing: 2px;
+    font-size: var(--fs-button);
+    letter-spacing: var(--ls-button);
     text-transform: uppercase;
+    color: inherit;
     background: none;
     border: 0;
     cursor: pointer;
-    color: rgba(255, 255, 255, 0.55);
 }
 
-.mobile-menu__account a {
-    color: #C9A84C;
+/* La X: due linee incrociate */
+.site-menu__close-icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
 }
 
-/* Clic fuori dal menu = chiudi */
-.mobile-menu-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 99;
-    background: rgba(0, 0, 0, 0.4);
+.site-menu__close-icon::before,
+.site-menu__close-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background-color: currentColor;
 }
 
-@media (max-width: 980px) {
+.site-menu__close-icon::before { transform: rotate(45deg); }
+.site-menu__close-icon::after { transform: rotate(-45deg); }
+
+.site-menu__nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 2rem;
+}
+
+.site-menu__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.25rem, 1.2vh, 0.75rem);
+}
+
+/* Le voci in Playfair grande e sottile, come i titoli del sito */
+.site-menu__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem);
+    font-weight: var(--weight-display);
+    line-height: 1.15;
+    color: inherit;
+}
+
+/* La pagina corrente: un po' più piena, con la lineetta d'oro sotto */
+.site-menu__link[aria-current='page'] {
+    font-weight: var(--weight-accent);
+}
+
+.site-menu__link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 28px;
+    height: 1px;
+    margin-left: -14px;
+    background-color: var(--gold);
+}
+
+.site-menu__footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.site-menu__account {
+    display: flex;
+    justify-content: center;
+    gap: 1.75rem;
+}
+
+.site-menu__account a,
+.site-menu__account button {
+    min-height: 44px;
+    font: inherit;
+    font-size: var(--fs-button);
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.site-menu__account a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--gold-text);
+}
+
+.site-menu a:focus-visible,
+.site-menu button:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 4px;
+}
+
+/* ============ Sotto i 1100 px: icona al posto dei link ============ */
+
+@media (max-width: 1099px) {
     .site-header {
-        padding: 0.85rem 1.25rem;
+        height: 72px;
+    }
+
+    .site-header__sentinel {
+        height: calc(100svh - 72px);
     }
 
     .site-logo {
@@ -177,9 +389,9 @@
     }
 }
 
-@media (min-width: 981px) {
-    .mobile-menu,
-    .mobile-menu-backdrop {
+/* Il menu a tutta pagina esiste solo sotto la soglia: oltre, Navbar lo chiude */
+@media (min-width: 1100px) {
+    .site-menu {
         display: none;
     }
 }
