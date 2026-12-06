@@ -76,7 +76,15 @@ Dalla console di AI Company OS: task → Master Orchestrator → strumento → �
 
 ## Esito
 
-_Da compilare dall'agente al termine: un riassunto di poche righe e il link a [`TASK-009.esito.md`](TASK-009.esito.md), dove va l'esito completo (cosa è stato fatto, file toccati, test eseguiti, cosa resta)._
+Migrazione additiva `supabase/migrations/20261204120000_projects_extended_fields.sql` scritta (con query di
+verifica), `supabase/SCHEMA.md` e ADR-003 scritti, `src/services/projects.ts` adottato da Portfolio, storia e
+categoria; 10 test nuovi, suite completa verde (255). Migrazione applicata dall'operatore il 6 dicembre 2026 e
+verificata (colonne presenti, righe intatte con i default). ADR-003 approvato dall'operatore il 6 dicembre 2026; commit e push lo stesso giorno. Dettagli in [TASK-009.esito.md](TASK-009.esito.md).
 
 ## Note
+
+- Schema letto in sola lettura con la chiave anon: tipi esatti e policy di scrittura sono *da verificare* in `supabase/SCHEMA.md` (blocco 4 del file di check).
+- `AdminDashboard.tsx` legge ancora `projects` direttamente: passa al servizio in TASK-010 (concordato con quella sessione, che aggiunge anche `createProject` e `updateProject` in `projects.ts`).
+- Debito: manca una migrazione di base che ricrei `projects`, `profiles`, bucket e policy da zero (`supabase db dump`).
+- Commit del 6 dicembre 2026 con le sole parti di questa task: in `projects.ts` le scritture di TASK-010 e nelle tre pagine `Seo` e `NotFound` di TASK-011 restano fuori, ai commit di quelle task.
 

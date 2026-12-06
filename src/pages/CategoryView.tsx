@@ -1,40 +1,39 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { supabase } from '../services/supabaseClient';
+import { getByCategory, type Project } from '../services/projects';
 import { categoryBySlug } from '../content/categories';
-
-interface Project {
-    id: string;
-    title: string;
-    category: string;
-    cover_url: string;
-}
 
 export default function CategoryView() {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const [projects, setProjects] = useState<Project[]>([]);
-    const [loading, setLoading] = useState(true);
+    // Il risultato ricorda per quale categoria è stato caricato: se lo slug cambia,
+    // «sta caricando» si ricava da solo, senza rimettere a true uno stato dentro l'effetto
+    const [result, setResult] = useState<{ category: string; projects: Project[] } | null>(null);
 
     // Le categorie stanno in src/content/categories.ts, le stesse della barra «Vai a» del Portfolio.
     // Slug sconosciuto: per ora si mostra lo slug come prima; la pagina 404 arriva con TASK-011 e TASK-017.
     const categoryName = categoryBySlug(slug)?.name ?? slug;
 
     useEffect(() => {
-        const fetchByCategory = async () => {
-            setLoading(true);
-            const { data, error } = await supabase
-                .from('projects')
-                .select('*')
-                .eq('category', categoryName)
-                .order('created_at', { ascending: false });
-
-            if (!error && data) setProjects(data);
-            setLoading(false);
+        if (!categoryName) return;
+        // Se si cambia categoria prima che arrivi la risposta, quella vecchia si ignora
+        let cancelled = false;
+        getByCategory(categoryName)
+            .catch(err => {
+                console.error('Errore nel caricamento della categoria:', err);
+                return [];
+            })
+            .then(projects => {
+                if (!cancelled) setResult({ category: categoryName, projects });
+            });
+        return () => {
+            cancelled = true;
         };
-        if (categoryName) fetchByCategory();
     }, [categoryName]);
+
+    const loading = result === null || result.category !== categoryName;
+    const projects = loading ? [] : result.projects;
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: '8rem 2rem', minHeight: '80vh', backgroundColor: 'var(--bg-primary)' }}>

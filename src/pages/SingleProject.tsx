@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { supabase } from '../services/supabaseClient';
+import { getProject, type Project } from '../services/projects';
 import { motion } from 'framer-motion';
 
 // Imporzioni Swiper (Per il carosello in cima)
@@ -14,35 +14,23 @@ import 'swiper/css/pagination';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
-interface ProjectData {
-    id: string;
-    title: string;
-    category: string;
-    cover_url: string;
-    gallery_urls?: string[];
-}
-
 export default function SingleProject() {
     const { id } = useParams();
-    const [project, setProject] = useState<ProjectData | null>(null);
+    const [project, setProject] = useState<Project | null>(null);
     const [loading, setLoading] = useState(true);
 
     // Stato per gestire il Lightbox (indice della foto aperta. Se è -1, il lightbox è chiuso)
     const [openLightboxIndex, setOpenLightboxIndex] = useState<number>(-1);
 
     useEffect(() => {
-        const fetchDetailedProject = async () => {
-            const { data, error } = await supabase
-                .from('projects')
-                .select('*')
-                .eq('id', id)
-                .single();
-
-            if (!error && data) setProject(data);
-            setLoading(false);
-        };
-
-        if (id) fetchDetailedProject();
+        // Dal servizio: null se il progetto non esiste; un errore di Supabase finisce in console
+        // e la pagina mostra «Progetto non trovato», come prima
+        if (id) {
+            getProject(id)
+                .then(setProject)
+                .catch(err => console.error('Errore nel caricamento del progetto:', err))
+                .finally(() => setLoading(false));
+        }
     }, [id]);
 
     if (loading) return <div style={{ padding: '6rem', textAlign: 'center' }}>Caricamento Dettagli...</div>;

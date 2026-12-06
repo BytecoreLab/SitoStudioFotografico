@@ -1,7 +1,7 @@
 import { useEffect, useState, type SyntheticEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { supabase } from '../services/supabaseClient';
+import { getProjects, type Project } from '../services/projects';
 import PhotoStrip, { type StripPhoto } from '../components/PhotoStrip';
 import { CtaBand, DisplayHeading, EditorialSplit, Eyebrow, SageBand } from '../components/ui';
 import { useMotionPresets } from '../lib/motion';
@@ -17,15 +17,6 @@ import galleria3 from '../assets/web/galleria-3-mamma-sulla-porta.jpg';
 import galleria4 from '../assets/web/galleria-4-abito-porta-rossa.jpg';
 import galleria5 from '../assets/web/galleria-5-papa-e-sposa.jpg';
 import fotoInvito from '../assets/hero/02-sposa-terrazza.jpg';
-
-// Definiamo come è fatto un Progetto nel nostro database
-interface Project {
-    id: string;
-    title: string;
-    category: string;
-    cover_url: string;
-    description: string | null;
-}
 
 // Si alternano bianco e nero e colore; quella orizzontale sta al centro,
 // ritagliata in verticale sulla mamma (su telefono va in fondo, intera).
@@ -58,28 +49,11 @@ export default function Projects() {
     const m = useMotionPresets();
 
     useEffect(() => {
-        // Funzione asincrona che interroga Supabase
-        const fetchProjects = async () => {
-            try {
-                // Peschiamo tutti i progetti ordinati dal più recente
-                const { data, error } = await supabase
-                    .from('projects')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) {
-                    console.error("Errore durante il fetch da Supabase:", error);
-                } else if (data) {
-                    setProjects(data);
-                }
-            } catch (err) {
-                console.error("Errore di rete:", err);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProjects();
+        // I progetti arrivano dal servizio (src/services/projects.ts), già ordinati e con i campi vuoti sistemati
+        getProjects()
+            .then(setProjects)
+            .catch(err => console.error('Errore nel caricamento dei progetti:', err))
+            .finally(() => setLoading(false));
     }, []);
 
     return (

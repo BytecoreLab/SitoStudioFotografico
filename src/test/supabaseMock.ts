@@ -6,6 +6,8 @@ import { vi } from 'vitest';
 type Row = Record<string, unknown>;
 
 // Dati finti, riconoscibili come tali: non sono lavori o persone reali.
+// Il 1 e il 3 hanno i campi della migrazione di TASK-009 (luogo, crediti, in evidenza…);
+// il 2 è come un progetto caricato prima della migrazione: quei campi non li ha proprio.
 export const fakeProjects = [
     {
         id: 'progetto-finto-1',
@@ -15,6 +17,12 @@ export const fakeProjects = [
         description: 'Descrizione finta usata solo nei test.',
         gallery_urls: ['/test/foto-1a.jpg', '/test/foto-1b.jpg'],
         created_at: '2026-05-10T10:00:00Z',
+        location: 'Villa di prova',
+        event_date: '2026-05-09',
+        intro: 'Introduzione finta usata solo nei test.',
+        credits: [{ role: 'Location', name: 'Villa di prova' }],
+        featured: true,
+        sort_order: 2,
     },
     {
         id: 'progetto-finto-2',
@@ -24,6 +32,21 @@ export const fakeProjects = [
         description: null,
         gallery_urls: [],
         created_at: '2026-04-02T18:30:00Z',
+    },
+    {
+        id: 'progetto-finto-3',
+        title: 'Battesimo di prova in chiesa',
+        category: 'Matrimoni',
+        cover_url: '/test/copertina-3.jpg',
+        description: null,
+        gallery_urls: [],
+        created_at: '2026-03-15T09:00:00Z',
+        location: null,
+        event_date: null,
+        intro: null,
+        credits: [],
+        featured: true,
+        sort_order: 1,
     },
 ];
 
@@ -48,7 +71,10 @@ interface FakeResult {
 // "then" fa funzionare await e restituisce { data, error } come Supabase.
 class FakeQuery implements PromiseLike<FakeResult> {
     private rows: Row[];
-    private onlyFirst = false;
+    private onlyFirst: 'no' | 'single' | 'maybeSingle' = 'no';
+    // Come in SQL: il primo order è il criterio principale, i successivi decidono a parità
+    private sortKeys: { column: string; direction: number }[] = [];
+    private maxRows?: number;
 
     constructor(rows: Row[]) {
         this.rows = [...rows];
@@ -64,13 +90,24 @@ class FakeQuery implements PromiseLike<FakeResult> {
     }
 
     order(column: string, { ascending = true }: { ascending?: boolean } = {}) {
-        const direction = ascending ? 1 : -1;
-        this.rows = [...this.rows].sort((a, b) => String(a[column]).localeCompare(String(b[column])) * direction);
+        this.sortKeys.push({ column, direction: ascending ? 1 : -1 });
         return this;
     }
 
+    limit(count: number) {
+        this.maxRows = count;
+        return this;
+    }
+
+    // Una riga sola: se non c'è è un errore (come .single() di Supabase)
     single() {
-        this.onlyFirst = true;
+        this.onlyFirst = 'single';
+        return this;
+    }
+
+    // Una riga sola o nessuna: se non c'è, data è null senza errore
+    maybeSingle() {
+        this.onlyFirst = 'maybeSingle';
         return this;
     }
 
@@ -82,12 +119,32 @@ class FakeQuery implements PromiseLike<FakeResult> {
     }
 
     private result(): FakeResult {
-        if (!this.onlyFirst) return { data: this.rows, error: null };
-        const first = this.rows[0];
-        return first
-            ? { data: first, error: null }
+        let rows = [...this.rows].sort((a, b) => {
+            for (const { column, direction } of this.sortKeys) {
+                const byColumn = compareValues(a[column], b[column], direction);
+                if (byColumn !== 0) return byColumn;
+            }
+            return 0;
+        });
+        if (this.maxRows !== undefined) rows = rows.slice(0, this.maxRows);
+
+        if (this.onlyFirst === 'no') return { data: rows, error: null };
+        const first = rows[0];
+        if (first) return { data: first, error: null };
+        return this.onlyFirst === 'maybeSingle'
+            ? { data: null, error: null }
             : { data: null, error: { message: 'Nessuna riga trovata (mock)' } };
     }
+}
+
+// Numeri come numeri (2 prima di 10), il resto come testo; i valori mancanti in fondo,
+// come fa PostgreSQL in ordine crescente (NULLS LAST)
+function compareValues(a: unknown, b: unknown, direction: number): number {
+    const aMissing = a === null || a === undefined;
+    const bMissing = b === null || b === undefined;
+    if (aMissing || bMissing) return aMissing === bMissing ? 0 : (aMissing ? 1 : -1) * direction;
+    if (typeof a === 'number' && typeof b === 'number') return (a - b) * direction;
+    return String(a).localeCompare(String(b)) * direction;
 }
 
 // Stesso nome dell'export vero di src/services/supabaseClient.ts.
